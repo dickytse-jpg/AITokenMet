@@ -1,4 +1,4 @@
-# TokenHero — 香港 AI 模型月費及 API Token 格價平台（正式上線版）
+# AITokenMet — 香港 AI 模型月費及 API Token 格價平台（正式上線版）
 
 本資料夾為零建置依賴（Zero-Build Static Site）的正式上線版本，可直接推送至 **GitHub** 並免費部署到 **Cloudflare Pages** 或 **Vercel**。
 
@@ -14,11 +14,11 @@
 1. 在 GitHub 建立一個新 Repository（例如 `tokenhero-hk`），將本資料夾內所有檔案上傳／推送至 `main` 分支。
 2. 登入 **Cloudflare Pages**（或 **Vercel**）→ 選擇 *Import Git Repository* → 選取 `tokenhero-hk`。
 3. Build command 留空、Output directory 填 `/`（或 `.`），按 **Deploy**，約 30 秒即上線。
-4. 在面板綁定你的自訂域名（例如 `tokenhero.hk`），系統會自動簽發免費 HTTPS 憑證。
+4. 在面板綁定你的自訂域名（例如 `aitokenmet.hk`），系統會自動簽發免費 HTTPS 憑證。
 
 ## 日常改價與加入聯盟連結（Affiliate）
 只需修改 `data.json`（或直接叫 Gemini 幫你更新）：
-- **加入聯盟連結**：在對應方案的 `"affiliateUrl"` 填入你的追蹤網址、`"promoCta"` 填入按鈕字眼（例如 `"經 TokenHero 申請領優惠 →"`），網頁會自動顯示橙色申請按鈕。
+- **加入聯盟連結**：在對應方案的 `"affiliateUrl"` 填入你的追蹤網址、`"promoCta"` 填入按鈕字眼（例如 `"經 AITokenMet 申請領優惠 →"`），網頁會自動顯示橙色申請按鈕。
 - **啟用企業報價表單**：在 [Formspree](https://formspree.io/) 或 [Tally](https://tally.so/) 開一個免費表單端點，貼到 `data.json` 的 `meta.b2bFormEndpoint` 即可自動收客。
 
 ## 啟用「優惠即時通知」收客與推送（自動化教學）
