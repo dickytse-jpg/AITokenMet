@@ -1,0 +1,1286 @@
+{
+  "meta": {
+    "siteName": "TokenHero",
+    "lastUpdated": "2026-12-23",
+    "fxHkd": 7.8,
+    "b2bFormEndpoint": "",
+    "contactEmail": "contact@tokenhero.hk",
+    "alertFormEndpoint": ""
+  },
+  "plans": [
+    {
+      "id": "gemini-plus",
+      "provider": "Google",
+      "color": "#2563EB",
+      "name": "Google AI Plus",
+      "monthlyUSD": 4.99,
+      "annualUSD": null,
+      "rating": 4.7,
+      "badge": "全場最平入門",
+      "badgeType": "value",
+      "perk": "2026年6月減價至 $4.99 · 送 400 GB 雲端儲存",
+      "categories": [
+        "budget"
+      ],
+      "models": "Gemini 4 Hydrogen + Omni Flash",
+      "limits": "2x Free 額度 · 128K Context",
+      "extras": "400 GB 儲存 + 200 Flow 積分",
+      "bestFor": "想用最少錢擺脫免費版上限、同時需要雲端空間的輕量用戶",
+      "pros": [
+        "全場最平付費入門方案（僅 US$4.99/月）",
+        "已包含 400 GB Google 雲端儲存",
+        "支援 Deep Research、Canvas 及影片生成入門額度"
+      ],
+      "cons": [
+        "不包含旗艦模型 Gemini 4 Neon / Carbon",
+        "Context 上限 128K，不及 Pro 版 1M"
+      ],
+      "affiliateUrl": "",
+      "promoCta": "",
+      "usecaseTags": [
+        "office",
+        "creative",
+        "student"
+      ]
+    },
+    {
+      "id": "chatgpt-go",
+      "provider": "OpenAI",
+      "color": "#10A37F",
+      "name": "ChatGPT Go",
+      "monthlyUSD": 8,
+      "annualUSD": null,
+      "rating": 4.3,
+      "badge": "輕量入門",
+      "badgeType": "soft",
+      "perk": "比 Plus 平 60% · 圖片及檔案分析額度升級",
+      "categories": [
+        "budget"
+      ],
+      "models": "GPT-6 Luna / GPT-5 Thinking Mini",
+      "limits": "高於 Free 的日常及圖片額度",
+      "extras": "包含基本 Codex 體驗",
+      "bestFor": "只需日常問答、偶爾上傳文件或生圖的預算型用戶",
+      "pros": [
+        "US$8/月輕鬆入門 OpenAI 生態",
+        "檔案上傳與數據分析額度高於免費版"
+      ],
+      "cons": [
+        "沒有完整旗艦模型選擇器（無 GPT-6.3 Astra）",
+        "無年繳折扣"
+      ],
+      "affiliateUrl": "",
+      "promoCta": "",
+      "usecaseTags": [
+        "office",
+        "creative",
+        "student"
+      ]
+    },
+    {
+      "id": "x-plus",
+      "provider": "xAI / X",
+      "color": "#0F172A",
+      "name": "X Subscription Plus (Grok)",
+      "monthlyUSD": 8,
+      "annualUSD": 6.67,
+      "rating": 4.2,
+      "badge": "Grok 入門",
+      "badgeType": "soft",
+      "perk": "香港官方定價 HK$62/月 · 共用 Grok Chat / Voice / Imagine / Build / API 額度池",
+      "categories": [
+        "budget",
+        "coding"
+      ],
+      "models": "Grok 系列模型 (僅限 Grok)",
+      "limits": "基準 1x 共用 AI 額度池（含 Grok Build & Grok API）",
+      "extras": "X Premium 藍剔 + 較少廣告 + Creator Tools",
+      "bestFor": "想平價試用 Grok 實時社交資訊與基礎 AI 編程的用戶",
+      "pros": [
+        "支援年繳折扣（US$80/年）",
+        "跨 Grok 對話與 Grok Build 共用額度"
+      ],
+      "cons": [
+        "Plus 級別僅限 Grok 模型，不支援 Claude / GPT"
+      ],
+      "affiliateUrl": "",
+      "promoCta": "",
+      "usecaseTags": [
+        "office",
+        "coding"
+      ]
+    },
+    {
+      "id": "gemini-pro",
+      "provider": "Google",
+      "color": "#2563EB",
+      "name": "Google AI Pro",
+      "monthlyUSD": 19.99,
+      "annualUSD": null,
+      "rating": 4.9,
+      "badge": "編輯精選 · 最抵著數",
+      "badgeType": "hot",
+      "perk": "附送 5 TB Google One 雲端儲存 + 100萬 Context",
+      "categories": [
+        "standard",
+        "research"
+      ],
+      "models": "Gemini 4 Neon + Deep Research",
+      "limits": "4x Free 額度 · 1M Token Context",
+      "extras": "5 TB 儲存 + 1,000 Flow 積分 + 家庭共享",
+      "bestFor": "需要處理超長文件、同時想慳返 Google One 雲端月費的用戶",
+      "pros": [
+        "單係 5 TB Google One 儲存已值回大部分月費",
+        "100萬 Token 超長 Context，讀整份財報/合約無壓力",
+        "可與家人共享儲存空間"
+      ],
+      "cons": [
+        "不含 Developer API Credits（API 需另計）",
+        "重度用戶仍會遇上 5 小時動態計算上限"
+      ],
+      "affiliateUrl": "",
+      "promoCta": "",
+      "usecaseTags": [
+        "office",
+        "research",
+        "creative",
+        "student"
+      ]
+    },
+    {
+      "id": "chatgpt-plus",
+      "provider": "OpenAI",
+      "color": "#10A37F",
+      "name": "ChatGPT Plus",
+      "monthlyUSD": 20,
+      "annualUSD": null,
+      "rating": 4.8,
+      "badge": "最多人用",
+      "badgeType": "value",
+      "perk": "完整旗艦模型庫 (GPT-6.3 Astra) + Codex",
+      "categories": [
+        "standard",
+        "coding",
+        "research"
+      ],
+      "models": "GPT-6.3 Astra / 6.2 Sol / 6 Luna",
+      "limits": "5小時滑動窗口 · 含 Codex 額度",
+      "extras": "Deep Research + 圖片生成 + Memory",
+      "bestFor": "想要最全能、生態最成熟的一站式 AI 助手",
+      "pros": [
+        "US$20 即解鎖最新旗艦 GPT-6.3 Astra 及完整模型選擇器",
+        "同時包含 Codex 編程與進階 Deep Research",
+        "語音、記憶與多模態體驗最全面"
+      ],
+      "cons": [
+        "僅支援月繳，無年繳優惠",
+        "不含 API Credits"
+      ],
+      "affiliateUrl": "",
+      "promoCta": "",
+      "usecaseTags": [
+        "office",
+        "coding",
+        "research",
+        "creative",
+        "student"
+      ]
+    },
+    {
+      "id": "claude-pro",
+      "provider": "Anthropic",
+      "color": "#D97706",
+      "name": "Claude Pro",
+      "monthlyUSD": 20,
+      "annualUSD": 16.67,
+      "rating": 4.8,
+      "badge": "寫作/寫Code首選",
+      "badgeType": "blue",
+      "perk": "年繳 US$200（約 US$17/月）· 含 Claude Code",
+      "categories": [
+        "standard",
+        "coding"
+      ],
+      "models": "Claude Opus 5.5 / Sonnet 5.6",
+      "limits": "每5小時及每週額度 · Projects",
+      "extras": "Claude Code + Research + Duet",
+      "bestFor": "追求自然中文/英文寫作質感、高準確度編程的專業人士",
+      "pros": [
+        "年繳可慳 17%（US$200/年，約 US$17/月）",
+        "內置 Claude Code 與 Projects 工作區",
+        "長文邏輯與代碼重構質素公認頂尖"
+      ],
+      "cons": [
+        "旗艦 Fable 模型需額外使用 usage credits",
+        "不含獨立 API Credits"
+      ],
+      "affiliateUrl": "",
+      "promoCta": "",
+      "usecaseTags": [
+        "office",
+        "coding",
+        "research",
+        "student"
+      ]
+    },
+    {
+      "id": "perplexity-pro",
+      "provider": "Perplexity",
+      "color": "#0891B2",
+      "name": "Perplexity Pro",
+      "monthlyUSD": 20,
+      "annualUSD": 17,
+      "rating": 4.6,
+      "badge": "實時搜尋王",
+      "badgeType": "blue",
+      "perk": "每句附帶可點擊來源引用 · 學生版只需 US$10/月",
+      "categories": [
+        "standard",
+        "research"
+      ],
+      "models": "多模型搜尋引擎 + Deep Research",
+      "limits": "大幅提升 Pro Search 及研究額度",
+      "extras": "Perplexity Computer 積分 + 檔案/App 生成",
+      "bestFor": "金融分析、市場研究、新聞核實及需要精準來源引用的用戶",
+      "pros": [
+        "實時搜尋準確度與引用體驗無可取代",
+        "年繳 US$17/月，認證學生/教師 Education Pro 僅 US$10/月",
+        "內置 Brain 記憶與自動化研究功能"
+      ],
+      "cons": [
+        "非專門寫 Code 或長篇創意寫作工具"
+      ],
+      "affiliateUrl": "",
+      "promoCta": "",
+      "usecaseTags": [
+        "research",
+        "office"
+      ]
+    },
+    {
+      "id": "x-premium",
+      "provider": "xAI / X",
+      "color": "#0F172A",
+      "name": "X Subscription Premium",
+      "monthlyUSD": 30,
+      "annualUSD": 25,
+      "rating": 4.7,
+      "badge": "Most Popular · 4x 額度",
+      "badgeType": "hot",
+      "perk": "香港官方定價 HK$240/月 · 4x Plus 額度 + Cloud Agents + AI Code Reviews",
+      "categories": [
+        "standard",
+        "coding"
+      ],
+      "models": "Grok + 支援 Claude / GPT / Gemini",
+      "limits": "4x Plus 額度 · 最新 Grok 模型 + Cloud Agents & Automations",
+      "extras": "Code Hosting & AI Code Reviews + Grok Bot + X 免廣告",
+      "bestFor": "同時需要 AI IDE (原 Cursor) 寫 Code 及 X/Grok 的開發者",
+      "pros": [
+        "性價比極高：打包 SuperGrok + 原 Cursor Pro + X Premium+",
+        "年繳 US$300（US$25/月）再慳兩個月",
+        "Grok Build 桌面版支援多模型切換"
+      ],
+      "cons": [
+        "Grok Build 內的第三方模型（Claude / GPT）不包含在標準訂閱額度內"
+      ],
+      "affiliateUrl": "",
+      "promoCta": "",
+      "usecaseTags": [
+        "coding",
+        "office",
+        "research"
+      ]
+    },
+    {
+      "id": "gemini-ultra-100",
+      "provider": "Google",
+      "color": "#2563EB",
+      "name": "Google AI Ultra (5x)",
+      "monthlyUSD": 99.99,
+      "annualUSD": null,
+      "rating": 4.7,
+      "badge": "重度高性價比",
+      "badgeType": "navy",
+      "perk": "送 20 TB 儲存 + YouTube Premium + Veo 3.1 高額度",
+      "categories": [
+        "power",
+        "research"
+      ],
+      "models": "Gemini 4 Carbon (Google 最強)",
+      "limits": "5x Google AI Pro 額度",
+      "extras": "20 TB Google One + YouTube Premium",
+      "bestFor": "重度多模態、影片生成 (Veo) 及需要超大雲端容量的創作者",
+      "pros": [
+        "2026年5月由 $249.99 拆分為 $99.99 入門 Ultra，門檻大降",
+        "附送 20 TB 儲存與 YouTube Premium 價值極高"
+      ],
+      "cons": [
+        "不含 Gemini Developer API Credits"
+      ],
+      "affiliateUrl": "",
+      "promoCta": "",
+      "usecaseTags": [
+        "creative",
+        "research",
+        "office"
+      ]
+    },
+    {
+      "id": "claude-max",
+      "provider": "Anthropic",
+      "color": "#D97706",
+      "name": "Claude Max (5x)",
+      "monthlyUSD": 100,
+      "annualUSD": null,
+      "rating": 4.8,
+      "badge": "全天候 Claude Code",
+      "badgeType": "navy",
+      "perk": "送 US$100/月 Claude Platform API Credits",
+      "categories": [
+        "power",
+        "coding"
+      ],
+      "models": "Opus 5.5 + Sonnet 5.6 + Fable (50%上限)",
+      "limits": "5x Pro 每5小時及每週額度",
+      "extras": "US$100/月 API Credits + 繁忙時段優先",
+      "bestFor": "每日長時間跑 Claude Code 重構項目的工程師",
+      "pros": [
+        "等額附送 US$100 API Credits，對開發者近乎「零成本升級」",
+        "5x 額度大幅減少工作途中撞牆機會"
+      ],
+      "cons": [
+        "僅月繳；附送 API Credits 不可用於 Claude 網頁/App 本身"
+      ],
+      "affiliateUrl": "",
+      "promoCta": "",
+      "usecaseTags": [
+        "coding",
+        "office",
+        "research"
+      ]
+    },
+    {
+      "id": "chatgpt-pro-100",
+      "provider": "OpenAI",
+      "color": "#10A37F",
+      "name": "ChatGPT Pro 100",
+      "monthlyUSD": 100,
+      "annualUSD": null,
+      "rating": 4.6,
+      "badge": "無 5 小時上限",
+      "badgeType": "navy",
+      "perk": "送 US$100/月 API Credits · 解鎖 Pro 推理模式",
+      "categories": [
+        "power",
+        "coding",
+        "research"
+      ],
+      "models": "全系列 + GPT-5.6 Sol Pro",
+      "limits": "取消 5 小時限制（改為每週共享額度）",
+      "extras": "US$100/月 OpenAI API Credits",
+      "bestFor": "經常單日密集使用 ChatGPT + Codex、不想受 5 小時重置打斷的用戶",
+      "pros": [
+        "取消 5 小時短窗限制，長工作流更順暢",
+        "附送等值 US$100/月 API Credits"
+      ],
+      "cons": [
+        "Ultrafast 加速模式僅限 Pro 200 / Pro 500"
+      ],
+      "affiliateUrl": "",
+      "promoCta": "",
+      "usecaseTags": [
+        "coding",
+        "research",
+        "office"
+      ]
+    },
+    {
+      "id": "claude-ultra",
+      "provider": "Anthropic",
+      "color": "#D97706",
+      "name": "Claude Ultra (10x)",
+      "monthlyUSD": 200,
+      "annualUSD": null,
+      "rating": 4.7,
+      "badge": "驗證帳戶無5小時限",
+      "badgeType": "navy",
+      "perk": "送 US$200/月 API Credits · 10x Pro 每週額度",
+      "categories": [
+        "power",
+        "coding"
+      ],
+      "models": "全系列含 Fable 5.2 高額度",
+      "limits": "10x Pro 每週額度 · 無 5 小時限制",
+      "extras": "US$200/月 Claude Platform API Credits",
+      "bestFor": "全天候跑大型 Agent / Claude Code 的頂尖重度開發者",
+      "pros": [
+        "徹底移除 5 小時上限，適合超長開發馬拉松",
+        "附送 US$200/月 API Credits"
+      ],
+      "cons": [
+        "月費高達 HK$1,560，一般用戶難以用盡"
+      ],
+      "affiliateUrl": "",
+      "promoCta": "",
+      "usecaseTags": [
+        "coding",
+        "research"
+      ]
+    },
+    {
+      "id": "chatgpt-pro-200",
+      "provider": "OpenAI",
+      "color": "#10A37F",
+      "name": "ChatGPT Pro 200 / 500",
+      "monthlyUSD": 200,
+      "annualUSD": null,
+      "rating": 4.5,
+      "badge": "頂級旗艦檔",
+      "badgeType": "navy",
+      "perk": "送等額 API Credits ($200/$500) · 支援 Ultrafast 加速",
+      "categories": [
+        "power",
+        "coding",
+        "research"
+      ],
+      "models": "GPT-6.3 Astra + Pro 推理 + Ultrafast",
+      "limits": "超高每週共用額度（另有 $500 頂級檔）",
+      "extras": "US$200（或 $500）每月 API Credits",
+      "bestFor": "AI 創業者、量化研究員及極重度 Codex 自動化用戶",
+      "pros": [
+        "Pro 200 支援 GPT-6.2 Sol Work Ultrafast，Pro 500 支援多達 3 款模型加速",
+        "每月附送等額 API Credits"
+      ],
+      "cons": [
+        "年花費 US$2,400–$6,000，門檻極高"
+      ],
+      "affiliateUrl": "",
+      "promoCta": "",
+      "usecaseTags": [
+        "coding",
+        "research",
+        "creative"
+      ]
+    },
+    {
+      "id": "perplexity-max",
+      "provider": "Perplexity",
+      "color": "#0891B2",
+      "name": "Perplexity Max",
+      "monthlyUSD": 200,
+      "annualUSD": 166.67,
+      "rating": 4.4,
+      "badge": "多模型交叉驗證",
+      "badgeType": "navy",
+      "perk": "10,000 Computer 積分/月 + Model Council 多模型對質",
+      "categories": [
+        "power",
+        "research"
+      ],
+      "models": "Model Council（同時問多款頂尖模型）",
+      "limits": "擴展 Deep Research、檔案與自動化額度",
+      "extras": "Comet 瀏覽器 Max Assistant + Teammates Agents",
+      "bestFor": "專業投研、顧問及需要高可信度交叉核實報告的機構個人",
+      "pros": [
+        "Model Council 可一鍵比對多個模型答案減少幻覺",
+        "年繳 US$2,000（慳 US$400）"
+      ],
+      "cons": [
+        "對一般日常搜尋而言過於昂貴"
+      ],
+      "affiliateUrl": "",
+      "promoCta": "",
+      "usecaseTags": [
+        "research",
+        "office"
+      ]
+    },
+    {
+      "id": "chatgpt-business",
+      "provider": "OpenAI",
+      "color": "#10A37F",
+      "name": "ChatGPT Business (Standard)",
+      "monthlyUSD": 25,
+      "annualUSD": 20,
+      "rating": 4.7,
+      "badge": "中小企首選",
+      "badgeType": "blue",
+      "perk": "年繳 US$20/人（與 Plus 同價）· 數據預設不用於訓練",
+      "categories": [
+        "team"
+      ],
+      "models": "完整 Plus 模型庫 + Codex",
+      "limits": "2 人起購 · 另設 Premium 席位 ($100年繳)",
+      "extras": "中央帳單管理 + 團隊共享工作區 + 隱私保護",
+      "bestFor": "2 人以上中小企、顧問團隊及重視客戶資料合規的公司",
+      "pros": [
+        "年繳 US$20/人與個人 Plus 完全同價，但多出商業數據不訓練承諾",
+        "統一公司開單方便報銷"
+      ],
+      "cons": [
+        "最少需購買 2 個席位"
+      ],
+      "affiliateUrl": "",
+      "promoCta": "",
+      "usecaseTags": [
+        "team",
+        "office",
+        "coding"
+      ]
+    },
+    {
+      "id": "claude-team",
+      "provider": "Anthropic",
+      "color": "#D97706",
+      "name": "Claude Team (Standard)",
+      "monthlyUSD": 25,
+      "annualUSD": 20,
+      "rating": 4.8,
+      "badge": "團隊協作",
+      "badgeType": "blue",
+      "perk": "年繳 US$20/人 · 可混合配搭 5x Premium 席位",
+      "categories": [
+        "team",
+        "coding"
+      ],
+      "models": "Opus 5.5 / Sonnet 5.6 + Claude Code",
+      "limits": "1.25x Pro 額度 · 支援 2–150 人",
+      "extras": "團隊共享 Projects + 管理員預付額外 Credits",
+      "bestFor": "研發團隊、律師樓、財顧及需要共享知識庫的企業",
+      "pros": [
+        "可按員工需要混搭 Standard ($20年繳) 與 5x Premium ($100年繳)",
+        "額度比個人 Pro 高 25% 且支援團隊知識共享"
+      ],
+      "cons": [
+        "超過 150 人需轉用 Enterprise（$20/人 + API 用量）"
+      ],
+      "affiliateUrl": "",
+      "promoCta": "",
+      "usecaseTags": [
+        "team",
+        "coding",
+        "office"
+      ]
+    },
+    {
+      "id": "perplexity-ent",
+      "provider": "Perplexity",
+      "color": "#0891B2",
+      "name": "Perplexity Enterprise Pro",
+      "monthlyUSD": 40,
+      "annualUSD": 34,
+      "rating": 4.4,
+      "badge": "企業研究版",
+      "badgeType": "blue",
+      "perk": "年繳 US$34/人 · 企業級安全與內部知識庫搜尋",
+      "categories": [
+        "team",
+        "research"
+      ],
+      "models": "全系列搜尋與 Deep Research",
+      "limits": "企業級高配額",
+      "extras": "SOC2 合規 + 團隊管理 + 零訓練保留",
+      "bestFor": "對研究合規與外部資訊檢索有高要求的企業團隊",
+      "pros": [
+        "兼顧實時互聯網引用與企業內部文件檢索"
+      ],
+      "cons": [
+        "每席位月費高於 ChatGPT / Claude 商業版"
+      ],
+      "affiliateUrl": "",
+      "promoCta": "",
+      "usecaseTags": [
+        "team",
+        "research"
+      ]
+    },
+    {
+      "id": "m365-copilot-addon",
+      "provider": "Microsoft",
+      "color": "#0078D4",
+      "name": "Microsoft 365 Copilot Business",
+      "monthlyUSD": 25.2,
+      "annualUSD": 21,
+      "rating": 4.7,
+      "badge": "香港企業合規首選",
+      "badgeType": "value",
+      "perk": "年繳正價 US$21/人（2026年底優惠 US$18）· 合法直用 GPT/Claude",
+      "categories": [
+        "standard",
+        "team"
+      ],
+      "models": "GPT-6.2 + Claude 模型整合於 Office",
+      "limits": "300 人以下中小企適用（300+人企業版 US$30/人）",
+      "extras": "深度嵌入 Word / Excel / Outlook / Teams + 企業私隱保障",
+      "bestFor": "香港中小企及金融/專業機構，想合法合規於 Office 內使用頂尖模型",
+      "pros": [
+        "香港官方全面支援，數據受企業合約保護不用於訓練",
+        "香港團隊唯一無需 VPN 即可合規在日常辦公使用 GPT 與 Claude 的主流渠道",
+        "2026年底前年繳優惠低至 US$18/人/月（約 HK$140）"
+      ],
+      "cons": [
+        "需配合既有 Microsoft 365 商業授權使用",
+        "進階 Agent (Cowork / Autopilot) 需另按用量計費"
+      ],
+      "affiliateUrl": "",
+      "promoCta": "",
+      "usecaseTags": [
+        "m365",
+        "team",
+        "office"
+      ]
+    },
+    {
+      "id": "m365-copilot-bundle",
+      "provider": "Microsoft",
+      "color": "#0078D4",
+      "name": "M365 Business Standard + Copilot 合拼包",
+      "monthlyUSD": 23.5,
+      "annualUSD": 23.5,
+      "rating": 4.8,
+      "badge": "SME 慳 45%",
+      "badgeType": "hot",
+      "perk": "2026年7月新包：一價包 Office 全套 + Copilot（原分買 $42.50）",
+      "categories": [
+        "standard",
+        "team"
+      ],
+      "models": "Microsoft 365 Copilot 完整商用版",
+      "limits": "年繳合約 · 另設 Business Premium 合拼包 (US$32/人)",
+      "extras": "全套 Office 桌面版 + 1 TB OneDrive + Teams + Copilot",
+      "bestFor": "未買或準備續約 Office 365 的香港中小企團隊",
+      "pros": [
+        "比以前分開買 Business Standard ($12.50) + Copilot ($30) 慳達 45%",
+        "香港直連且方便公司統一報銷與權限管控"
+      ],
+      "cons": [
+        "只限 300 席位以下機構並需年繳承諾"
+      ],
+      "affiliateUrl": "",
+      "promoCta": "",
+      "usecaseTags": [
+        "m365",
+        "team",
+        "office"
+      ]
+    },
+    {
+      "id": "deepseek-free",
+      "provider": "DeepSeek",
+      "color": "#4F46E5",
+      "name": "DeepSeek 網頁版 / App (免費)",
+      "monthlyUSD": 0,
+      "annualUSD": 0,
+      "rating": 4.7,
+      "badge": "免費之王",
+      "badgeType": "value",
+      "perk": "US$0 月費免費任用 DeepSeek V4 · 廣東話表現出色",
+      "categories": [
+        "free",
+        "coding",
+        "research"
+      ],
+      "models": "DeepSeek V4 (MoE 推理與編程模型)",
+      "limits": "免費日常對話無月費 · 開發者 API 另按極低價計費",
+      "extras": "開源權重可自架私有部署 + API 低至 $0.14/$0.28 per 1M",
+      "bestFor": "零預算個人用戶、廣東話問答、編程輔助及極致性價比開發者",
+      "pros": [
+        "完全免費免 VPN 直連，香港用戶流量排名前 2 位",
+        "支援自然廣東話及繁體中文，編程與數學推理極強"
+      ],
+      "cons": [
+        "官方免費雲端版數據儲存於中國內地並可能用於訓練，切勿輸入受監管客戶/公司機密"
+      ],
+      "affiliateUrl": "",
+      "promoCta": "",
+      "usecaseTags": [
+        "office",
+        "coding",
+        "research",
+        "student"
+      ]
+    },
+    {
+      "id": "kimi-plus",
+      "provider": "Kimi",
+      "color": "#1E293B",
+      "name": "Kimi Plus (Moonshot AI)",
+      "monthlyUSD": 15,
+      "annualUSD": null,
+      "rating": 4.5,
+      "badge": "長文本性價比",
+      "badgeType": "blue",
+      "perk": "US$15/月起解鎖 100萬 Token 上下文 + Kimi Code",
+      "categories": [
+        "standard",
+        "coding",
+        "research"
+      ],
+      "models": "Kimi K3.1 Pro (1M Context 開放權重旗艦)",
+      "limits": "高於免費版配額 · 另設 Pro ($31) / Max ($79) 檔位",
+      "extras": "Kimi Work + Kimi Code + 國際版美元計費 (kimi.ai)",
+      "bestFor": "需要一次過閱讀超長中英文 PDF/財報、同時兼顧編程的用戶",
+      "pros": [
+        "US$15/月比歐美 $20 主流方案平 25%，香港免 VPN 直連",
+        "100萬 Token 原生長文本與深度思考模式一直開啟"
+      ],
+      "cons": [
+        "重度使用 Kimi Code 需升級至 Pro ($31) 或 Max ($79)"
+      ],
+      "affiliateUrl": "",
+      "promoCta": "",
+      "usecaseTags": [
+        "research",
+        "coding",
+        "office",
+        "student"
+      ]
+    },
+    {
+      "id": "kimi-pro",
+      "provider": "Kimi",
+      "color": "#1E293B",
+      "name": "Kimi Pro / Max (Moonshot AI)",
+      "monthlyUSD": 31,
+      "annualUSD": null,
+      "rating": 4.5,
+      "badge": "重度長文與寫Code",
+      "badgeType": "navy",
+      "perk": "Pro US$31/月 · Max US$79/月（另有頂級檔 $159）",
+      "categories": [
+        "standard",
+        "power",
+        "coding"
+      ],
+      "models": "Kimi K3.1 Pro + 高速版模型",
+      "limits": "大幅提升 Kimi Work 與 Kimi Code 配額",
+      "extras": "支援超長 1M Context 專案分析與 API 零數據保留選項",
+      "bestFor": "重度依賴 Kimi Code 寫程式或長文件研究的中高用量用戶",
+      "pros": [
+        "香港免 VPN 穩定直連，國際版支援美元卡付款",
+        "高階檔位比歐美 $100–$200 方案門檻更低"
+      ],
+      "cons": [
+        "無年繳折扣資訊，需按月訂閱"
+      ],
+      "affiliateUrl": "",
+      "promoCta": "",
+      "usecaseTags": [
+        "coding",
+        "research"
+      ]
+    },
+    {
+      "id": "qwen-free",
+      "provider": "Qwen",
+      "color": "#6366F1",
+      "name": "Qwen 通義千問 (免費網頁版 + 雲端 API)",
+      "monthlyUSD": 0,
+      "annualUSD": 0,
+      "rating": 4.6,
+      "badge": "阿里雲香港節點",
+      "badgeType": "value",
+      "perk": "網頁版 US$0 免費 · 阿里雲 Model Studio 設香港節點按量計費",
+      "categories": [
+        "free",
+        "coding",
+        "research"
+      ],
+      "models": "Qwen4-Max / Qwen3.8-Flash (1M Context)",
+      "limits": "網頁版免費日常對話 · 新 API 用戶送每模型 1M 免費額度",
+      "extras": "全球多區部署（含香港/新加坡）+ Batch 50% 折扣",
+      "bestFor": "想免費試用前沿中文模型，或需要香港/新加坡低延遲 API 的開發者與中小企",
+      "pros": [
+        "網頁版完全免費且香港免 VPN 直連",
+        "Qwen4-Max API 僅 $1.50/$4.50 且無長文跳價陷阱，遠平於歐美旗艦"
+      ],
+      "cons": [
+        "消費版以免費為主，進階自動化需自行開通阿里雲 Model Studio API"
+      ],
+      "affiliateUrl": "",
+      "promoCta": "",
+      "usecaseTags": [
+        "office",
+        "coding",
+        "research",
+        "student"
+      ]
+    },
+    {
+      "id": "workbuddy-pro",
+      "provider": "WorkBuddy",
+      "color": "#0D9488",
+      "name": "WorkBuddy Pro (騰訊辦公 Agent)",
+      "monthlyUSD": 10,
+      "annualUSD": 8,
+      "rating": 4.6,
+      "badge": "多模型 Agent 神器",
+      "badgeType": "hot",
+      "perk": "年繳 US$8/月（新客首月 US$7）· 內置 GPT/Gemini/Grok 全模型",
+      "categories": [
+        "budget",
+        "coding"
+      ],
+      "models": "全模型排程（含 GPT / Gemini / Grok 等）",
+      "limits": "2,000 Credits/月 + 每日簽到 50 Credits + 15 個排程任務",
+      "extras": "無限實時代碼補全 + 支援 WeChat/WeCom 等 8 大通訊軟件接單",
+      "bestFor": "想用平價月費一次過調用多個海外大模型及自動執行桌面辦公任務的用戶",
+      "pros": [
+        "香港免 VPN 經國際版 (workbuddy.ai) 訂閱，年繳低至 US$8/月",
+        "Pro 即解鎖 GPT/Gemini/Grok 全模型及無限代碼補全，與 CodeBuddy 共用積分"
+      ],
+      "cons": [
+        "官方未公開單次任務消耗 Credits 明細，重度跑 Agent 需留意積分消耗"
+      ],
+      "affiliateUrl": "",
+      "promoCta": "",
+      "usecaseTags": [
+        "office",
+        "coding",
+        "m365",
+        "student"
+      ]
+    },
+    {
+      "id": "workbuddy-pro-plus",
+      "provider": "WorkBuddy",
+      "color": "#0D9488",
+      "name": "WorkBuddy Pro+ / Ultra",
+      "monthlyUSD": 25,
+      "annualUSD": 20,
+      "rating": 4.5,
+      "badge": "辦公自動化主力",
+      "badgeType": "navy",
+      "perk": "Pro+ 年繳 US$20/月 (5,500 積分) · Ultra 年繳 US$80/月 (25,000 積分)",
+      "categories": [
+        "standard",
+        "power",
+        "coding"
+      ],
+      "models": "全模型 + Ultra 享新模型搶先體驗",
+      "limits": "5,500 積分/月 + 每日簽到 100 積分 + 30 個自動排程任務",
+      "extras": "比單次月購慳 50%–60% · 另有 Team 版 US$40/人/月",
+      "bestFor": "每日深度依賴桌面 Agent 自動寫報告、整理 Excel 及多模型協作的進階用戶",
+      "pros": [
+        "年繳可慳達 60%（對比單月購買），每日簽到額外送 100–200 積分",
+        "一個訂閱覆蓋多模型，免卻分開買多個海外帳戶的煩惱"
+      ],
+      "cons": [
+        "每月基本與獎賞積分於期尾清零，不可累積至下月"
+      ],
+      "affiliateUrl": "",
+      "promoCta": "",
+      "usecaseTags": [
+        "office",
+        "coding",
+        "m365",
+        "team"
+      ]
+    },
+    {
+      "id": "doubao-pro",
+      "provider": "豆包",
+      "color": "#3B82F6",
+      "name": "豆包 Doubao Pro (字節跳動)",
+      "monthlyUSD": 9.69,
+      "annualUSD": 8.06,
+      "rating": 4.5,
+      "badge": "華語多模態熱門",
+      "badgeType": "blue",
+      "perk": "¥69/月（約 HK$76）· 另有免費版 · 支援繁體中文與語音互動",
+      "categories": [
+        "budget",
+        "research"
+      ],
+      "models": "Seed 2.1 Turbo / Seed 2.0 Lite / UI-TARS",
+      "limits": "更高 Seed 2.1 對話、圖片、影片 (Seedance) 及語音額度",
+      "extras": "AI 編程與多模態短片/文案創作 · 支援支付寶結算",
+      "bestFor": "香港電商、小紅書/大灣區內容創作及習慣語音互動的用戶",
+      "pros": [
+        "香港免 VPN 直接使用（香港流量榜前 3），中文文案與語音體驗極自然",
+        "月費低於 HK$80，年繳再慳 17%（約 HK$63/月）"
+      ],
+      "cons": [
+        "主要面向內地市場以人民幣/支付寶收費，數據儲存於內地，不建議處理受監管商業機密"
+      ],
+      "affiliateUrl": "",
+      "promoCta": "",
+      "usecaseTags": [
+        "creative",
+        "office",
+        "student"
+      ]
+    },
+    {
+      "id": "perplexity-edu",
+      "provider": "Perplexity",
+      "color": "#0891B2",
+      "name": "Perplexity Education Pro (學生/教師專享)",
+      "monthlyUSD": 10,
+      "annualUSD": null,
+      "rating": 4.9,
+      "badge": "學生半價專享",
+      "badgeType": "hot",
+      "perk": "認證學生/教師半價 US$10/月（HK$78）· 內置 Learn Mode 溫書測驗",
+      "categories": [
+        "budget",
+        "student",
+        "research"
+      ],
+      "models": "多模型搜尋引擎 + Deep Research + Learn Mode",
+      "limits": "Pro 級實時引用搜尋與學術論文檢索額度",
+      "extras": "Learn Mode 互動講解／出題測驗 + 寫論文可點擊來源引用",
+      "bestFor": "大專生、中學生及研究生搵文獻、寫論文引用、考前出題溫書",
+      "pros": [
+        "比標準 Perplexity Pro 平一半（僅 US$10/月），香港免 VPN 直連",
+        "專屬 Learn Mode 可按筆記自動出練習題與互動講解",
+        "每句回答均附可點擊學術／網頁引用，大幅減低寫論文「老作」風險"
+      ],
+      "cons": [
+        "需通過學校電郵（如 .edu.hk）或學生身份認證"
+      ],
+      "affiliateUrl": "",
+      "promoCta": "",
+      "usecaseTags": [
+        "student",
+        "research",
+        "office"
+      ]
+    },
+    {
+      "id": "x-super",
+      "provider": "xAI / X",
+      "color": "#0F172A",
+      "name": "X Subscription Super (Grok 15x)",
+      "monthlyUSD": 70.0,
+      "annualUSD": null,
+      "rating": 4.7,
+      "badge": "年底 7 折至 12/31",
+      "badgeType": "hot",
+      "perk": "Start 2027 優惠：首 3 個月 7 折 HK$546/月（原價 HK$780）· 15x Plus 額度",
+      "categories": [
+        "power",
+        "coding",
+        "research"
+      ],
+      "models": "最新 Grok 全系列 + Cloud Agents + Grok Build / API",
+      "limits": "15x Plus 額度 · 繁忙時段優先權",
+      "extras": "首 3 個月慳 HK$702（至 2026-12-31 止）+ 更快生成速度",
+      "bestFor": "重度使用 Grok Build 寫 Code、Cloud Agents 自動化及高頻研究用戶",
+      "pros": [
+        "2026年12月31日前訂閱享首 3 個月 30% off（HK$546/月，之後回復 HK$780/月）",
+        "香港免 VPN 直連，15x Plus 額度並享繁忙時段優先存取"
+      ],
+      "cons": [
+        "優惠期僅限首 3 個月（第 4 個月起按 HK$780/月續費）",
+        "Grok Build 內的第三方模型不包含在內"
+      ],
+      "affiliateUrl": "",
+      "promoCta": "",
+      "usecaseTags": [
+        "coding",
+        "research",
+        "office"
+      ]
+    },
+    {
+      "id": "x-ultra",
+      "provider": "xAI / X",
+      "color": "#0F172A",
+      "name": "X Subscription Ultra (Grok 50x)",
+      "monthlyUSD": 158.97,
+      "annualUSD": null,
+      "rating": 4.6,
+      "badge": "年底 8 折至 12/31",
+      "badgeType": "hot",
+      "perk": "Start 2027 優惠：首 3 個月 8 折 HK$1,240/月（原價 HK$1,550）· 50x Plus 額度",
+      "categories": [
+        "power",
+        "coding",
+        "research"
+      ],
+      "models": "最強 Grok Chat 模型 + 所有新產品與模型最早搶先體驗",
+      "limits": "50x Plus 額度 · 最快回應與生成速度",
+      "extras": "首 3 個月慳 HK$930（至 2026-12-31 止）+ 最優先新功能權限",
+      "bestFor": "極重度開發者、AI 自動化團隊及需要 50x 超高額度的專業用戶",
+      "pros": [
+        "2026年12月31日前訂閱享首 3 個月 20% off（HK$1,240/月，之後回復 HK$1,550/月）",
+        "50x Plus 超高額度及所有新模型最早存取權，香港免 VPN 直連"
+      ],
+      "cons": [
+        "第 4 個月起回復 HK$1,550/月正價",
+        "Grok Build 內的第三方模型不包含在內"
+      ],
+      "affiliateUrl": "",
+      "promoCta": "",
+      "usecaseTags": [
+        "coding",
+        "research",
+        "office"
+      ]
+    }
+  ],
+  "apiModels": [
+    {
+      "provider": "DeepSeek",
+      "model": "DeepSeek V4 / V4.1 Flash",
+      "hkAvailable": true,
+      "hkNote": "香港免 VPN 可用",
+      "tier": "極致性價比",
+      "input": 0.14,
+      "output": 0.28,
+      "cached": 0.0028,
+      "color": "#059669",
+      "note": "Cache Hit 折扣高達 98%，全場最平主流前沿 API"
+    },
+    {
+      "provider": "Qwen",
+      "model": "Qwen3.8-Flash",
+      "hkAvailable": true,
+      "hkNote": "香港免 VPN 可用（阿里雲香港/星洲）",
+      "tier": "極速輕量",
+      "input": 0.15,
+      "output": 0.47,
+      "cached": 0.015,
+      "color": "#6366F1",
+      "note": "1M Context 全段平價無跳級，支援香港/新加坡節點"
+    },
+    {
+      "provider": "豆包",
+      "model": "Doubao Seed 2.0 Lite",
+      "hkAvailable": true,
+      "hkNote": "香港可用（BytePlus / 火山引擎）",
+      "tier": "極速輕量",
+      "input": 0.13,
+      "output": 0.76,
+      "cached": 0.013,
+      "color": "#3B82F6",
+      "note": "高併發分類、摘要及中文客服極具性價比"
+    },
+    {
+      "provider": "OpenAI",
+      "model": "GPT-6 Luna",
+      "hkAvailable": false,
+      "hkNote": "香港無法直連（需 Azure OpenAI）",
+      "tier": "極速輕量",
+      "input": 0.1,
+      "output": 0.5,
+      "cached": 0.01,
+      "color": "#10A37F",
+      "note": "適合高併發分類、摘要與即時客服"
+    },
+    {
+      "provider": "Google",
+      "model": "Gemini 2.5 Flash-Lite",
+      "hkAvailable": false,
+      "hkNote": "AI Studio 不支援香港（需 Vertex AI）",
+      "tier": "極速輕量",
+      "input": 0.1,
+      "output": 0.4,
+      "cached": 0.01,
+      "color": "#2563EB",
+      "note": "超低成本批次處理首選，Batch API 再半價"
+    },
+    {
+      "provider": "豆包",
+      "model": "Doubao Seed 2.0 Pro / Code",
+      "hkAvailable": true,
+      "hkNote": "香港可用（BytePlus / 火山引擎）",
+      "tier": "全能主力",
+      "input": 0.67,
+      "output": 3.36,
+      "cached": 0.067,
+      "color": "#3B82F6",
+      "note": "中文創作與編程主力，Batch 處理再享半價"
+    },
+    {
+      "provider": "Google",
+      "model": "Gemini 3.8 Flash",
+      "hkAvailable": false,
+      "hkNote": "AI Studio 不支援香港（需 Vertex AI）",
+      "tier": "中高階主力",
+      "input": 0.75,
+      "output": 3.75,
+      "cached": 0.075,
+      "color": "#2563EB",
+      "note": "2026年底優惠價（2027年起調整為 $1.50/$7.50）"
+    },
+    {
+      "provider": "Kimi",
+      "model": "Kimi K2.7 Code",
+      "hkAvailable": true,
+      "hkNote": "香港免 VPN 可用 (api.moonshot.ai)",
+      "tier": "編程專用",
+      "input": 0.95,
+      "output": 4,
+      "cached": 0.19,
+      "color": "#1E293B",
+      "note": "256K Context 編程專用端點，Batch 享 6 折"
+    },
+    {
+      "provider": "Qwen",
+      "model": "Qwen4-Max",
+      "hkAvailable": true,
+      "hkNote": "香港免 VPN 可用（阿里雲香港/星洲）",
+      "tier": "旗艦主力",
+      "input": 1.5,
+      "output": 4.5,
+      "cached": 0.075,
+      "color": "#6366F1",
+      "note": "1M Context 無階梯跳價，快取命中低至 $0.075/M"
+    },
+    {
+      "provider": "Kimi",
+      "model": "Kimi K3.1 Pro",
+      "hkAvailable": true,
+      "hkNote": "香港免 VPN 可用 (api.moonshot.ai)",
+      "tier": "開放權重旗艦",
+      "input": 2,
+      "output": 10,
+      "cached": 0.2,
+      "color": "#1E293B",
+      "note": "1M Context 深度思考旗艦，國際版美元計費"
+    },
+    {
+      "provider": "OpenAI",
+      "model": "GPT-6.2 / 6.1 Sol",
+      "hkAvailable": false,
+      "hkNote": "香港無法直連（需 Azure OpenAI）",
+      "tier": "全能主力",
+      "input": 2,
+      "output": 10,
+      "cached": 0.1,
+      "color": "#10A37F",
+      "note": "性價比均衡，Cached Input 低至 $0.10/M"
+    },
+    {
+      "provider": "Anthropic",
+      "model": "Claude Sonnet 5.6",
+      "hkAvailable": false,
+      "hkNote": "香港無法直連（官方嚴格封鎖）",
+      "tier": "編程主力",
+      "input": 2,
+      "output": 10,
+      "cached": 0.2,
+      "color": "#D97706",
+      "note": "代碼生成與日常 Agent 主力，支援 90% 快取折扣"
+    },
+    {
+      "provider": "Google",
+      "model": "Gemini 3.1 Pro",
+      "hkAvailable": false,
+      "hkNote": "AI Studio 不支援香港（需 Vertex AI）",
+      "tier": "長文本主力",
+      "input": 2,
+      "output": 12,
+      "cached": 0.2,
+      "color": "#2563EB",
+      "note": "≤200K Context 價格（>200K 為 $4/$18）"
+    },
+    {
+      "provider": "Anthropic",
+      "model": "Claude Opus 5.5",
+      "hkAvailable": false,
+      "hkNote": "香港無法直連（官方嚴格封鎖）",
+      "tier": "高階推理",
+      "input": 4,
+      "output": 20,
+      "cached": 0.4,
+      "color": "#D97706",
+      "note": "複雜架構設計與深度推理專用"
+    },
+    {
+      "provider": "Google",
+      "model": "Gemini 4 Carbon",
+      "hkAvailable": false,
+      "hkNote": "AI Studio 不支援香港（需 Vertex AI）",
+      "tier": "旗艦模型",
+      "input": 4,
+      "output": 20,
+      "cached": 0.4,
+      "color": "#2563EB",
+      "note": "Google 最強旗艦 API（取代已退役的 Argon）"
+    },
+    {
+      "provider": "OpenAI",
+      "model": "GPT-6.3 Astra",
+      "hkAvailable": false,
+      "hkNote": "香港無法直連（需 Azure OpenAI）",
+      "tier": "頂級旗艦",
+      "input": 8,
+      "output": 40,
+      "cached": 0.8,
+      "color": "#10A37F",
+      "note": "OpenAI 2026年12月最新旗艦模型"
+    },
+    {
+      "provider": "Anthropic",
+      "model": "Claude Fable 5.2",
+      "hkAvailable": false,
+      "hkNote": "香港無法直連（官方嚴格封鎖）",
+      "tier": "頂級旗艦",
+      "input": 8,
+      "output": 40,
+      "cached": 0.8,
+      "color": "#D97706",
+      "note": "Anthropic 頂級旗艦，2026年11月由 $10/$50 降價"
+    }
+  ],
+  "activePromos": [
+    {
+      "id": "promo-grok-super-2027",
+      "provider": "xAI / X",
+      "targetId": "x-super",
+      "tag": "30% OFF 倒數",
+      "title": "X Subscription Super (Grok 15x) 首 3 個月 7 折 HK$546/月（原價 HK$780）",
+      "expires": "2026-12-31",
+      "type": "subscription"
+    },
+    {
+      "id": "promo-grok-ultra-2027",
+      "provider": "xAI / X",
+      "targetId": "x-ultra",
+      "tag": "20% OFF 倒數",
+      "title": "X Subscription Ultra (Grok 50x) 首 3 個月 8 折 HK$1,240/月（原價 HK$1,550）",
+      "expires": "2026-12-31",
+      "type": "subscription"
+    },
+    {
+      "id": "promo-m365-2026",
+      "provider": "Microsoft",
+      "targetId": "m365-copilot-addon",
+      "tag": "年底倒數",
+      "title": "Microsoft 365 Copilot Business 年繳限時 US$18/人（正價 $21）",
+      "expires": "2026-12-31",
+      "type": "subscription"
+    },
+    {
+      "id": "promo-gemini-flash-2026",
+      "provider": "Google",
+      "targetId": "Gemini 3.8 Flash",
+      "tag": "API 限時半價",
+      "title": "Gemini 3.8 Flash API $0.75/$3.75（2027年起調整至 $1.50/$7.50）",
+      "expires": "2026-12-31",
+      "type": "api"
+    },
+    {
+      "id": "promo-workbuddy-first",
+      "provider": "WorkBuddy",
+      "targetId": "workbuddy-pro",
+      "tag": "新客首月",
+      "title": "WorkBuddy Pro 新用戶首月 US$7（原價 $10，年繳低至 $8/月）",
+      "expires": "限時活動",
+      "type": "subscription"
+    },
+    {
+      "id": "promo-perplexity-edu",
+      "provider": "Perplexity",
+      "targetId": "perplexity-edu",
+      "tag": "學生半價",
+      "title": "Perplexity Education Pro 認證學生/教師半價 US$10/月",
+      "expires": "長期優惠",
+      "type": "subscription"
+    }
+  ]
+}

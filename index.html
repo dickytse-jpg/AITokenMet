@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TokenHero 香港 AI 月費及 Token 格價網 (2026)｜ChatGPT、Claude、Gemini、Copilot 比較</title>
+  <meta name="description" content="香港首個 AI 模型月費及 API Token 格價比較平台。即時對比 ChatGPT、Claude、Google Gemini、Microsoft 365 Copilot、Perplexity、Grok、DeepSeek、Kimi、Qwen、WorkBuddy 及豆包月費，標記香港免 VPN 可用性，附 30 秒智能用途配對及 API 慳錢計算機。" />
+  <meta name="keywords" content="AI月費比較, 香港AI工具, 香港免VPN AI, ChatGPT香港, Claude香港, Google AI Pro香港, Microsoft 365 Copilot香港, DeepSeek API, Kimi, Qwen, WorkBuddy, 豆包, AI Token計算機" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="zh_HK" />
+  <meta property="og:title" content="TokenHero — 香港 AI 模型月費及 API Token 格價比較平台 (2026)" />
+  <meta property="og:description" content="30 秒按用途、預算與香港免 VPN 條件配對最抵 AI 方案，內置月費 vs API 按量慳錢計算機。" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "TokenHero 香港 AI 月費及 Token 格價比較平台",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Web",
+    "inLanguage": "zh-HK",
+    "description": "比較各大 AI 模型月費訂閱計劃、香港免 VPN 可用狀態及 API Token 成本計算機。"
+  }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo">TH</div>
+        <div class="brand-text">
+          <div class="brand-name">Token<span>Hero</span></div>
+          <div class="brand-sub">香港 AI 模型月費及 Token 格價平台</div>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="主導覽">
+        <button id="tab-plans" class="nav-tab active" type="button">月費計劃比較</button>
+        <button id="tab-calc" class="nav-tab" type="button">月費 vs API 計算機</button>
+        <button id="tab-api" class="nav-tab" type="button">API Token 價目表</button>
+      </nav>
+
+      <div class="global-controls">
+        <button id="btn-open-alerts" class="btn-alert-nav" type="button">🔔 優惠即時通知 <span class="promo-count-dot" id="promo-count-dot">4</span></button>
+        <div class="pill-toggle" role="group" aria-label="幣別切換">
+          <button id="curr-hkd" class="active" type="button">HK$ 港幣</button>
+          <button id="curr-usd" type="button">US$ 美元</button>
+        </div>
+        <div class="pill-toggle" role="group" aria-label="繳費週期">
+          <button id="bill-monthly" class="active" type="button">月繳</button>
+          <button id="bill-annual" type="button">年繳</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-badge" id="hero-updated">最後核實日期：2026-12-23 · 匯率 1 USD ≈ HK$7.80</div>
+      <h1>一頁比較各大 AI 模型月費與 Token 成本</h1>
+      <p>仿照 MoneyHero 格價體驗，全面覆蓋 ChatGPT、Claude、Google Gemini、Microsoft 365 Copilot、Perplexity、Grok、DeepSeek、Kimi、Qwen (通義千問)、WorkBuddy 及豆包。一眼睇清香港能否免 VPN 直連、邊款月費最抵，或轉用 API 按量付費更慳錢。</p>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="hero-stat-label">最平付費入門月費</div>
+          <div class="hero-stat-value" id="stat-cheapest">HK$39 / 月</div>
+          <div class="hero-stat-sub">Google AI Plus (US$4.99 · 香港可用)</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-label">主流全能月費黃金檔</div>
+          <div class="hero-stat-value" id="stat-standard">HK$156 / 月</div>
+          <div class="hero-stat-sub">Google AI Pro · Perplexity · ChatGPT · Claude</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-label">最高性價比香港可用 API</div>
+          <div class="hero-stat-value">US$0.14 / $0.28</div>
+          <div class="hero-stat-sub">DeepSeek V4 Flash · Qwen3.8-Flash</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-label">學生半價專享</div>
+          <div class="hero-stat-value">HK$78 / 月</div>
+          <div class="hero-stat-sub">Perplexity Education Pro (US$10)</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <div class="disclosure-strip">
+      <span>透明披露：TokenHero 獨立整理最新 AI 定價與香港地區支援狀態；部分方案連結可能包含合作夥伴推廣分潤，絕不影響你的訂閱價格或本網評分客觀性。</span>
+      <a href="./disclosure.html">查看聯盟披露聲明 →</a>
+    </div>
+
+    <!-- LIVE PROMO & PRICE-DROP TICKER -->
+    <section class="promo-ticker" id="promo-ticker" aria-label="最新 AI 限時優惠快訊">
+      <div class="promo-ticker-top">
+        <div class="promo-ticker-title"><span class="pulse-dot"></span>最新 AI 月費及 Token 限時優惠快訊</div>
+        <button id="btn-ticker-alert" class="btn btn-amber" type="button" style="padding:6px 13px;font-size:12px;">🔔 訂閱減價 / 促銷即時通知</button>
+      </div>
+      <div class="promo-items" id="promo-items"></div>
+    </section>
+
+    <!-- SECTION 1: PLANS COMPARISON -->
+    <section id="view-plans" class="section-view active">
+      <div class="advisor-panel" id="advisor-panel">
+        <div class="advisor-header">
+          <div class="advisor-title-wrap">
+            <h2>🎯 30 秒智能配對：揀選你的用途，即刻話你知邊款 AI 最抵用</h2>
+            <p>點選以下用途、預算與香港地區要求，TokenHero 會即時為你篩選出最合適的 3 個方案及推薦理由。</p>
+          </div>
+          <button id="btn-reset-advisor" class="btn btn-outline" type="button" style="padding:6px 12px;font-size:12px;">重設條件</button>
+        </div>
+
+        <div class="advisor-step">
+          <span class="advisor-step-label">1. 你的主要用途（可多選）：</span>
+          <div class="usecase-pills" id="advisor-usecases">
+            <button id="uc-office" class="usecase-pill active" data-uc="office" type="button">日常文書 / 翻譯 / 寫電郵</button>
+            <button id="uc-student" class="usecase-pill" data-uc="student" type="button">學生溫書 / 寫論文 / 功課</button>
+            <button id="uc-coding" class="usecase-pill" data-uc="coding" type="button">寫程式 / AI Coding</button>
+            <button id="uc-research" class="usecase-pill" data-uc="research" type="button">搜尋資料 / 讀長財報 PDF</button>
+            <button id="uc-m365" class="usecase-pill" data-uc="m365" type="button">Office 整合 (Word/Excel/Teams)</button>
+            <button id="uc-creative" class="usecase-pill" data-uc="creative" type="button">多模態生圖 / 影片 / 社交文案</button>
+            <button id="uc-team" class="usecase-pill" data-uc="team" type="button">公司 / 團隊多人使用</button>
+          </div>
+        </div>
+
+        <div class="advisor-subrow">
+          <div>
+            <span class="advisor-step-label">2. 每月預算：</span>
+            <div class="provider-pills" id="advisor-budget">
+              <button id="ab-free" class="prov-pill" data-budget="free" type="button">免費 ($0)</button>
+              <button id="ab-low" class="prov-pill" data-budget="low" type="button">平價 (&lt;HK$90)</button>
+              <button id="ab-mid" class="prov-pill active" data-budget="mid" type="button">主流 (HK$120–240)</button>
+              <button id="ab-high" class="prov-pill" data-budget="high" type="button">不限 / 重度高用量</button>
+            </div>
+          </div>
+
+          <div>
+            <span class="advisor-step-label">3. 香港連線與私隱偏好：</span>
+            <div class="provider-pills" id="advisor-region">
+              <button id="ar-hk" class="prov-pill active" data-region="hk" type="button">必須香港免 VPN 直連</button>
+              <button id="ar-all" class="prov-pill" data-region="all" type="button">不介意 VPN / 海外帳戶</button>
+              <label class="advisor-check" for="adv-strict-privacy">
+                <input id="adv-strict-privacy" type="checkbox" />
+                <span>排除數據存於內地服務（公司機密合規）</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="rec-header">
+          <div class="rec-header-title" id="rec-summary-title">為你精選的 Top 3 推薦方案</div>
+          <button id="btn-compare-top3" class="btn btn-primary" type="button" style="padding:6px 14px;font-size:12px;">一鍵將這 3 個方案並列比較</button>
+        </div>
+
+        <div class="rec-cards" id="rec-cards"></div>
+        <div class="rec-api-tip" id="rec-api-tip"></div>
+      </div>
+
+      <div class="filter-panel">
+        <div class="filter-row">
+          <div class="category-pills" id="category-pills">
+            <button id="cat-all" class="cat-pill active" data-cat="all" type="button">全部方案</button>
+            <button id="cat-free" class="cat-pill" data-cat="free" type="button">免費 ($0)</button>
+            <button id="cat-student" class="cat-pill" data-cat="student" type="button">學生 / 溫書</button>
+            <button id="cat-budget" class="cat-pill" data-cat="budget" type="button">平價入門 (&lt;US$15)</button>
+            <button id="cat-standard" class="cat-pill" data-cat="standard" type="button">主流主力 (US$15-35)</button>
+            <button id="cat-power" class="cat-pill" data-cat="power" type="button">重度/無上限 (US$75+)</button>
+            <button id="cat-coding" class="cat-pill" data-cat="coding" type="button">寫 Code / 開發者</button>
+            <button id="cat-research" class="cat-pill" data-cat="research" type="button">搜尋 / 深度研究</button>
+            <button id="cat-team" class="cat-pill" data-cat="team" type="button">團隊 / 商業版</button>
+          </div>
+          <div class="provider-pills" id="hk-pills">
+            <span class="filter-label">香港地區</span>
+            <button id="hk-all" class="prov-pill active" data-hk="all" type="button">全部</button>
+            <button id="hk-yes" class="prov-pill" data-hk="yes" type="button">香港免 VPN 可用</button>
+            <button id="hk-no" class="prov-pill hk-pill-blocked" data-hk="no" type="button">香港無法直連（紅標）</button>
+          </div>
+        </div>
+
+        <div class="filter-row">
+          <div class="provider-pills" id="provider-pills">
+            <span class="filter-label">供應商</span>
+            <button id="prov-all" class="prov-pill active" data-prov="all" type="button">全部</button>
+            <button id="prov-openai" class="prov-pill" data-prov="OpenAI" type="button">OpenAI</button>
+            <button id="prov-anthropic" class="prov-pill" data-prov="Anthropic" type="button">Anthropic</button>
+            <button id="prov-google" class="prov-pill" data-prov="Google" type="button">Google</button>
+            <button id="prov-microsoft" class="prov-pill" data-prov="Microsoft" type="button">Microsoft</button>
+            <button id="prov-perplexity" class="prov-pill" data-prov="Perplexity" type="button">Perplexity</button>
+            <button id="prov-xai" class="prov-pill" data-prov="xAI / X" type="button">xAI / Grok</button>
+            <button id="prov-deepseek" class="prov-pill" data-prov="DeepSeek" type="button">DeepSeek</button>
+            <button id="prov-kimi" class="prov-pill" data-prov="Kimi" type="button">Kimi</button>
+            <button id="prov-qwen" class="prov-pill" data-prov="Qwen" type="button">Qwen 千問</button>
+            <button id="prov-workbuddy" class="prov-pill" data-prov="WorkBuddy" type="button">WorkBuddy</button>
+            <button id="prov-doubao" class="prov-pill" data-prov="豆包" type="button">豆包</button>
+          </div>
+
+          <div class="sort-controls">
+            <input id="plan-search" class="search-input" type="text" placeholder="搜尋模型、功能或著數 (如 5TB)..." />
+            <select id="plan-sort" class="sort-select" aria-label="排序方式">
+              <option value="featured">編輯推薦排序</option>
+              <option value="price-asc">月費：由低至高</option>
+              <option value="price-desc">月費：由高至低</option>
+              <option value="rating-desc">綜合評分：由高至低</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="results-meta">
+        <div id="results-count">載入中...</div>
+        <div><span style="color:#DC2626;font-weight:700;">■ 紅色標記</span>＝官方不支援香港直連（VPN 有封號風險）｜勾選最多 <strong>3 個方案</strong> 可並列比較</div>
+      </div>
+
+      <div class="plans-list" id="plans-list"></div>
+
+      <!-- B2B Lead Generation Banner -->
+      <div class="b2b-banner">
+        <div>
+          <h3>🏢 香港公司／中小企 AI 採購及合規部署？</h3>
+          <p>幫團隊揀選 Microsoft 365 Copilot、Google Workspace Gemini 或香港合規雲端 API（Azure OpenAI / Vertex AI / 阿里雲香港），免費索取多間香港授權代理報價及數據私隱評估。</p>
+        </div>
+        <button id="btn-open-b2b" class="btn btn-amber" type="button" style="padding:12px 20px;font-size:14px;">免費索取企業報價 →</button>
+      </div>
+    </section>
+
+    <!-- SECTION 2: SUBSCRIPTION VS API CALCULATOR -->
+    <section id="view-calc" class="section-view">
+      <div class="calc-grid">
+        <div class="card">
+          <h2>AI 用量估算器</h2>
+          <p class="card-desc">拖動滑桿模擬你的日常 AI 用量，即時計算改用 API 按量計費是否比月費訂閱更慳錢。</p>
+
+          <div class="preset-row">
+            <button id="preset-light" class="preset-btn active" type="button">輕度文書用戶</button>
+            <button id="preset-daily" class="preset-btn" type="button">每日職場主力</button>
+            <button id="preset-coder" class="preset-btn" type="button">全職寫 Code</button>
+            <button id="preset-heavy" class="preset-btn" type="button">重度 Agent / 研究</button>
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-header">
+              <span class="slider-label">每日發問 / 任務次數</span>
+              <span class="slider-val" id="val-reqs">20 次 / 日</span>
+            </div>
+            <input id="in-reqs" type="range" min="2" max="200" step="2" value="20" />
+            <div class="slider-hint">按每月 30 日計算（約 600 次 / 月）</div>
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-header">
+              <span class="slider-label">每次平均輸入 (Input Tokens)</span>
+              <span class="slider-val" id="val-input">2,000 tokens</span>
+            </div>
+            <input id="in-input" type="range" min="200" max="30000" step="200" value="2000" />
+            <div class="slider-hint" id="hint-input">約 1,300 中文字 / 1,500 英文字（含上下文）</div>
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-header">
+              <span class="slider-label">每次平均回覆 (Output Tokens)</span>
+              <span class="slider-val" id="val-output">800 tokens</span>
+            </div>
+            <input id="in-output" type="range" min="100" max="6000" step="100" value="800" />
+            <div class="slider-hint" id="hint-output">約 520 中文字 / 600 英文字</div>
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-header">
+              <span class="slider-label">Prompt Caching 命中率</span>
+              <span class="slider-val" id="val-cache">30%</span>
+            </div>
+            <input id="in-cache" type="range" min="0" max="80" step="5" value="30" />
+            <div class="slider-hint">重複系統指令或長文件快取可慳 80%–98% Input 費用</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="verdict-banner">
+            <div class="verdict-tag">TokenHero 精明慳錢結論</div>
+            <div class="verdict-title" id="calc-verdict-title">計算中...</div>
+            <div class="verdict-sub" id="calc-verdict-sub"></div>
+          </div>
+
+          <div class="token-summary-strip">
+            <div class="mini-stat">
+              <div class="mini-stat-label">每月總輸入</div>
+              <div class="mini-stat-val" id="sum-input">1.20M</div>
+            </div>
+            <div class="mini-stat">
+              <div class="mini-stat-label">每月總輸出</div>
+              <div class="mini-stat-val" id="sum-output">0.48M</div>
+            </div>
+            <div class="mini-stat">
+              <div class="mini-stat-label">對標主流月費 ($20)</div>
+              <div class="mini-stat-val" id="sum-sub-ref">HK$156</div>
+            </div>
+          </div>
+
+          <h2 style="margin-bottom: 12px;">各模型每月預估 API 費用 vs 月費 <span style="font-size:12px;color:#DC2626;font-weight:700;">（紅底＝官方 API 不支援香港直連）</span></h2>
+          <div class="calc-bars" id="calc-bars"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: API TOKEN RATE CARD -->
+    <section id="view-api" class="section-view">
+      <div class="card">
+        <h2>2026年12月各大 AI 模型 API Token 價目表</h2>
+        <p class="card-desc">所有價格以每 100 萬 (1M) Tokens 計算。實際帳單可透過 Prompt Caching（快取折扣）及 Batch API（50% 折扣）大幅降低。<strong style="color:#DC2626;">紅色列代表官方 Developer API 不支援香港直接存取</strong>（香港企業可改經 Azure OpenAI 或 Google Cloud Vertex AI）。</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>供應商</th>
+                <th>模型名稱</th>
+                <th>香港狀態</th>
+                <th>定位</th>
+                <th>Input (每 1M)</th>
+                <th>Output (每 1M)</th>
+                <th>Cached Input</th>
+                <th>備註 / 特色</th>
+                <th>減價通知</th>
+              </tr>
+            </thead>
+            <tbody id="api-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- STICKY COMPARE BAR -->
+  <div class="compare-bar" id="compare-bar">
+    <div class="compare-bar-inner">
+      <div class="compare-chips" id="compare-chips"></div>
+      <div style="display:flex; gap:10px;">
+        <button id="btn-clear-compare" class="btn btn-outline" type="button" style="background:transparent;color:#CBD5E1;border-color:#475569;">清除</button>
+        <button id="btn-open-compare" class="btn btn-primary" type="button">立即並列比較</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- COMPARE MODAL -->
+  <div class="modal-backdrop" id="compare-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>方案並列詳細比較</h3>
+        <button id="btn-close-modal" class="modal-close" type="button" aria-label="關閉">✕</button>
+      </div>
+      <div class="modal-body" id="compare-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- B2B LEAD QUOTE MODAL -->
+  <div class="modal-backdrop" id="b2b-modal">
+    <div class="modal" style="max-width:560px;">
+      <div class="modal-header">
+        <h3>免費索取香港企業 AI 採購及合規報價</h3>
+        <button id="btn-close-b2b" class="modal-close" type="button" aria-label="關閉">✕</button>
+      </div>
+      <div class="modal-body">
+        <form id="b2b-form">
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="b2b-company">公司名稱 *</label>
+              <input id="b2b-company" type="text" required placeholder="例如：ABC Limited" />
+            </div>
+            <div class="form-field">
+              <label for="b2b-contact">聯絡人姓名 *</label>
+              <input id="b2b-contact" type="text" required placeholder="陳大文" />
+            </div>
+          </div>
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="b2b-email">公司電郵 *</label>
+              <input id="b2b-email" type="email" required placeholder="name@company.com.hk" />
+            </div>
+            <div class="form-field">
+              <label for="b2b-seats">預計使用人數</label>
+              <select id="b2b-seats">
+                <option value="2-10">2 – 10 人</option>
+                <option value="11-50">11 – 50 人</option>
+                <option value="51-300">51 – 300 人</option>
+                <option value="300+">300 人以上</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="b2b-interest">感興趣方案 / 需求</label>
+            <input id="b2b-interest" type="text" placeholder="例如：Microsoft 365 Copilot / Azure OpenAI / 阿里雲 Qwen" />
+          </div>
+          <div class="form-field">
+            <label for="b2b-notes">補充備註（可選）</label>
+            <textarea id="b2b-notes" rows="3" placeholder="例如：重視 SFC/PDPO 合規、現用 Google Workspace 或 Office 365..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-amber" style="width:100%;padding:11px;">提交免費評估請求</button>
+        </form>
+        <div id="b2b-success" class="form-success" style="display:none;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROMO ALERT SUBSCRIPTION MODAL -->
+  <div class="modal-backdrop" id="alert-modal">
+    <div class="modal" style="max-width:580px;">
+      <div class="modal-header" style="background:linear-gradient(90deg, #9A3412 0%, #EA580C 100%);">
+        <h3>🔔 設定 AI 月費及 Token 優惠即時通知</h3>
+        <button id="btn-close-alert" class="modal-close" type="button" aria-label="關閉">✕</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size:13px;color:#475569;margin-bottom:14px;">一旦你追蹤的 AI 模型推出限時減價、API Token 降價、送免費 Credits 或開放香港免 VPN 直連，我們會第一時間通知你。</p>
+        <form id="alert-form">
+          <div class="form-field">
+            <label>1. 選擇想追蹤的 AI 平台 / Token（可多選）：</label>
+            <div class="alert-chip-grid" id="alert-providers">
+              <button type="button" class="alert-chip active" data-ap="全部平台">全部平台</button>
+              <button type="button" class="alert-chip" data-ap="OpenAI">OpenAI / ChatGPT</button>
+              <button type="button" class="alert-chip" data-ap="Anthropic">Anthropic / Claude</button>
+              <button type="button" class="alert-chip" data-ap="Google">Google Gemini</button>
+              <button type="button" class="alert-chip" data-ap="Microsoft">Microsoft 365 Copilot</button>
+              <button type="button" class="alert-chip" data-ap="DeepSeek">DeepSeek</button>
+              <button type="button" class="alert-chip" data-ap="Kimi">Kimi</button>
+              <button type="button" class="alert-chip" data-ap="Qwen">Qwen 通義千問</button>
+              <button type="button" class="alert-chip" data-ap="WorkBuddy">WorkBuddy</button>
+              <button type="button" class="alert-chip" data-ap="Perplexity">Perplexity</button>
+              <button type="button" class="alert-chip" data-ap="xAI / X">xAI / Grok</button>
+              <button type="button" class="alert-chip" data-ap="豆包">豆包</button>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label>2. 想接收哪些通知類型？（可多選）</label>
+            <div class="alert-chip-grid" id="alert-types">
+              <button type="button" class="alert-chip active" data-at="月費限時減價 / 首月優惠">月費限時減價 / 首月優惠</button>
+              <button type="button" class="alert-chip active" data-at="API Token 降價 / 免費額度">API Token 降價 / 免費額度</button>
+              <button type="button" class="alert-chip" data-at="學生 / 企業獨家優惠碼">學生 / 企業獨家優惠碼</button>
+              <button type="button" class="alert-chip" data-at="香港開放免 VPN 直連消息">香港開放免 VPN 直連消息</button>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="alert-email">3. 接收電郵 *</label>
+              <input id="alert-email" type="email" required placeholder="you@example.com" />
+            </div>
+            <div class="form-field">
+              <label for="alert-channel">偏好即時渠道（可選）</label>
+              <select id="alert-channel">
+                <option value="email">電郵即時通知</option>
+                <option value="email+browser">電郵 + 瀏覽器桌面通知</option>
+                <option value="email+tg">電郵 + Telegram / WhatsApp 頻道</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="alert-target">指定目標模型或心水價位（可選）</label>
+            <input id="alert-target" type="text" placeholder="例如：Claude Sonnet API 降價 / Google AI Pro 年繳優惠" />
+          </div>
+
+          <button type="submit" class="btn btn-amber" style="width:100%;padding:11px;">立即開啟免費優惠通知</button>
+        </form>
+        <div id="alert-success" class="form-success" style="display:none;"></div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <nav class="footer-nav" aria-label="頁尾導覽">
+      <a href="./index.html">首頁格價</a>
+      <a href="./about.html">關於 TokenHero 與評分準則</a>
+      <a href="./disclosure.html">聯盟行銷披露聲明</a>
+      <a href="./privacy.html">私隱政策 (PDPO)</a>
+    </nav>
+    <h4>資料來源與價格核實（2026年12月）</h4>
+    <div class="sources-list">
+      <span><a href="https://suprmind.ai/hub/chatgpt/pricing/">ChatGPT Pricing (Suprmind.ai)</a></span>
+      <span><a href="https://benchlm.ai/chatgpt/pricing-plans">ChatGPT Plans 2026 (BenchLM)</a></span>
+      <span><a href="https://www.layer3labs.io/guides/claude-pricing">Claude Pricing 2026 (Layer3Labs)</a></span>
+      <span><a href="https://endless.app/blog/claude-pricing">Claude Pricing Dec 2026 (Endless)</a></span>
+      <span><a href="https://www.ai-toolbox.co/gemini-models/gemini-pricing-plans-2026">Gemini Pricing Plans 2026 (AI Toolbox)</a></span>
+      <span><a href="https://www.sentra.app/articles/google-ai-pro">Google AI Pro vs Ultra (Sentra)</a></span>
+      <span><a href="https://www.simular.ai/alternatives/perplexity-pricing">Perplexity Pricing 2026 (Simular)</a></span>
+      <span><a href="https://aibusinessweekly.net/p/ai-pricing-guide-2026">AI Pricing Guide Dec 2026 (AI Business Weekly)</a></span>
+      <span><a href="https://www.aieatingtheworld.com/articles/cursor-pricing">Cursor / Grok Build &amp; X Subscription (AETW)</a></span>
+      <span><a href="https://felloai.com/ai-pricing-comparison/">Complete AI Cost Comparison 2026 (Fello AI)</a></span>
+      <span><a href="https://www.spheron.network/blog/llm-api-pricing-comparison-gpt-claude-gemini-deepseek-2026/">LLM API Pricing 2026 (Spheron)</a></span>
+      <span><a href="https://gitautoreview.com/tools/llm-pricing">API Pricing Comparison (Git AutoReview)</a></span>
+      <span><a href="https://marketingcat.io/en/chatgpt-hong-kong-availability-rules/">OpenAI / ChatGPT 香港可用性 (MarketingCat)</a></span>
+      <span><a href="https://teamorouter.com/blogs/claude-hong-kong-vpn-suspension-2026">Claude 香港限制與 VPN 封號 (TeamoRouter)</a></span>
+      <span><a href="https://www.ssdnodes.com/learn/gemini-in-hong-kong-app-api-and-billing">Google Gemini 香港 App 與 API 狀態 (SSD Nodes)</a></span>
+      <span><a href="https://www.ptsconsulting.com.hk/blog/state-of-ai-in-hong-kong-business-2026">香港 AI 工具可用性總覽 (PTS Consulting)</a></span>
+      <span><a href="https://www.ud.hk/resources/ai/copilot-business-pricing-hong-kong-2026-10-16">Microsoft 365 Copilot 香港定價 (UD Blockchain)</a></span>
+      <span><a href="https://marketingcat.io/en/microsoft-copilot-hong-kong-guide/">Microsoft Copilot 香港企業指南 (MarketingCat)</a></span>
+      <span><a href="https://threatfrontier.com/articles/kimi-k3-1-pro-pricing-api-membership-vs-claude-chatgpt">Kimi K3.1 Pro 會員及 API 定價 (ThreatFrontier)</a></span>
+      <span><a href="https://www.cloudzero.com/blog/qwen-api-pricing/">Qwen / 通義千問 API 地區與定價 (CloudZero)</a></span>
+      <span><a href="https://www.workbuddy.ai/docs/workbuddy/pricing">WorkBuddy 官方定價 (WorkBuddy Docs)</a></span>
+      <span><a href="https://api-ai.cc/en/subscriptions/doubao-pro">豆包 Doubao Pro 定價 (API-AI)</a></span>
+      <span><a href="https://ofox.ai/blog/doubao-seed-2-0-api-guide-bytedance-budget-llm-2026/">Doubao Seed 2.0 API 定價 (Ofox AI)</a></span>
+    </div>
+    <p>免責聲明：以上美元定價為 2026 年 12 月公開美國定價（未計各地稅項），港幣價格按 1 USD ≈ HK$7.80 換算僅供參考。香港可用性以各供應商官方支援地區名單為準，各供應商會不定期調整地區政策及定價，訂閱前請以官方頁面為準。</p>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>
