@@ -3,10 +3,10 @@
     "siteName": "AITokenMet",
     "lastUpdated": "2026-12-23",
     "fxHkd": 7.8,
-    "b2bFormEndpoint": "https://tokenhero-api.tokenhero-api.workers.dev/api/b2b",
+    "b2bFormEndpoint": "https://aitokenmet-api.tokenhero-api.workers.dev/api/b2b",
     "contactEmail": "contact@aitokenmet.hk",
-    "alertFormEndpoint": "https://tokenhero-api.tokenhero-api.workers.dev/api/subscribe",
-    "telegramChannelUrl": "https://t.me/TokenHeroHK"
+    "alertFormEndpoint": "https://aitokenmet-api.tokenhero-api.workers.dev/api/subscribe",
+    "telegramChannelUrl": "https://t.me/AITokenMetHK"
   },
   "plans": [
     {
