@@ -11,7 +11,14 @@
   <meta property="og:locale" content="zh_HK" />
   <meta property="og:title" content="TokenHero — 香港 AI 模型月費及 API Token 格價比較平台 (2026)" />
   <meta property="og:description" content="30 秒按用途、預算與香港免 VPN 條件配對最抵 AI 方案，內置月費 vs API 按量慳錢計算機。" />
+  <meta property="og:url" content="https://dickytse-jpg.github.io/TokenHero/" />
+  <meta property="og:image" content="https://dickytse-jpg.github.io/TokenHero/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://dickytse-jpg.github.io/TokenHero/og-image.png" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="canonical" href="https://dickytse-jpg.github.io/TokenHero/" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -25,6 +32,62 @@
     "operatingSystem": "Web",
     "inLanguage": "zh-HK",
     "description": "比較各大 AI 模型月費訂閱計劃、香港免 VPN 可用狀態及 API Token 成本計算機。"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "2026 年香港有哪幾款 AI 工具可以免 VPN 直接使用？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "香港目前可免 VPN 直接使用的主流 AI 平台包括 Google Gemini（Google AI Plus / Pro / Ultra）、Microsoft 365 Copilot、Perplexity、xAI / Grok、DeepSeek、Kimi、Qwen 通義千問、WorkBuddy 及豆包。OpenAI (ChatGPT) 及 Anthropic (Claude) 官方目前仍不支援香港直連。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "香港用 VPN 訂閱 ChatGPT 或 Claude 會有封號風險嗎？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "有風險。OpenAI 與 Anthropic 均嚴格限制不支援地區的存取與非支援地區信用卡付款，使用 VPN 註冊或長期登入有機會導致帳號停用或餘額受影響。如需合法穩定使用 GPT 或 Claude 模型，香港用戶可考慮 Microsoft 365 Copilot 或經 Azure OpenAI / Vertex AI 等企業雲端渠道。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "一般個人用戶應該買月費訂閱，還是用 API 按量付費更慳錢？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "如果每日發問少於 20 次或偶爾處理文件，使用香港免 VPN 的 DeepSeek V4 Flash、Qwen3.8-Flash 或 Doubao Seed 2.0 Lite API 按量計費，每月可能只需數元至數十元港幣。如果每日高頻寫 Code、深度研究或需要附送雲端空間，US$20 主流月費會更抵用。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "香港學生有什麼 AI 半價或免費優惠？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "認證大專或中學學生／教師可用半價 US$10/月（約 HK$78）訂閱 Perplexity Education Pro，內置 Learn Mode 溫書測驗與論文引用。零預算則可免費使用 DeepSeek V4 及 Qwen 通義千問網頁版。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "香港公司採購 AI 工具如何符合 PDPO 及企業數據合規？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "企業應選擇具商業數據保障合約、預設不將客戶資料用於模型訓練的方案，例如 Microsoft 365 Copilot Business、Google Workspace Gemini 或阿里雲香港節點 API，避免員工將機密資料貼上免費消費級或數據儲存於不受控地區的平台。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "TokenHero 的減價與優惠通知會如何發送？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "TokenHero 每日自動比對最新定價與優惠快照，只會按你勾選的追蹤平台、通知類型（如月費減價、API 降價、學生企業碼、香港免 VPN 開放）及目標關鍵字寄出個人化電郵摘要，並支援每封電郵一鍵退訂。"
+        }
+      }
+    ]
   }
   </script>
 </head>
@@ -99,7 +162,10 @@
     <section class="promo-ticker" id="promo-ticker" aria-label="最新 AI 限時優惠快訊">
       <div class="promo-ticker-top">
         <div class="promo-ticker-title"><span class="pulse-dot"></span>最新 AI 月費及 Token 限時優惠快訊</div>
-        <button id="btn-ticker-alert" class="btn btn-amber" type="button" style="padding:6px 13px;font-size:12px;">🔔 訂閱減價 / 促銷即時通知</button>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <a id="btn-ticker-tg" class="btn btn-outline" href="#" target="_blank" rel="noopener noreferrer" style="display:none;padding:6px 12px;font-size:12px;">✈️ 加入 Telegram 優惠頻道</a>
+          <button id="btn-ticker-alert" class="btn btn-amber" type="button" style="padding:6px 13px;font-size:12px;">🔔 訂閱減價 / 促銷即時通知</button>
+        </div>
       </div>
       <div class="promo-items" id="promo-items"></div>
     </section>
@@ -218,6 +284,20 @@
 
       <div class="plans-list" id="plans-list"></div>
 
+      <!-- PRICE CHANGELOG / HISTORY -->
+      <section class="card changelog-section" id="changelog-section" aria-label="近期 AI 價格變動紀錄">
+        <div class="changelog-header">
+          <div>
+            <h2 style="margin-bottom:4px;">📈 近期 AI 減價與優惠變動紀錄</h2>
+            <p class="card-desc" style="margin-bottom:0;">系統每日自動比對最新價格快照，記錄減價、API 降價及限時促銷動向。</p>
+          </div>
+          <button id="btn-changelog-alert" class="btn btn-outline" type="button" style="padding:6px 12px;font-size:12px;">🔔 收到新變動通知我</button>
+        </div>
+        <div class="changelog-list" id="changelog-list">
+          <div class="changelog-empty">正在載入最新價格變動紀錄...</div>
+        </div>
+      </section>
+
       <!-- B2B Lead Generation Banner -->
       <div class="b2b-banner">
         <div>
@@ -332,13 +412,46 @@
         </div>
       </div>
     </section>
+
+    <!-- FAQ ACCORDION (Matches FAQPage Schema) -->
+    <section class="card faq-section" id="faq-section" aria-label="香港 AI 月費及 API 常見問題">
+      <h2>常見問題 (FAQ)</h2>
+      <p class="card-desc">整理香港用戶訂閱 AI 月費、免 VPN 使用及 API 慳錢最常見疑問。</p>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>2026 年香港有哪幾款 AI 工具可以免 VPN 直接使用？</summary>
+          <div class="faq-answer">香港目前可免 VPN 直接使用的主流 AI 平台包括 Google Gemini（Google AI Plus / Pro / Ultra）、Microsoft 365 Copilot、Perplexity、xAI / Grok、DeepSeek、Kimi、Qwen 通義千問、WorkBuddy 及豆包。OpenAI (ChatGPT) 及 Anthropic (Claude) 官方目前仍不支援香港直連。</div>
+        </details>
+        <details class="faq-item">
+          <summary>香港用 VPN 訂閱 ChatGPT 或 Claude 會有封號風險嗎？</summary>
+          <div class="faq-answer">有風險。OpenAI 與 Anthropic 均嚴格限制不支援地區的存取與非支援地區信用卡付款，使用 VPN 註冊或長期登入有機會導致帳號停用或餘額受影響。如需合法穩定使用 GPT 或 Claude 模型，香港用戶可考慮 Microsoft 365 Copilot 或經 Azure OpenAI / Vertex AI 等企業雲端渠道。</div>
+        </details>
+        <details class="faq-item">
+          <summary>一般個人用戶應該買月費訂閱，還是用 API 按量付費更慳錢？</summary>
+          <div class="faq-answer">如果每日發問少於 20 次或偶爾處理文件，使用香港免 VPN 的 DeepSeek V4 Flash、Qwen3.8-Flash 或 Doubao Seed 2.0 Lite API 按量計費，每月可能只需數元至數十元港幣。如果每日高頻寫 Code、深度研究或需要附送雲端空間，US$20 主流月費會更抵用。</div>
+        </details>
+        <details class="faq-item">
+          <summary>香港學生有什麼 AI 半價或免費優惠？</summary>
+          <div class="faq-answer">認證大專或中學學生／教師可用半價 US$10/月（約 HK$78）訂閱 Perplexity Education Pro，內置 Learn Mode 溫書測驗與論文引用。零預算則可免費使用 DeepSeek V4 及 Qwen 通義千問網頁版。</div>
+        </details>
+        <details class="faq-item">
+          <summary>香港公司採購 AI 工具如何符合 PDPO 及企業數據合規？</summary>
+          <div class="faq-answer">企業應選擇具商業數據保障合約、預設不將客戶資料用於模型訓練的方案，例如 Microsoft 365 Copilot Business、Google Workspace Gemini 或阿里雲香港節點 API，避免員工將機密資料貼上免費消費級或數據儲存於不受控地區的平台。</div>
+        </details>
+        <details class="faq-item">
+          <summary>TokenHero 的減價與優惠通知會如何發送？</summary>
+          <div class="faq-answer">TokenHero 每日自動比對最新定價與優惠快照，只會按你勾選的追蹤平台、通知類型（如月費減價、API 降價、學生企業碼、香港免 VPN 開放）及目標關鍵字寄出個人化電郵摘要，並支援每封電郵一鍵退訂。</div>
+        </details>
+      </div>
+    </section>
   </main>
 
   <!-- STICKY COMPARE BAR -->
   <div class="compare-bar" id="compare-bar">
     <div class="compare-bar-inner">
       <div class="compare-chips" id="compare-chips"></div>
-      <div style="display:flex; gap:10px;">
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button id="btn-share-compare" class="btn btn-outline" type="button" style="background:transparent;color:#E2E8F0;border-color:#64748B;">🔗 複製比較連結</button>
         <button id="btn-clear-compare" class="btn btn-outline" type="button" style="background:transparent;color:#CBD5E1;border-color:#475569;">清除</button>
         <button id="btn-open-compare" class="btn btn-primary" type="button">立即並列比較</button>
       </div>
@@ -350,7 +463,10 @@
     <div class="modal">
       <div class="modal-header">
         <h3>方案並列詳細比較</h3>
-        <button id="btn-close-modal" class="modal-close" type="button" aria-label="關閉">✕</button>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <button id="btn-modal-share-compare" class="btn btn-outline" type="button" style="padding:5px 10px;font-size:12px;background:rgba(255,255,255,0.12);color:#FFFFFF;border-color:rgba(255,255,255,0.35);">🔗 複製分享連結</button>
+          <button id="btn-close-modal" class="modal-close" type="button" aria-label="關閉">✕</button>
+        </div>
       </div>
       <div class="modal-body" id="compare-modal-body"></div>
     </div>
@@ -451,9 +567,8 @@
             <div class="form-field">
               <label for="alert-channel">偏好即時渠道（可選）</label>
               <select id="alert-channel">
-                <option value="email">電郵即時通知</option>
-                <option value="email+browser">電郵 + 瀏覽器桌面通知</option>
-                <option value="email+tg">電郵 + Telegram / WhatsApp 頻道</option>
+                <option value="email">電郵即時通知（按個人偏好分眾推送）</option>
+                <option value="email+tg">電郵 + Telegram 優惠頻道</option>
               </select>
             </div>
           </div>
@@ -464,6 +579,7 @@
           </div>
 
           <button type="submit" class="btn btn-amber" style="width:100%;padding:11px;">立即開啟免費優惠通知</button>
+          <a id="alert-tg-link" class="btn btn-outline" href="#" target="_blank" rel="noopener noreferrer" style="display:none;width:100%;text-align:center;margin-top:8px;padding:9px;font-size:13px;">✈️ 同時加入 TokenHero Telegram 優惠頻道</a>
         </form>
         <div id="alert-success" class="form-success" style="display:none;"></div>
       </div>
