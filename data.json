@@ -5,7 +5,8 @@
     "fxHkd": 7.8,
     "b2bFormEndpoint": "https://tokenhero-api.tokenhero-api.workers.dev/api/b2b",
     "contactEmail": "contact@tokenhero.hk",
-    "alertFormEndpoint": "https://tokenhero-api.tokenhero-api.workers.dev/api/subscribe"
+    "alertFormEndpoint": "https://tokenhero-api.tokenhero-api.workers.dev/api/subscribe",
+    "telegramChannelUrl": "https://t.me/TokenHeroHK"
   },
   "plans": [
     {
