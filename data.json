@@ -3,9 +3,9 @@
     "siteName": "TokenHero",
     "lastUpdated": "2026-12-23",
     "fxHkd": 7.8,
-    "b2bFormEndpoint": "",
+    "b2bFormEndpoint": "https://tokenhero-api.tokenhero-api.workers.dev/api/b2b",
     "contactEmail": "contact@tokenhero.hk",
-    "alertFormEndpoint": ""
+    "alertFormEndpoint": "https://tokenhero-api.tokenhero-api.workers.dev/api/subscribe"
   },
   "plans": [
     {
