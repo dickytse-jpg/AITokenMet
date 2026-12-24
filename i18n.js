@@ -1032,9 +1032,9 @@
       heroCtaMatch: '30 秒幫我揀 AI →',
       heroCtaApi: '睇 API 價目 →',
       formSubmitting: '提交中，請稍候...',
-      alertErrNet: '未能連線伺服器，訂閱尚未完成。請稍後重試，或電郵至 dickytse@solvefcconsult.com。',
+      alertErrNet: '未能連線伺服器，訂閱尚未完成。請稍後重試，或電郵至 contact@aitokenmet.com。',
       alertErrServer: msg => '訂閱未能完成：' + (msg || '請檢查電郵格式後重試。'),
-      b2bErrNet: '未能連線伺服器，查詢尚未送出。請稍後重試，或直接電郵至 dickytse@solvefcconsult.com。',
+      b2bErrNet: '未能連線伺服器，查詢尚未送出。請稍後重試，或直接電郵至 contact@aitokenmet.com。',
       b2bErrServer: msg => '查詢未能送出：' + (msg || '請檢查資料後重試。'),
       privacyConsentHtml: '我已閱讀並同意 <a href="./privacy.html" target="_blank" rel="noopener">私隱政策 (PDPO)</a>，明白所填電郵及資料將用於處理此請求。',
       footerEnterpriseApi: '企業 API / Token 採購',
@@ -1370,9 +1370,9 @@
       heroCtaMatch: '30-Sec AI Match →',
       heroCtaApi: 'See API Rates →',
       formSubmitting: 'Submitting...',
-      alertErrNet: 'Network error: subscription was not saved. Please retry or email dickytse@solvefcconsult.com.',
+      alertErrNet: 'Network error: subscription was not saved. Please retry or email contact@aitokenmet.com.',
       alertErrServer: msg => 'Could not subscribe: ' + (msg || 'Please verify your email and retry.'),
-      b2bErrNet: 'Network error: inquiry was not sent. Please retry or email dickytse@solvefcconsult.com.',
+      b2bErrNet: 'Network error: inquiry was not sent. Please retry or email contact@aitokenmet.com.',
       b2bErrServer: msg => 'Could not submit inquiry: ' + (msg || 'Please check your details and retry.'),
       privacyConsentHtml: 'I have read and agree to the <a href="./privacy.html" target="_blank" rel="noopener">Privacy Policy (PDPO)</a> and consent to using my details to process this request.',
       footerEnterpriseApi: 'Enterprise API / Token',
@@ -1836,7 +1836,7 @@
         title: '關於我們 — AITokenMet',
         html: `<h1>關於 AITokenMet 與評分準則</h1>
 <p><strong>最後更新日期：2026 年 12 月 24 日</strong></p>
-<p><strong>AITokenMet</strong> 由香港獨立顧問與數碼合規團隊 <strong>SolveFC Consult</strong> 營運，專為香港個人用戶、學生、開發者及中小企提供 AI 模型月費與 API Token 格價比較。官方聯絡電郵：<code>dickytse@solvefcconsult.com</code>。</p>
+<p><strong>AITokenMet</strong> 由香港獨立顧問與數碼合規團隊 <strong>SolveFC Consult</strong> 營運，專為香港個人用戶、學生、開發者及中小企提供 AI 模型月費與 API Token 格價比較。官方聯絡電郵：<code>contact@aitokenmet.com</code>。</p>
 <h2>為什麼建立 AITokenMet？</h2>
 <p>AI 訂閱收費與 Token 價目變化極快，加上香港面臨獨特的官方地區限制（例如部分美國模型不支援香港直連、部分服務只支援網頁版而不支援 Developer API）。我們致力提供清晰、透明、以港幣直覺呈現的獨立比較工具。</p>
 <h2>綜合評分「★ 5.0」點樣計算？</h2>
@@ -1856,7 +1856,7 @@
         title: 'About Us — AITokenMet',
         html: `<h1>About AITokenMet & Rating Formula</h1>
 <p><strong>Last Updated: December 24, 2026</strong></p>
-<p><strong>AITokenMet</strong> is operated by <strong>SolveFC Consult</strong>, an independent Hong Kong consulting and digital compliance practice helping individuals, students, developers, and SMEs compare AI subscriptions and API token rates. Contact: <code>dickytse@solvefcconsult.com</code>.</p>
+<p><strong>AITokenMet</strong> is operated by <strong>SolveFC Consult</strong>, an independent Hong Kong consulting and digital compliance practice helping individuals, students, developers, and SMEs compare AI subscriptions and API token rates. Contact: <code>contact@aitokenmet.com</code>.</p>
 <h2>How Our “★ 5.0” Score Is Calculated</h2>
 <p>Every star rating (such as <code>★ 4.7</code>) uses a transparent weighted formula out of 5.0 — never influenced by referral commissions:</p>
 <ul>
@@ -1876,7 +1876,7 @@
         title: '聯盟行銷披露聲明 — AITokenMet',
         html: `<h1>聯盟行銷及商業合作披露聲明</h1>
 <p><strong>最後更新日期：2026 年 12 月 24 日</strong></p>
-<p><strong>營運者：</strong>AITokenMet（由 SolveFC Consult 營運）｜<strong>聯絡電郵：</strong><code>dickytse@solvefcconsult.com</code></p>
+<p><strong>營運者：</strong>AITokenMet（由 SolveFC Consult 營運）｜<strong>聯絡電郵：</strong><code>contact@aitokenmet.com</code></p>
 <p>為維持 <strong>AITokenMet</strong> 免費向香港公眾提供最新 AI 格價、API 成本計算機及合規資訊，本網站採用透明的兩階段商業模式：第一階段為聯盟行銷（Affiliate Marketing）及企業轉介（Lead Referral）；第二階段為與授權雲端夥伴合作的企業導入及顧問方案。</p>
 <h2>三類商業連結標籤定義</h2>
 <ul>
@@ -1900,7 +1900,7 @@
         title: 'Affiliate Disclosure — AITokenMet',
         html: `<h1>Affiliate & Commercial Partnership Disclosure</h1>
 <p><strong>Last Updated: December 24, 2026</strong></p>
-<p><strong>Operator:</strong> AITokenMet (operated by SolveFC Consult) | <strong>Contact:</strong> <code>dickytse@solvefcconsult.com</code></p>
+<p><strong>Operator:</strong> AITokenMet (operated by SolveFC Consult) | <strong>Contact:</strong> <code>contact@aitokenmet.com</code></p>
 <p>To keep <strong>AITokenMet</strong> free for Hong Kong users, we use a transparent two-stage model: (1) affiliate marketing and lead referrals, and (2) enterprise implementation partnerships with authorized cloud vendors.</p>
 <h2>Three Link Badge Definitions</h2>
 <ul>
@@ -1926,7 +1926,7 @@
         title: '企業合規與安全聲明 — AITokenMet',
         html: `<h1>企業合規、資安透明度與零留存聲明</h1>
 <p><strong>最後更新日期：2026 年 12 月 24 日</strong></p>
-<p><strong>營運主體：</strong>AITokenMet（由香港獨立顧問與數碼合規團隊 <strong>SolveFC Consult</strong> 營運）｜<strong>聯絡電郵：</strong><code>dickytse@solvefcconsult.com</code>（香港商業登記及正式報價合約文件於企業查詢確認後提供）。</p>
+<p><strong>營運主體：</strong>AITokenMet（由香港獨立顧問與數碼合規團隊 <strong>SolveFC Consult</strong> 營運）｜<strong>聯絡電郵：</strong><code>contact@aitokenmet.com</code>（香港商業登記及正式報價合約文件於企業查詢確認後提供）。</p>
 <h2>1. 零留存 (Zero Data Retention) 與 API 數據鏈路承諾</h2>
 <ul>
   <li>在現階段比較與導流服務中，<strong>AITokenMet 絕不代理、攔截、記錄或儲存任何客戶的 API Key、Prompt 或模型回應內容</strong>。</li>
@@ -1944,13 +1944,13 @@
   <li>不販售來歷不明的共享帳號、逆向工程接口或違反供應商服務條款之黑卡代充。</li>
   <li>不要求企業在比較階段上傳機密業務數據或正式 API Key。</li>
 </ul>
-<p>如貴公司需要簽署保密協議（NDA）或查詢香港合規 API 部署評估，請前往 <a href="./enterprise-api.html">企業 API / Token 採購頁</a> 或電郵至 <code>dickytse@solvefcconsult.com</code>。</p>`
+<p>如貴公司需要簽署保密協議（NDA）或查詢香港合規 API 部署評估，請前往 <a href="./enterprise-api.html">企業 API / Token 採購頁</a> 或電郵至 <code>contact@aitokenmet.com</code>。</p>`
       },
       en: {
         title: 'Security & Compliance — AITokenMet',
         html: `<h1>Enterprise Security, Compliance & Zero Data Retention</h1>
 <p><strong>Last Updated: December 24, 2026</strong></p>
-<p><strong>Operator:</strong> AITokenMet (operated by <strong>SolveFC Consult</strong>, Hong Kong) | <strong>Contact:</strong> <code>dickytse@solvefcconsult.com</code> (Hong Kong BR and formal contract documentation available upon qualified B2B engagement).</p>
+<p><strong>Operator:</strong> AITokenMet (operated by <strong>SolveFC Consult</strong>, Hong Kong) | <strong>Contact:</strong> <code>contact@aitokenmet.com</code> (Hong Kong BR and formal contract documentation available upon qualified B2B engagement).</p>
 <h2>1. Zero Data Retention (ZDR) & API Data Path</h2>
 <ul>
   <li><strong>AITokenMet never proxies, intercepts, logs, or stores customer API keys, prompts, or model completions.</strong></li>
@@ -1968,7 +1968,7 @@
   <li>We do not sell shared consumer accounts, reverse-engineered endpoints, or ToS-violating top-ups.</li>
   <li>We never ask for production API keys or confidential prompts during comparison.</li>
 </ul>
-<p>Visit our <a href="./enterprise-api.html">Enterprise API / Token Procurement page</a> or email <code>dickytse@solvefcconsult.com</code> for NDA or compliance consultations.</p>`
+<p>Visit our <a href="./enterprise-api.html">Enterprise API / Token Procurement page</a> or email <code>contact@aitokenmet.com</code> for NDA or compliance consultations.</p>`
       }
     },
     verify: {
@@ -1993,7 +1993,7 @@
 <h2>4. 禁止付費改排名承諾</h2>
 <p>任何供應商或授權代理均<strong>無法透過付費、贊助或提高佣金比率</strong>改變 Top 3 智能配對排序或隱瞞香港連線限制。</p>
 <h2>5. 修正時間與讀者報錯</h2>
-<p>如發現任何定價過期、優惠碼失效或香港連線狀態改變，請電郵至 <code>dickytse@solvefcconsult.com</code>（主旨註明模型名稱及官方連結），我們一般於 <strong>24 小時內</strong> 複核並修正；你亦可在每張方案卡底部的「香港實測回報」一鍵投票反映最新情況。</p>`
+<p>如發現任何定價過期、優惠碼失效或香港連線狀態改變，請電郵至 <code>contact@aitokenmet.com</code>（主旨註明模型名稱及官方連結），我們一般於 <strong>24 小時內</strong> 複核並修正；你亦可在每張方案卡底部的「香港實測回報」一鍵投票反映最新情況。</p>`
       },
       en: {
         title: 'How We Verify Data — AITokenMet',
@@ -2016,7 +2016,7 @@
 <h2>4. Strict No-Paid-Ranking Policy</h2>
 <p>No vendor or partner can <strong>pay to improve ranking</strong>, hide Hong Kong restrictions, or alter Top-3 matching weights.</p>
 <h2>5. Correction Turnaround & Reporting Errors</h2>
-<p>Spotted an outdated price or policy change? Email <code>dickytse@solvefcconsult.com</code> with the model name and official URL — we review and fix verified corrections within <strong>24 hours</strong>. You can also submit instant feedback on any card’s HK Community Reports bar.</p>`
+<p>Spotted an outdated price or policy change? Email <code>contact@aitokenmet.com</code> with the model name and official URL — we review and fix verified corrections within <strong>24 hours</strong>. You can also submit instant feedback on any card’s HK Community Reports bar.</p>`
       }
     },
     privacy: {
@@ -2024,7 +2024,7 @@
         title: '私隱政策 — AITokenMet',
         html: `<h1>私隱政策聲明 (PDPO)</h1>
 <p><strong>最後更新日期：2026 年 12 月 24 日</strong></p>
-<p><strong>資料控制者：</strong>AITokenMet（由 SolveFC Consult 營運）｜<strong>聯絡電郵：</strong><code>dickytse@solvefcconsult.com</code></p>
+<p><strong>資料控制者：</strong>AITokenMet（由 SolveFC Consult 營運）｜<strong>聯絡電郵：</strong><code>contact@aitokenmet.com</code></p>
 <p>AITokenMet 致力遵守香港《個人資料（私隱）條例》（第 486 章，PDPO）保障訪客個人資料。</p>
 <h2>1. 我們收集哪些資料與用途？</h2>
 <ul>
@@ -2045,13 +2045,13 @@
   <li><strong>匿名統計與每日 IP 雜湊</strong>：僅用於彙總統計，不還原真實 IP。</li>
 </ul>
 <h2>4. 查閱、更正及刪除權利</h2>
-<p>你可隨時電郵至 <code>dickytse@solvefcconsult.com</code> 要求查閱、更正或刪除你的個人資料，我們一般於 7 個工作天內處理。</p>`
+<p>你可隨時電郵至 <code>contact@aitokenmet.com</code> 要求查閱、更正或刪除你的個人資料，我們一般於 7 個工作天內處理。</p>`
       },
       en: {
         title: 'Privacy Policy — AITokenMet',
         html: `<h1>Privacy Policy (PDPO)</h1>
 <p><strong>Last Updated: December 24, 2026</strong></p>
-<p><strong>Data Controller:</strong> AITokenMet (operated by SolveFC Consult) | <strong>Contact:</strong> <code>dickytse@solvefcconsult.com</code></p>
+<p><strong>Data Controller:</strong> AITokenMet (operated by SolveFC Consult) | <strong>Contact:</strong> <code>contact@aitokenmet.com</code></p>
 <p>AITokenMet complies with Hong Kong’s Personal Data (Privacy) Ordinance (Cap. 486, PDPO).</p>
 <h2>1. Data We Collect & Purpose</h2>
 <ul>
@@ -2071,7 +2071,7 @@
   <li><strong>B2B Leads</strong>: Retained up to <strong>24 months</strong> after last contact for quote follow-up and audit purposes.</li>
 </ul>
 <h2>4. Access, Correction & Deletion</h2>
-<p>Email <code>dickytse@solvefcconsult.com</code> anytime to access, update, or erase your personal data (typically processed within 7 business days).</p>`
+<p>Email <code>contact@aitokenmet.com</code> anytime to access, update, or erase your personal data (typically processed within 7 business days).</p>`
       }
     },
   };
