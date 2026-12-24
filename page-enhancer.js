@@ -1,7 +1,7 @@
 (function () {
   'use strict';
 
-  const API_BASE = 'https://aitokenmet-api.tokenhero-api.workers.dev';
+  const API_BASE = 'https://api.aitokenmet.com';
   const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'];
 
   function captureUtm() {
