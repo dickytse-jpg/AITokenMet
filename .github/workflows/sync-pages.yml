@@ -1,0 +1,46 @@
+name: Sync Static Pages from data.json
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - data.json
+      - scripts/sync-static-pages.mjs
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-static-pages:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Regenerate static HTML blocks & sitemap.xml
+        run: node scripts/sync-static-pages.mjs
+
+      - name: Verify JS syntax
+        run: |
+          node --check app.js
+          node --check i18n.js
+          node --check page-enhancer.js
+
+      - name: Commit synced pages if changed
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add index.html subscriptions.html api.html hk-ai-api-pricing.html deepseek-api-hk.html student-ai-deals-hk.html sitemap.xml
+            git commit -m "chore: auto-sync static pages from data.json [skip ci]"
+            git push
+          else
+            echo "All static pages are already in sync."
+          fi
