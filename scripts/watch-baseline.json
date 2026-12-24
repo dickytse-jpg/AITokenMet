@@ -1,0 +1,61 @@
+{
+  "updatedAt": "2026-12-24T00:11:35.311Z",
+  "hkPages": {
+    "Anthropic": {
+      "url": "https://docs.anthropic.com/en/api/supported-regions",
+      "mentionsHongKong": false,
+      "hash": "33428e33e90fc33dfb003d23208ae80230bea5281d99b74ed22cd7a0192eb608",
+      "checkedAt": "2026-12-24T00:11:36.282Z",
+      "status": "ok"
+    },
+    "Google": {
+      "url": "https://ai.google.dev/gemini-api/docs/available-regions",
+      "mentionsHongKong": false,
+      "hash": "bbdf11592c98bf8969d422b9fecdc1d3da5ba513d7e288478d6f26b7ab244efb",
+      "checkedAt": "2026-12-24T00:11:37.028Z",
+      "status": "ok"
+    },
+    "Microsoft": {
+      "url": "https://learn.microsoft.com/en-us/copilot/microsoft-365/microsoft-365-copilot-requirements",
+      "mentionsHongKong": false,
+      "hash": "8d2f1135a770154ad849f3318a201c4544f35be09bd0ad4fe1be59209531db8c",
+      "checkedAt": "2026-12-24T00:11:37.744Z",
+      "status": "ok"
+    },
+    "DeepSeek": {
+      "url": "https://api-docs.deepseek.com/",
+      "mentionsHongKong": false,
+      "hash": "2b3a6d8ad831ebc44801dfbe29f00a8ef35fae42b1066a215266d6cde377b61a",
+      "checkedAt": "2026-12-24T00:11:37.863Z",
+      "status": "ok"
+    },
+    "Kimi": {
+      "url": "https://platform.moonshot.ai/docs/overview",
+      "mentionsHongKong": false,
+      "hash": "330a8ecc4899575ffc689938040665de47e0595f920f7f2df793b80a04a9762a",
+      "checkedAt": "2026-12-24T00:11:38.769Z",
+      "status": "ok"
+    },
+    "Qwen": {
+      "url": "https://www.alibabacloud.com/help/en/model-studio/getting-started/regions",
+      "mentionsHongKong": false,
+      "hash": "d6492098871a087555ea2737c3c5d892b9f6c4f6a697a29b9629c7476a9e3421",
+      "checkedAt": "2026-12-24T00:11:39.492Z",
+      "status": "ok"
+    },
+    "WorkBuddy": {
+      "url": "https://www.workbuddy.ai/docs/workbuddy/pricing",
+      "mentionsHongKong": false,
+      "hash": "47e6d5c8ef7bf28ed334c5c6049ab5fe0148f2264e5bb21927ac359f2bb19def",
+      "checkedAt": "2026-12-24T00:11:39.653Z",
+      "status": "ok"
+    },
+    "豆包": {
+      "url": "https://docs.byteplus.com/en/docs/ModelArk/1099455",
+      "mentionsHongKong": false,
+      "hash": "c098f163ab7599cd9025f0d1dae1d2c346bf6e1ca4ab780ca78ba9578e0af040",
+      "checkedAt": "2026-12-24T00:11:40.145Z",
+      "status": "ok"
+    }
+  }
+}
