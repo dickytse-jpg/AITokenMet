@@ -639,7 +639,7 @@ function renderPlans() {
 
     const vStamp = document.createElement('span');
     vStamp.className = 'verified-stamp';
-    vStamp.textContent = t().verifiedPrefix + (pm.verifiedDate || verifiedDate);
+    vStamp.textContent = t().verifiedPrefix + (rawPlan.verifiedAt || pm.verifiedDate || verifiedDate);
     ribbon.appendChild(vStamp);
 
     card.appendChild(ribbon);
@@ -1262,7 +1262,11 @@ function renderApiTable() {
     const tr = document.createElement('tr');
     if (!m.hkAvailable) tr.className = 'api-row-blocked';
 
-    const perfText = [rawM.hkLatency ? 'HK ' + rawM.hkLatency : '', rawM.ttft ? 'TTFT ' + rawM.ttft : '', rawM.tps || ''].filter(Boolean).join(' · ');
+    const perfText = [
+      rawM.hkLatency ? 'HK ' + rawM.hkLatency : '',
+      rawM.ttft ? 'TTFT ' + rawM.ttft : '',
+      rawM.tps || ''
+    ].filter(Boolean).join(' · ') + (rawM.benchmarkDate ? '\n(' + (state.lang === 'en' ? 'Measured ' : '實測 ') + rawM.benchmarkDate + ')' : '');
     const cacheBatchText = fmtMoney(m.cached, 4) + (rawM.batchDiscount ? '\n(' + rawM.batchDiscount + ')' : '');
     const notesText = (rawM.invoiceSupport ? rawM.invoiceSupport + ' · ' : '') + m.note;
 
@@ -1285,7 +1289,7 @@ function renderApiTable() {
         }
         const meta = document.createElement('span');
         meta.className = 'api-hk-meta';
-        meta.appendChild(document.createTextNode(t().verifiedPrefix + (pm.verifiedDate || '2026-12-24') + ' · '));
+        meta.appendChild(document.createTextNode(t().verifiedPrefix + (rawM.verifiedAt || pm.verifiedDate || '2026-12-24') + ' · '));
         if (pm.hkSupportUrl) {
           const sl = document.createElement('a');
           sl.href = pm.hkSupportUrl;
@@ -1495,7 +1499,7 @@ function renderAdvisor() {
       const verB = document.createElement('strong');
       verB.textContent = t().recVerifiedLabel;
       verRow.appendChild(verB);
-      verRow.appendChild(document.createTextNode(pm.verifiedDate || verifiedDate));
+      verRow.appendChild(document.createTextNode(item.plan.verifiedAt || pm.verifiedDate || verifiedDate));
       facts.appendChild(verRow);
       topPart.appendChild(facts);
 

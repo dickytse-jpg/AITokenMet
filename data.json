@@ -9,7 +9,12 @@
     "telegramChannelUrl": "https://t.me/AITokenMetHK",
     "dataVersion": "2026.12.24",
     "operator": "AITokenMet (SolveFC Consult)",
-    "eventEndpoint": "https://aitokenmet-api.tokenhero-api.workers.dev/api/event"
+    "eventEndpoint": "https://aitokenmet-api.tokenhero-api.workers.dev/api/event",
+    "benchmarkMeta": {
+      "lastRun": null,
+      "colo": null,
+      "mode": "reference"
+    }
   },
   "plans": [
     {
@@ -46,7 +51,8 @@
         "creative",
         "student"
       ],
-      "officialUrl": "https://one.google.com/about/plans"
+      "officialUrl": "https://one.google.com/about/plans",
+      "verifiedAt": "2026-12-24"
     },
     {
       "id": "chatgpt-go",
@@ -81,7 +87,8 @@
         "creative",
         "student"
       ],
-      "officialUrl": "https://openai.com/chatgpt/pricing/"
+      "officialUrl": "https://openai.com/chatgpt/pricing/",
+      "verifiedAt": "2026-12-24"
     },
     {
       "id": "x-plus",
@@ -115,7 +122,8 @@
         "office",
         "coding"
       ],
-      "officialUrl": "https://x.com/i/premium_sign_up"
+      "officialUrl": "https://x.com/i/premium_sign_up",
+      "verifiedAt": "2026-12-24"
     },
     {
       "id": "gemini-pro",
@@ -153,7 +161,8 @@
         "creative",
         "student"
       ],
-      "officialUrl": "https://one.google.com/about/plans"
+      "officialUrl": "https://one.google.com/about/plans",
+      "verifiedAt": "2026-12-24"
     },
     {
       "id": "chatgpt-plus",
@@ -193,7 +202,8 @@
         "creative",
         "student"
       ],
-      "officialUrl": "https://openai.com/chatgpt/pricing/"
+      "officialUrl": "https://openai.com/chatgpt/pricing/",
+      "verifiedAt": "2026-12-24"
     },
     {
       "id": "claude-pro",
@@ -231,7 +241,8 @@
         "research",
         "student"
       ],
-      "officialUrl": "https://www.anthropic.com/pricing"
+      "officialUrl": "https://www.anthropic.com/pricing",
+      "verifiedAt": "2026-12-24"
     },
     {
       "id": "perplexity-pro",
@@ -266,7 +277,8 @@
         "research",
         "office"
       ],
-      "officialUrl": "https://www.perplexity.ai/pro"
+      "officialUrl": "https://www.perplexity.ai/pro",
+      "verifiedAt": "2026-12-24"
     },
     {
       "id": "x-premium",
@@ -302,7 +314,8 @@
         "office",
         "research"
       ],
-      "officialUrl": "https://x.com/i/premium_sign_up"
+      "officialUrl": "https://x.com/i/premium_sign_up",
+      "verifiedAt": "2026-12-24"
     },
     {
       "id": "gemini-ultra-100",
@@ -337,7 +350,8 @@
         "research",
         "office"
       ],
-      "officialUrl": "https://one.google.com/about/plans"
+      "officialUrl": "https://one.google.com/about/plans",
+      "verifiedAt": "2026-12-24"
     },
     {
       "id": "claude-max",
@@ -372,7 +386,8 @@
         "office",
         "research"
       ],
-      "officialUrl": "https://www.anthropic.com/pricing"
+      "officialUrl": "https://www.anthropic.com/pricing",
+      "verifiedAt": "2026-12-24"
     },
     {
       "id": "chatgpt-pro-100",
@@ -408,7 +423,8 @@
         "research",
         "office"
       ],
-      "officialUrl": "https://openai.com/chatgpt/pricing/"
+      "officialUrl": "https://openai.com/chatgpt/pricing/",
+      "verifiedAt": "2026-12-24"
     },
     {
       "id": "claude-ultra",
@@ -442,7 +458,8 @@
         "coding",
         "research"
       ],
-      "officialUrl": "https://www.anthropic.com/pricing"
+      "officialUrl": "https://www.anthropic.com/pricing",
+      "verifiedAt": "2026-12-24"
     },
     {
       "id": "chatgpt-pro-200",
@@ -478,7 +495,8 @@
         "research",
         "creative"
       ],
-      "officialUrl": "https://openai.com/chatgpt/pricing/"
+      "officialUrl": "https://openai.com/chatgpt/pricing/",
+      "verifiedAt": "2026-12-24"
     },
     {
       "id": "perplexity-max",
@@ -512,7 +530,8 @@
         "research",
         "office"
       ],
-      "officialUrl": "https://www.perplexity.ai/pro"
+      "officialUrl": "https://www.perplexity.ai/pro",
+      "verifiedAt": "2026-12-24"
     },
     {
       "id": "chatgpt-business",
@@ -546,7 +565,8 @@
         "office",
         "coding"
       ],
-      "officialUrl": "https://openai.com/chatgpt/team/"
+      "officialUrl": "https://openai.com/chatgpt/team/",
+      "verifiedAt": "2026-12-24"
     },
     {
       "id": "claude-team",
@@ -581,7 +601,8 @@
         "coding",
         "office"
       ],
-      "officialUrl": "https://www.anthropic.com/pricing#team"
+      "officialUrl": "https://www.anthropic.com/pricing#team",
+      "verifiedAt": "2026-12-24"
     },
     {
       "id": "perplexity-ent",
@@ -614,7 +635,8 @@
         "team",
         "research"
       ],
-      "officialUrl": "https://www.perplexity.ai/enterprise"
+      "officialUrl": "https://www.perplexity.ai/enterprise",
+      "verifiedAt": "2026-12-24"
     },
     {
       "id": "m365-copilot-addon",
@@ -651,7 +673,8 @@
         "team",
         "office"
       ],
-      "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/copilot/pricing"
+      "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/copilot/pricing",
+      "verifiedAt": "2026-12-24"
     },
     {
       "id": "m365-copilot-bundle",
@@ -686,7 +709,8 @@
         "team",
         "office"
       ],
-      "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/copilot/pricing"
+      "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/copilot/pricing",
+      "verifiedAt": "2026-12-24"
     },
     {
       "id": "deepseek-free",
@@ -723,7 +747,8 @@
         "research",
         "student"
       ],
-      "officialUrl": "https://chat.deepseek.com/"
+      "officialUrl": "https://chat.deepseek.com/",
+      "verifiedAt": "2026-12-24"
     },
     {
       "id": "kimi-plus",
@@ -760,7 +785,8 @@
         "office",
         "student"
       ],
-      "officialUrl": "https://kimi.ai/"
+      "officialUrl": "https://kimi.ai/",
+      "verifiedAt": "2026-12-24"
     },
     {
       "id": "kimi-pro",
@@ -795,7 +821,8 @@
         "coding",
         "research"
       ],
-      "officialUrl": "https://kimi.ai/"
+      "officialUrl": "https://kimi.ai/",
+      "verifiedAt": "2026-12-24"
     },
     {
       "id": "qwen-free",
@@ -832,7 +859,8 @@
         "research",
         "student"
       ],
-      "officialUrl": "https://chat.qwen.ai/"
+      "officialUrl": "https://chat.qwen.ai/",
+      "verifiedAt": "2026-12-24"
     },
     {
       "id": "workbuddy-pro",
@@ -868,7 +896,8 @@
         "m365",
         "student"
       ],
-      "officialUrl": "https://www.workbuddy.ai/docs/workbuddy/pricing"
+      "officialUrl": "https://www.workbuddy.ai/docs/workbuddy/pricing",
+      "verifiedAt": "2026-12-24"
     },
     {
       "id": "workbuddy-pro-plus",
@@ -905,7 +934,8 @@
         "m365",
         "team"
       ],
-      "officialUrl": "https://www.workbuddy.ai/docs/workbuddy/pricing"
+      "officialUrl": "https://www.workbuddy.ai/docs/workbuddy/pricing",
+      "verifiedAt": "2026-12-24"
     },
     {
       "id": "doubao-pro",
@@ -940,7 +970,8 @@
         "office",
         "student"
       ],
-      "officialUrl": "https://www.byteplus.com/en/product/modelark"
+      "officialUrl": "https://www.byteplus.com/en/product/modelark",
+      "verifiedAt": "2026-12-24"
     },
     {
       "id": "perplexity-edu",
@@ -977,7 +1008,8 @@
         "research",
         "office"
       ],
-      "officialUrl": "https://www.perplexity.ai/pro"
+      "officialUrl": "https://www.perplexity.ai/pro",
+      "verifiedAt": "2026-12-24"
     },
     {
       "id": "x-super",
@@ -1014,7 +1046,8 @@
         "research",
         "office"
       ],
-      "officialUrl": "https://x.ai/grok"
+      "officialUrl": "https://x.ai/grok",
+      "verifiedAt": "2026-12-24"
     },
     {
       "id": "x-ultra",
@@ -1051,7 +1084,8 @@
         "research",
         "office"
       ],
-      "officialUrl": "https://x.ai/grok"
+      "officialUrl": "https://x.ai/grok",
+      "verifiedAt": "2026-12-24"
     }
   ],
   "apiModels": [
@@ -1075,7 +1109,8 @@
       "tps": "120–180 tok/s",
       "batchDiscount": "離峰 5 折",
       "invoiceSupport": "官方帳單 / 代理可議",
-      "hkLatency": "35–70 ms"
+      "hkLatency": "35–70 ms",
+      "verifiedAt": "2026-12-24"
     },
     {
       "provider": "Qwen",
@@ -1097,7 +1132,8 @@
       "tps": "120–180 tok/s",
       "batchDiscount": "Batch 5 折",
       "invoiceSupport": "支援香港企業帳單",
-      "hkLatency": "20–45 ms"
+      "hkLatency": "20–45 ms",
+      "verifiedAt": "2026-12-24"
     },
     {
       "provider": "豆包",
@@ -1119,7 +1155,8 @@
       "tps": "120–180 tok/s",
       "batchDiscount": "Batch 5 折",
       "invoiceSupport": "支援國際/企業帳單",
-      "hkLatency": "30–60 ms"
+      "hkLatency": "30–60 ms",
+      "verifiedAt": "2026-12-24"
     },
     {
       "provider": "OpenAI",
@@ -1141,7 +1178,8 @@
       "tps": "120–180 tok/s",
       "batchDiscount": "Batch 5 折",
       "invoiceSupport": "Azure 香港 Invoice",
-      "hkLatency": "40–95 ms"
+      "hkLatency": "40–95 ms",
+      "verifiedAt": "2026-12-24"
     },
     {
       "provider": "Google",
@@ -1163,7 +1201,8 @@
       "tps": "120–180 tok/s",
       "batchDiscount": "Batch 5 折",
       "invoiceSupport": "GCP 香港/星洲 Invoice",
-      "hkLatency": "45–90 ms"
+      "hkLatency": "45–90 ms",
+      "verifiedAt": "2026-12-24"
     },
     {
       "provider": "豆包",
@@ -1185,7 +1224,8 @@
       "tps": "75–110 tok/s",
       "batchDiscount": "Batch 5 折",
       "invoiceSupport": "支援國際/企業帳單",
-      "hkLatency": "30–60 ms"
+      "hkLatency": "30–60 ms",
+      "verifiedAt": "2026-12-24"
     },
     {
       "provider": "Google",
@@ -1207,7 +1247,8 @@
       "tps": "120–180 tok/s",
       "batchDiscount": "Batch 5 折",
       "invoiceSupport": "GCP 香港/星洲 Invoice",
-      "hkLatency": "45–90 ms"
+      "hkLatency": "45–90 ms",
+      "verifiedAt": "2026-12-24"
     },
     {
       "provider": "Kimi",
@@ -1229,7 +1270,8 @@
       "tps": "55–85 tok/s",
       "batchDiscount": "Batch 6 折",
       "invoiceSupport": "官方美元帳單",
-      "hkLatency": "45–90 ms"
+      "hkLatency": "45–90 ms",
+      "verifiedAt": "2026-12-24"
     },
     {
       "provider": "Qwen",
@@ -1251,7 +1293,8 @@
       "tps": "80–120 tok/s",
       "batchDiscount": "Batch 5 折",
       "invoiceSupport": "支援香港企業帳單",
-      "hkLatency": "20–45 ms"
+      "hkLatency": "20–45 ms",
+      "verifiedAt": "2026-12-24"
     },
     {
       "provider": "Kimi",
@@ -1273,7 +1316,8 @@
       "tps": "55–85 tok/s",
       "batchDiscount": "Batch 6 折",
       "invoiceSupport": "官方美元帳單",
-      "hkLatency": "45–90 ms"
+      "hkLatency": "45–90 ms",
+      "verifiedAt": "2026-12-24"
     },
     {
       "provider": "OpenAI",
@@ -1295,7 +1339,8 @@
       "tps": "60–110 tok/s",
       "batchDiscount": "Batch 5 折",
       "invoiceSupport": "Azure 香港 Invoice",
-      "hkLatency": "40–95 ms"
+      "hkLatency": "40–95 ms",
+      "verifiedAt": "2026-12-24"
     },
     {
       "provider": "Anthropic",
@@ -1317,7 +1362,8 @@
       "tps": "55–90 tok/s",
       "batchDiscount": "Batch 5 折",
       "invoiceSupport": "AWS / GCP 企業帳單",
-      "hkLatency": "80–150 ms"
+      "hkLatency": "80–150 ms",
+      "verifiedAt": "2026-12-24"
     },
     {
       "provider": "Google",
@@ -1339,7 +1385,8 @@
       "tps": "85–140 tok/s",
       "batchDiscount": "Batch 5 折",
       "invoiceSupport": "GCP 香港/星洲 Invoice",
-      "hkLatency": "45–90 ms"
+      "hkLatency": "45–90 ms",
+      "verifiedAt": "2026-12-24"
     },
     {
       "provider": "Anthropic",
@@ -1361,7 +1408,8 @@
       "tps": "55–90 tok/s",
       "batchDiscount": "Batch 5 折",
       "invoiceSupport": "AWS / GCP 企業帳單",
-      "hkLatency": "80–150 ms"
+      "hkLatency": "80–150 ms",
+      "verifiedAt": "2026-12-24"
     },
     {
       "provider": "Google",
@@ -1383,7 +1431,8 @@
       "tps": "85–140 tok/s",
       "batchDiscount": "Batch 5 折",
       "invoiceSupport": "GCP 香港/星洲 Invoice",
-      "hkLatency": "45–90 ms"
+      "hkLatency": "45–90 ms",
+      "verifiedAt": "2026-12-24"
     },
     {
       "provider": "OpenAI",
@@ -1405,7 +1454,8 @@
       "tps": "60–110 tok/s",
       "batchDiscount": "Batch 5 折",
       "invoiceSupport": "Azure 香港 Invoice",
-      "hkLatency": "40–95 ms"
+      "hkLatency": "40–95 ms",
+      "verifiedAt": "2026-12-24"
     },
     {
       "provider": "Anthropic",
@@ -1427,7 +1477,8 @@
       "tps": "55–90 tok/s",
       "batchDiscount": "Batch 5 折",
       "invoiceSupport": "AWS / GCP 企業帳單",
-      "hkLatency": "80–150 ms"
+      "hkLatency": "80–150 ms",
+      "verifiedAt": "2026-12-24"
     }
   ],
   "activePromos": [
@@ -1749,7 +1800,8 @@
         "billing": "Monthly usage billing (HKD via partner)",
         "invoice": "HK company invoice & DPA supported",
         "bestFor": "Finance, healthcare & PDPO-sensitive HK enterprises"
-      }
+      },
+      "verifiedAt": "2026-12-24"
     },
     {
       "id": "ch-bedrock",
@@ -1769,7 +1821,8 @@
         "billing": "AWS monthly PAYG & enterprise contracts",
         "invoice": "AWS enterprise invoice & IAM / DPA",
         "bestFor": "AWS teams deploying Claude & multi-model apps compliantly"
-      }
+      },
+      "verifiedAt": "2026-12-24"
     },
     {
       "id": "ch-vertex",
@@ -1789,7 +1842,8 @@
         "billing": "GCP PAYG billing (trial credits for new orgs)",
         "invoice": "GCP enterprise invoice & data residency controls",
         "bestFor": "Workspace orgs & long-context multimodal workloads"
-      }
+      },
+      "verifiedAt": "2026-12-24"
     },
     {
       "id": "ch-aliyun-hk",
@@ -1809,7 +1863,8 @@
         "billing": "PAYG or resource bundles (HKD/USD)",
         "invoice": "Alibaba Cloud HK official invoice",
         "bestFor": "SMEs needing low-latency Chinese models & HK node residency"
-      }
+      },
+      "verifiedAt": "2026-12-24"
     },
     {
       "id": "ch-byteplus",
@@ -1829,7 +1884,8 @@
         "billing": "USD PAYG (50% off Batch API)",
         "invoice": "BytePlus international enterprise invoice",
         "bestFor": "High-volume Chinese chat, copywriting & ecommerce apps"
-      }
+      },
+      "verifiedAt": "2026-12-24"
     },
     {
       "id": "ch-openrouter",
@@ -1849,7 +1905,8 @@
         "billing": "Prepaid USD credits (card / wire)",
         "invoice": "Standard electronic receipts",
         "bestFor": "Indie devs & PoC teams rapidly benchmarking models"
-      }
+      },
+      "verifiedAt": "2026-12-24"
     },
     {
       "id": "ch-together",
@@ -1869,7 +1926,8 @@
         "billing": "USD PAYG (Serverless & Dedicated)",
         "invoice": "Electronic billing & enterprise DPA",
         "bestFor": "Teams running DeepSeek/Qwen outside Mainland China"
-      }
+      },
+      "verifiedAt": "2026-12-24"
     },
     {
       "id": "ch-fireworks",
@@ -1889,7 +1947,8 @@
         "billing": "USD PAYG (per token or GPU-sec)",
         "invoice": "Enterprise billing & SOC2 compliance",
         "bestFor": "Low-TTFT, high-throughput production AI products"
-      }
+      },
+      "verifiedAt": "2026-12-24"
     },
     {
       "id": "ch-siliconflow",
@@ -1909,7 +1968,8 @@
         "billing": "Prepaid USD PAYG",
         "invoice": "Electronic receipts",
         "bestFor": "Budget-focused indie devs seeking fast APAC inference"
-      }
+      },
+      "verifiedAt": "2026-12-24"
     }
   ]
 }
