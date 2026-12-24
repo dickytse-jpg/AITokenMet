@@ -91,11 +91,11 @@ function buildChannelRows() {
 function buildFullApiRows() {
   return (data.apiModels || []).map((m) => {
     const isPartner = Boolean(m.affiliateUrl && m.affiliateUrl.trim());
-    const perf = [m.hkLatency ? 'HK ' + m.hkLatency : '', m.ttft ? 'TTFT ' + m.ttft : '', m.tps || ''].filter(Boolean).join(' · ');
+    const perf = [m.hkLatency ? 'HK ' + m.hkLatency : '', m.ttft ? 'TTFT ' + m.ttft : '', m.tps || ''].filter(Boolean).join(' · ') + (m.benchmarkDate ? ` (實測 ${m.benchmarkDate})` : '');
     return `<tr${!m.hkAvailable ? ' class="api-row-blocked"' : ''}>
     <td>${esc(m.provider)}</td>
     <td style="font-weight:700;">${esc(m.model)}</td>
-    <td><div class="api-hk-inline"><span class="badge ${m.hkAvailable ? 'badge-hk-ok' : 'badge-danger'}">${m.hkAvailable ? '✓ ' : '✕ '}${esc(m.hkNote)}</span><span class="api-hk-meta">${esc(m.partnerChannel || '')}</span></div></td>
+    <td><div class="api-hk-inline"><span class="badge ${m.hkAvailable ? 'badge-hk-ok' : 'badge-danger'}">${m.hkAvailable ? '✓ ' : '✕ '}${esc(m.hkNote)}</span><span class="api-hk-meta">${esc(m.partnerChannel || '')}${m.verifiedAt ? ` · 核實：${esc(m.verifiedAt)}` : ''}</span></div></td>
     <td>${esc(perf)}</td>
     <td class="num">${fmtHkd(m.input, 2)}</td>
     <td class="num">${fmtHkd(m.output, 2)}</td>
@@ -135,7 +135,7 @@ function buildPlansFallback() {
           <span class="badge badge-${esc(p.badgeType)}">${esc(p.badge)}</span>
           <span class="ribbon-perk">${esc(p.perk)}</span>
         </div>
-        <span class="verified-stamp">核實：${esc(pm.verifiedDate || VERIFIED)}</span>
+        <span class="verified-stamp">核實：${esc(p.verifiedAt || pm.verifiedDate || VERIFIED)}</span>
       </div>
       <div class="plan-card-body">
         <div class="plan-identity">

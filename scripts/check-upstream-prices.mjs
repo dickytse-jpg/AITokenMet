@@ -246,9 +246,30 @@ async function checkHkSupportPages() {
 function checkFreshness() {
   const raw = String(data.meta?.lastUpdated || '');
   const ts = Date.parse(raw + 'T00:00:00Z');
-  if (!Number.isFinite(ts)) return { lastUpdated: raw, ageDays: null, stale: true };
-  const ageDays = Math.floor((Date.now() - ts) / (24 * 60 * 60 * 1000));
-  return { lastUpdated: raw, ageDays, stale: ageDays >= 7 };
+  const ageDays = Number.isFinite(ts) ? Math.floor((Date.now() - ts) / (24 * 60 * 60 * 1000)) : null;
+
+  const staleItems = [];
+  const scanGroup = (items, kind, nameKey) => {
+    for (const item of items || []) {
+      const vRaw = String(item.verifiedAt || '');
+      const vTs = Date.parse(vRaw + 'T00:00:00Z');
+      const itemAge = Number.isFinite(vTs) ? Math.floor((Date.now() - vTs) / (24 * 60 * 60 * 1000)) : null;
+      if (itemAge === null || itemAge >= 14) {
+        staleItems.push({
+          kind,
+          id: item.id || item[nameKey],
+          name: item[nameKey],
+          verifiedAt: vRaw || '未標記',
+          ageDays: itemAge,
+        });
+      }
+    }
+  };
+  scanGroup(data.plans, '方案', 'name');
+  scanGroup(data.apiModels, 'API', 'model');
+  scanGroup(data.apiChannels, '渠道', 'name');
+
+  return { lastUpdated: raw, ageDays, stale: ageDays === null || ageDays >= 7, staleItems };
 }
 
 async function sendTelegramAlert(text) {
@@ -294,7 +315,8 @@ async function main() {
     (fx.drifted && !fxApplied) ||
     api.priceDiffs.length > 0 ||
     hk.alerts.length > 0 ||
-    freshness.stale;
+    freshness.stale ||
+    freshness.staleItems.length > 0;
 
   const lines = [
     `# AITokenMet 每日價格／匯率／香港地區監測報告 (${today})`,
@@ -331,6 +353,17 @@ async function main() {
     lines.push('## 🇭🇰 官方香港支援頁狀態', '', '未偵測到關鍵政策異動（或首次建立基準快照）。', '');
   }
 
+  if (freshness.staleItems.length > 0) {
+    lines.push(`## 🕒 逐項複核提醒（超過 14 日未核實：${freshness.staleItems.length} 項）`, '');
+    for (const s of freshness.staleItems.slice(0, 20)) {
+      lines.push(`- [${s.kind}] **${s.name}** (\`${s.id}\`) — 上次核實：\`${s.verifiedAt}\`${s.ageDays !== null ? `（${s.ageDays} 日前）` : ''}`);
+    }
+    if (freshness.staleItems.length > 20) {
+      lines.push(`- ...另餘 ${freshness.staleItems.length - 20} 項`);
+    }
+    lines.push('');
+  }
+
   if (api.warnings.length > 0) {
     lines.push('## ⚠️ 非致命警告', '');
     for (const w of api.warnings) lines.push(`- ${w}`);
@@ -353,6 +386,7 @@ async function main() {
     priceDiffCount: api.priceDiffs.length,
     regionAlertCount: hk.alerts.length,
     staleData: freshness.stale,
+    staleItemCount: freshness.staleItems.length,
     baselineUpdated: updateBaseline,
   };
   if (jsonOutPath) fs.writeFileSync(jsonOutPath, JSON.stringify(summary, null, 2) + '\n', 'utf8');
@@ -364,6 +398,7 @@ async function main() {
       api.priceDiffs.length > 0 ? `• 偵測到 <b>${api.priceDiffs.length}</b> 項 API 價格差異 (≥5%)` : '',
       hk.alerts.length > 0 ? `• 偵測到 <b>${hk.alerts.length}</b> 間供應商香港支援頁異動：${hk.alerts.map((a) => escapeTgHtml(a.provider)).join(', ')}` : '',
       freshness.stale ? `• 資料超過 7 日未複核（上次：${escapeTgHtml(freshness.lastUpdated)}）` : '',
+      freshness.staleItems.length > 0 ? `• <b>${freshness.staleItems.length}</b> 個個別項目超過 14 日未更新 verifiedAt` : '',
       '',
       '請到 GitHub Issues 核對官方連結並更新 data.json（合併後會自動重編全站靜態頁）。',
     ].filter(Boolean);
