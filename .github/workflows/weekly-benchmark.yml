@@ -1,0 +1,64 @@
+name: Weekly HK API Latency & Speed Benchmark
+
+on:
+  schedule:
+    # 01:00 UTC every Monday (09:00 HKT)
+    - cron: "0 1 * * 1"
+  workflow_dispatch:
+    inputs:
+      apply_results:
+        description: "Write measured latency & benchmarkDate into data.json and sync static pages"
+        required: false
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run API latency & optional streaming benchmark
+        env:
+          WORKER_ADMIN_API_KEY: ${{ secrets.WORKER_ADMIN_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_ADMIN_CHAT_ID: ${{ secrets.TELEGRAM_ADMIN_CHAT_ID }}
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          QWEN_API_KEY: ${{ secrets.QWEN_API_KEY }}
+          KIMI_API_KEY: ${{ secrets.KIMI_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          SILICONFLOW_API_KEY: ${{ secrets.SILICONFLOW_API_KEY }}
+        run: |
+          APPLY_FLAG=""
+          if [ "${{ inputs.apply_results }}" != "false" ]; then
+            APPLY_FLAG="--apply"
+          fi
+          node scripts/benchmark-hk-apis.mjs --report bench-report.md --json-out bench-summary.json $APPLY_FLAG
+
+      - name: Publish GitHub Step Summary
+        run: cat bench-report.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Sync static pages if benchmark applied
+        if: inputs.apply_results != false
+        run: node scripts/sync-static-pages.mjs
+
+      - name: Commit updated benchmark data if changed
+        run: |
+          if [ -n "$(git status --porcelain data.json index.html subscriptions.html api.html hk-ai-api-pricing.html deepseek-api-hk.html student-ai-deals-hk.html sitemap.xml)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data.json index.html subscriptions.html api.html hk-ai-api-pricing.html deepseek-api-hk.html student-ai-deals-hk.html sitemap.xml
+            git commit -m "chore: weekly API latency benchmark update [skip ci]"
+            git push
+          else
+            echo "No benchmark updates to commit."
+          fi
