@@ -1836,7 +1836,7 @@
         title: '關於我們 — AITokenMet',
         html: `<h1>關於 AITokenMet 與評分準則</h1>
 <p><strong>最後更新日期：2026 年 12 月 24 日</strong></p>
-<p><strong>AITokenMet</strong> 由香港獨立顧問與數碼合規團隊 <strong>SolveFC Consult</strong> 營運，專為香港個人用戶、學生、開發者及中小企提供 AI 模型月費與 API Token 格價比較。官方聯絡電郵：<code>contact@aitokenmet.com</code>。</p>
+<p><strong>AITokenMet</strong> 由香港獨立顧問與數碼合規團隊 <strong>SolveFC Consultancy Limited</strong> 營運，專為香港個人用戶、學生、開發者及中小企提供 AI 模型月費與 API Token 格價比較。官方聯絡電郵：<code>contact@aitokenmet.com</code>。</p>
 <h2>為什麼建立 AITokenMet？</h2>
 <p>AI 訂閱收費與 Token 價目變化極快，加上香港面臨獨特的官方地區限制（例如部分美國模型不支援香港直連、部分服務只支援網頁版而不支援 Developer API）。我們致力提供清晰、透明、以港幣直覺呈現的獨立比較工具。</p>
 <h2>綜合評分「★ 5.0」點樣計算？</h2>
@@ -1856,7 +1856,7 @@
         title: 'About Us — AITokenMet',
         html: `<h1>About AITokenMet & Rating Formula</h1>
 <p><strong>Last Updated: December 24, 2026</strong></p>
-<p><strong>AITokenMet</strong> is operated by <strong>SolveFC Consult</strong>, an independent Hong Kong consulting and digital compliance practice helping individuals, students, developers, and SMEs compare AI subscriptions and API token rates. Contact: <code>contact@aitokenmet.com</code>.</p>
+<p><strong>AITokenMet</strong> is operated by <strong>SolveFC Consultancy Limited</strong>, an independent Hong Kong consulting and digital compliance practice helping individuals, students, developers, and SMEs compare AI subscriptions and API token rates. Contact: <code>contact@aitokenmet.com</code>.</p>
 <h2>How Our “★ 5.0” Score Is Calculated</h2>
 <p>Every star rating (such as <code>★ 4.7</code>) uses a transparent weighted formula out of 5.0 — never influenced by referral commissions:</p>
 <ul>
@@ -1876,7 +1876,7 @@
         title: '聯盟行銷披露聲明 — AITokenMet',
         html: `<h1>聯盟行銷及商業合作披露聲明</h1>
 <p><strong>最後更新日期：2026 年 12 月 24 日</strong></p>
-<p><strong>營運者：</strong>AITokenMet（由 SolveFC Consult 營運）｜<strong>聯絡電郵：</strong><code>contact@aitokenmet.com</code></p>
+<p><strong>營運者：</strong>AITokenMet（由 SolveFC Consultancy Limited 營運）｜<strong>聯絡電郵：</strong><code>contact@aitokenmet.com</code></p>
 <p>為維持 <strong>AITokenMet</strong> 免費向香港公眾提供最新 AI 格價、API 成本計算機及合規資訊，本網站採用透明的兩階段商業模式：第一階段為聯盟行銷（Affiliate Marketing）及企業轉介（Lead Referral）；第二階段為與授權雲端夥伴合作的企業導入及顧問方案。</p>
 <h2>三類商業連結標籤定義</h2>
 <ul>
@@ -1900,7 +1900,7 @@
         title: 'Affiliate Disclosure — AITokenMet',
         html: `<h1>Affiliate & Commercial Partnership Disclosure</h1>
 <p><strong>Last Updated: December 24, 2026</strong></p>
-<p><strong>Operator:</strong> AITokenMet (operated by SolveFC Consult) | <strong>Contact:</strong> <code>contact@aitokenmet.com</code></p>
+<p><strong>Operator:</strong> AITokenMet (operated by SolveFC Consultancy Limited) | <strong>Contact:</strong> <code>contact@aitokenmet.com</code></p>
 <p>To keep <strong>AITokenMet</strong> free for Hong Kong users, we use a transparent two-stage model: (1) affiliate marketing and lead referrals, and (2) enterprise implementation partnerships with authorized cloud vendors.</p>
 <h2>Three Link Badge Definitions</h2>
 <ul>
@@ -1926,7 +1926,7 @@
         title: '企業合規與安全聲明 — AITokenMet',
         html: `<h1>企業合規、資安透明度與零留存聲明</h1>
 <p><strong>最後更新日期：2026 年 12 月 24 日</strong></p>
-<p><strong>營運主體：</strong>AITokenMet（由香港獨立顧問與數碼合規團隊 <strong>SolveFC Consult</strong> 營運）｜<strong>聯絡電郵：</strong><code>contact@aitokenmet.com</code>（香港商業登記及正式報價合約文件於企業查詢確認後提供）。</p>
+<p><strong>營運主體：</strong>AITokenMet（由香港獨立顧問與數碼合規團隊 <strong>SolveFC Consultancy Limited</strong> 營運）｜<strong>聯絡電郵：</strong><code>contact@aitokenmet.com</code>（香港商業登記及正式報價合約文件於企業查詢確認後提供）。</p>
 <h2>1. 零留存 (Zero Data Retention) 與 API 數據鏈路承諾</h2>
 <ul>
   <li>在現階段比較與導流服務中，<strong>AITokenMet 絕不代理、攔截、記錄或儲存任何客戶的 API Key、Prompt 或模型回應內容</strong>。</li>
@@ -1950,7 +1950,7 @@
         title: 'Security & Compliance — AITokenMet',
         html: `<h1>Enterprise Security, Compliance & Zero Data Retention</h1>
 <p><strong>Last Updated: December 24, 2026</strong></p>
-<p><strong>Operator:</strong> AITokenMet (operated by <strong>SolveFC Consult</strong>, Hong Kong) | <strong>Contact:</strong> <code>contact@aitokenmet.com</code> (Hong Kong BR and formal contract documentation available upon qualified B2B engagement).</p>
+<p><strong>Operator:</strong> AITokenMet (operated by <strong>SolveFC Consultancy Limited</strong>, Hong Kong) | <strong>Contact:</strong> <code>contact@aitokenmet.com</code> (Hong Kong BR and formal contract documentation available upon qualified B2B engagement).</p>
 <h2>1. Zero Data Retention (ZDR) & API Data Path</h2>
 <ul>
   <li><strong>AITokenMet never proxies, intercepts, logs, or stores customer API keys, prompts, or model completions.</strong></li>
@@ -2024,12 +2024,12 @@
         title: '私隱政策 — AITokenMet',
         html: `<h1>私隱政策聲明 (PDPO)</h1>
 <p><strong>最後更新日期：2026 年 12 月 24 日</strong></p>
-<p><strong>資料控制者：</strong>AITokenMet（由 SolveFC Consult 營運）｜<strong>聯絡電郵：</strong><code>contact@aitokenmet.com</code></p>
+<p><strong>資料控制者：</strong>AITokenMet（由 SolveFC Consultancy Limited 營運）｜<strong>聯絡電郵：</strong><code>contact@aitokenmet.com</code></p>
 <p>AITokenMet 致力遵守香港《個人資料（私隱）條例》（第 486 章，PDPO）保障訪客個人資料。</p>
 <h2>1. 我們收集哪些資料與用途？</h2>
 <ul>
   <li><strong>優惠及減價通知訂閱</strong>：當你主動剔選同意並提交訂閱表單時，我們收集你的電郵地址、追蹤平台、通知類型及語言偏好，僅用於發送個人化價格變動摘要。</li>
-  <li><strong>企業報價表單 (B2B)</strong>：僅在你主動提交並同意私隱政策時收集公司名稱、聯絡人、電郵、人數、預算及合規需求。<strong>除非你額外勾選「同意轉交香港授權合作夥伴」</strong>，否則資料僅由 SolveFC Consult 直接跟進回覆。</li>
+  <li><strong>企業報價表單 (B2B)</strong>：僅在你主動提交並同意私隱政策時收集公司名稱、聯絡人、電郵、人數、預算及合規需求。<strong>除非你額外勾選「同意轉交香港授權合作夥伴」</strong>，否則資料僅由 SolveFC Consultancy Limited 直接跟進回覆。</li>
   <li><strong>無 Cookie 匿名流量與漏斗統計</strong>：本網不使用第三方廣告追蹤 Cookie；我們僅透過自家 Cloudflare Worker 記錄匿名化事件（頁面路徑、按鈕類型、UTM 來源及每日雜湊 IP），用於改善內容與統計流量（如瀏覽器啟用 Do Not Track 則會略過瀏覽統計）。</li>
 </ul>
 <h2>2. 第三方資料處理者</h2>
@@ -2051,12 +2051,12 @@
         title: 'Privacy Policy — AITokenMet',
         html: `<h1>Privacy Policy (PDPO)</h1>
 <p><strong>Last Updated: December 24, 2026</strong></p>
-<p><strong>Data Controller:</strong> AITokenMet (operated by SolveFC Consult) | <strong>Contact:</strong> <code>contact@aitokenmet.com</code></p>
+<p><strong>Data Controller:</strong> AITokenMet (operated by SolveFC Consultancy Limited) | <strong>Contact:</strong> <code>contact@aitokenmet.com</code></p>
 <p>AITokenMet complies with Hong Kong’s Personal Data (Privacy) Ordinance (Cap. 486, PDPO).</p>
 <h2>1. Data We Collect & Purpose</h2>
 <ul>
   <li><strong>Price Alert Subscriptions</strong>: When you consent and subscribe, we store your email, tracked platforms, alert types, and language solely to send personalized price-drop digests.</li>
-  <li><strong>Business Quote Forms (B2B)</strong>: We collect company, contact, work email, team size, budget, and compliance needs only upon submission. <strong>Unless you separately opt in to partner transfer</strong>, inquiries are handled strictly by SolveFC Consult.</li>
+  <li><strong>Business Quote Forms (B2B)</strong>: We collect company, contact, work email, team size, budget, and compliance needs only upon submission. <strong>Unless you separately opt in to partner transfer</strong>, inquiries are handled strictly by SolveFC Consultancy Limited.</li>
   <li><strong>Cookieless Anonymous Analytics</strong>: We do not use cross-site advertising cookies. Our Cloudflare Worker logs anonymous funnel events (page path, action type, UTM source, and daily-salted IP hash). Requests with Do Not Track enabled skip pageview logging.</li>
 </ul>
 <h2>2. Third-Party Processors</h2>

@@ -8,7 +8,7 @@
     "alertFormEndpoint": "https://api.aitokenmet.com/api/subscribe",
     "telegramChannelUrl": "https://t.me/AITokenMetHK",
     "dataVersion": "2026.12.24",
-    "operator": "AITokenMet (SolveFC Consult)",
+    "operator": "AITokenMet (SolveFC Consultancy Limited)",
     "eventEndpoint": "https://api.aitokenmet.com/api/event",
     "benchmarkMeta": {
       "lastRun": null,
