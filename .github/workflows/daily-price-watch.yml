@@ -1,0 +1,76 @@
+name: Daily Price, FX & HK Region Watch
+
+on:
+  schedule:
+    # 00:30 UTC = 08:30 HKT daily (45 mins before Worker 09:15 HKT Cron)
+    - cron: "30 0 * * *"
+  workflow_dispatch:
+    inputs:
+      apply_fx:
+        description: "Automatically apply live USD->HKD rate drift (>=0.03) into data.json"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  price-watch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run upstream price, FX & HK region check
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_ADMIN_CHAT_ID: ${{ secrets.TELEGRAM_ADMIN_CHAT_ID }}
+        run: |
+          EXTRA_ARGS=""
+          if [ "${{ inputs.apply_fx }}" = "true" ]; then
+            EXTRA_ARGS="--apply-fx"
+          fi
+          node scripts/check-upstream-prices.mjs --report price-report.md --json-out price-summary.json --update-baseline $EXTRA_ARGS
+
+      - name: Publish GitHub Step Summary
+        run: cat price-report.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Sync static pages if FX updated
+        if: inputs.apply_fx == true
+        run: node scripts/sync-static-pages.mjs
+
+      - name: Open GitHub Issue on alerts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          HAS_ALERTS=$(node -e "const s=require('./price-summary.json'); console.log(s.hasAlerts ? '1' : '0');")
+          DATE=$(node -e "const s=require('./price-summary.json'); console.log(s.date);")
+          if [ "$HAS_ALERTS" = "1" ]; then
+            gh issue create \
+              --title "[Price Watch $DATE] 偵測到價格／匯率／香港支援頁異動" \
+              --body-file price-report.md
+          else
+            echo "No alerts today."
+          fi
+
+      - name: Commit updated baseline (and FX if applied)
+        run: |
+          if [ -n "$(git status --porcelain scripts/watch-baseline.json data.json index.html subscriptions.html api.html hk-ai-api-pricing.html deepseek-api-hk.html student-ai-deals-hk.html sitemap.xml)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add scripts/watch-baseline.json
+            if [ "${{ inputs.apply_fx }}" = "true" ]; then
+              git add data.json index.html subscriptions.html api.html hk-ai-api-pricing.html deepseek-api-hk.html student-ai-deals-hk.html sitemap.xml
+            fi
+            git commit -m "chore: update price watch baseline [skip ci]"
+            git push
+          else
+            echo "Baseline unchanged."
+          fi
