@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>我們如何核實資料 — AITokenMet</title>
+  <meta name="description" content="了解 AITokenMet 的價格核實頻率、資料來源優先次序、香港可用性 5 維度測試方法及禁止付費改排名承諾。" />
+  <link rel="icon" type="image/png" href="./favicon.png" />
+  <link rel="apple-touch-icon" href="./logo.png" />
+  <link rel="canonical" href="https://dickytse-jpg.github.io/AITokenMet/verify.html" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="./index.html" class="brand" style="text-decoration:none;color:#fff;">
+        <div class="brand-logo"><img src="./logo.png" alt="AITokenMet Logo" width="38" height="38" /></div>
+        <div class="brand-text">
+          <div class="brand-name">AI<span>TokenMet</span></div>
+          <div class="brand-sub">香港 AI 模型月費及 Token 格價平台</div>
+        </div>
+      </a>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <div class="pill-toggle lang-toggle" role="group" aria-label="Language">
+          <button id="lang-zh-hk" class="active" type="button">繁</button>
+          <button id="lang-zh-cn" type="button">简</button>
+          <button id="lang-en" type="button">EN</button>
+        </div>
+        <a href="./index.html" class="btn btn-primary" style="text-decoration:none;">← 返回格價主頁</a>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+    <article class="legal-page">
+      <h1>我們如何核實資料與維護準確性</h1>
+      <p><strong>最後更新日期：2026 年 12 月 24 日 · 資料版本：2026.12.24</strong></p>
+      <p>AITokenMet 致力為香港個人用戶、學生、開發者及企業提供可驗證、可追溯的 AI 定價與地區支援資訊。</p>
+      <h2>1. 核實頻率</h2>
+      <ul>
+        <li><strong>自動化快照監測</strong>：系統每日香港時間上午 09:15 自動比對 <code>data.json</code> 定價快照，記錄所有降價、促銷與政策變更並寫入「價格變動紀錄」。</li>
+        <li><strong>人工複核</strong>：主力月費與 Top 17 API 單價每週至少複核一次；遇重大模型發布或官方加價／減價公告時於 24 小時內更新。</li>
+      </ul>
+      <h2>2. 資料來源優先次序</h2>
+      <ol>
+        <li><strong>第一優先</strong>：供應商官方定價頁（Pricing Page）及 API 官方文檔。</li>
+        <li><strong>第二優先</strong>：供應商官方支援地區名單（Supported Countries / Regions）及服務條款。</li>
+        <li><strong>第三優先</strong>：官方公告網誌、授權香港代理公開報價與社群實測回報。</li>
+      </ol>
+      <h2>3. 香港可用性 5 維度測試</h2>
+      <p>分別記錄 <strong>註冊、付款、網頁／App、Developer API、企業雲端</strong> 5 個層面，並標示「支援／受限／不支援」及官方支援頁連結。</p>
+      <h2>4. 禁止付費改排名承諾</h2>
+      <p>任何供應商或授權代理均<strong>無法透過付費、贊助或提高佣金比率</strong>改變 Top 3 智能配對排序或隱瞞香港連線限制。</p>
+      <h2>5. 修正時間與讀者報錯</h2>
+      <p>如發現任何過期定價或政策變動，請電郵至 <code>dickytse@solvefcconsult.com</code>，我們一般於 <strong>24 小時內</strong> 複核修正。</p>
+    </article>
+  </main>
+  <script src="./i18n.js"></script>
+  <script>if (window.AITOKENMET_I18N) window.AITOKENMET_I18N.initLegalPageI18n('verify');</script>
+</body>
+</html>

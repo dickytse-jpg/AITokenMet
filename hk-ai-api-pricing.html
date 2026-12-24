@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>香港 AI API 價格比較 (2026)：免 VPN 直連 vs 企業雲端節點 — AITokenMet</title>
+  <meta name="description" content="比較 2026 年香港免 VPN 可直接呼叫的 AI API（DeepSeek、Qwen、Kimi、豆包）與需要企業雲端（Azure OpenAI / Vertex AI）的成本及合規分別。" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="zh_HK" />
+  <meta property="og:title" content="香港 AI API 價格比較 (2026)：免 VPN 直連 vs 企業雲端節點 — AITokenMet" />
+  <meta property="og:description" content="比較 2026 年香港免 VPN 可直接呼叫的 AI API（DeepSeek、Qwen、Kimi、豆包）與需要企業雲端（Azure OpenAI / Vertex AI）的成本及合規分別。" />
+  <meta property="og:url" content="https://dickytse-jpg.github.io/AITokenMet/hk-ai-api-pricing.html" />
+  <meta property="og:image" content="https://dickytse-jpg.github.io/AITokenMet/og-image.jpg" />
+  <link rel="icon" type="image/png" href="./favicon.png" />
+  <link rel="apple-touch-icon" href="./logo.png" />
+  <link rel="canonical" href="https://dickytse-jpg.github.io/AITokenMet/hk-ai-api-pricing.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"香港開發者有哪些可免 VPN 直接呼叫的 AI API？","acceptedAnswer":{"@type":"Answer","text":"包括 DeepSeek、阿里雲 Qwen（香港／新加坡節點）、Kimi（api.moonshot.ai）及 BytePlus Doubao Seed 2.0。"}},{"@type":"Question","name":"如何在香港合法使用 OpenAI 或 Google Gemini API？","acceptedAnswer":{"@type":"Answer","text":"企業應透過 Microsoft Azure OpenAI 或 Google Cloud Vertex AI 呼叫，避免直連官方受限端點。"}}]}</script>
+</head>
+<body data-title-en="Hong Kong AI API Pricing Comparison (2026) — AITokenMet">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="./index.html" class="brand" style="text-decoration:none;color:#fff;">
+        <div class="brand-logo"><img src="./logo.png" alt="AITokenMet Logo" width="38" height="38" /></div>
+        <div class="brand-text">
+          <div class="brand-name">AI<span>TokenMet</span></div>
+          <div class="brand-sub">香港 AI 模型月費及 Token 格價平台</div>
+        </div>
+      </a>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <div class="pill-toggle lang-toggle" role="group" aria-label="Language">
+          <button id="lang-zh-hk" class="active" type="button">繁</button>
+          <button id="lang-zh-cn" type="button">简</button>
+          <button id="lang-en" type="button">EN</button>
+        </div>
+        <a href="./index.html" class="btn btn-primary" style="text-decoration:none;">← 返回格價主頁</a>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+    <nav class="subnav-bar" aria-label="專題導覽">
+      <a class="subnav-pill" href="./index.html">總覽配對</a>
+      <a class="subnav-pill" href="./subscriptions.html">月費訂閱專頁</a>
+      <a class="subnav-pill" href="./api.html">API Token 專頁</a>
+      <a class="subnav-pill active" href="./hk-ai-api-pricing.html">香港 API 比較</a>
+      <a class="subnav-pill" href="./deepseek-api-hk.html">DeepSeek 香港</a>
+      <a class="subnav-pill" href="./azure-openai-hk.html">企業 Azure OpenAI</a>
+      <a class="subnav-pill" href="./ai-api-cost-calculator.html">API 計算公式</a>
+      <a class="subnav-pill" href="./student-ai-deals-hk.html">學生優惠</a>
+      <a class="subnav-pill" href="./verify.html">我們如何核實</a>
+    </nav>
+  <section class="guide-hero">
+    <div class="hero-badge">SEO 指南 · 核實日期：2026-12-24</div>
+    <h1>香港 AI API 價格比較 (2026)：免 VPN 直連最平點揀？</h1>
+    <p>想在香港穩定開發 AI 應用又避免地區封鎖風險，以下整理所有支援香港直接呼叫的 API 價格與企業雲端方案。</p>
+    <div class="guide-cta-bar">
+      <a class="btn btn-primary" href="./index.html?tab=calc">即時計算每月費用區間 →</a>
+      <a class="btn btn-outline" style="background:#fff;color:#0B2545;" href="./api.html">查看完整 17 款 API 表 →</a>
+    </div>
+  </section>
+  <section class="page-card">
+    <h2>香港免 VPN 可直連 API（7 款）</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>供應商</th><th>模型名稱</th><th>香港可用性</th><th>定位</th><th>Input / 1M</th><th>Output / 1M</th><th>Cached Input</th><th>備註</th></tr></thead>
+        <tbody><tr>
+      <td>DeepSeek</td>
+      <td style="font-weight:700;">DeepSeek V4 / V4.1 Flash</td>
+      <td><div class="api-hk-inline"><span class="badge badge-hk-ok">✓ 香港免 VPN 可用</span><span class="api-hk-meta">核實：2026-12-24 · <a href="https://api-docs.deepseek.com/" target="_blank" rel="noopener noreferrer">官方支援頁 ↗</a></span></div></td>
+      <td>極致性價比</td>
+      <td class="num">HK$1.09 (US$0.14)</td>
+      <td class="num">HK$2.18 (US$0.28)</td>
+      <td class="num">US$0.0028</td>
+      <td>Cache Hit 折扣高達 98%，全場最平主流前沿 API</td>
+    </tr>
+<tr>
+      <td>Qwen</td>
+      <td style="font-weight:700;">Qwen3.8-Flash</td>
+      <td><div class="api-hk-inline"><span class="badge badge-hk-ok">✓ 香港免 VPN 可用（阿里雲香港/星洲）</span><span class="api-hk-meta">核實：2026-12-24 · <a href="https://www.alibabacloud.com/help/en/model-studio/getting-started/regions" target="_blank" rel="noopener noreferrer">官方支援頁 ↗</a></span></div></td>
+      <td>極速輕量</td>
+      <td class="num">HK$1.17 (US$0.15)</td>
+      <td class="num">HK$3.67 (US$0.47)</td>
+      <td class="num">US$0.0150</td>
+      <td>1M Context 全段平價無跳級，支援香港/新加坡節點</td>
+    </tr>
+<tr>
+      <td>豆包</td>
+      <td style="font-weight:700;">Doubao Seed 2.0 Lite</td>
+      <td><div class="api-hk-inline"><span class="badge badge-hk-ok">✓ 香港可用（BytePlus / 火山引擎）</span><span class="api-hk-meta">核實：2026-12-24 · <a href="https://docs.byteplus.com/en/docs/ModelArk/1099455" target="_blank" rel="noopener noreferrer">官方支援頁 ↗</a></span></div></td>
+      <td>極速輕量</td>
+      <td class="num">HK$1.01 (US$0.13)</td>
+      <td class="num">HK$5.93 (US$0.76)</td>
+      <td class="num">US$0.0130</td>
+      <td>高併發分類、摘要及中文客服極具性價比</td>
+    </tr>
+<tr>
+      <td>豆包</td>
+      <td style="font-weight:700;">Doubao Seed 2.0 Pro / Code</td>
+      <td><div class="api-hk-inline"><span class="badge badge-hk-ok">✓ 香港可用（BytePlus / 火山引擎）</span><span class="api-hk-meta">核實：2026-12-24 · <a href="https://docs.byteplus.com/en/docs/ModelArk/1099455" target="_blank" rel="noopener noreferrer">官方支援頁 ↗</a></span></div></td>
+      <td>全能主力</td>
+      <td class="num">HK$5.23 (US$0.67)</td>
+      <td class="num">HK$26.21 (US$3.36)</td>
+      <td class="num">US$0.0670</td>
+      <td>中文創作與編程主力，Batch 處理再享半價</td>
+    </tr>
+<tr>
+      <td>Kimi</td>
+      <td style="font-weight:700;">Kimi K2.7 Code</td>
+      <td><div class="api-hk-inline"><span class="badge badge-hk-ok">✓ 香港免 VPN 可用 (api.moonshot.ai)</span><span class="api-hk-meta">核實：2026-12-24 · <a href="https://platform.moonshot.ai/docs/overview" target="_blank" rel="noopener noreferrer">官方支援頁 ↗</a></span></div></td>
+      <td>編程專用</td>
+      <td class="num">HK$7.41 (US$0.95)</td>
+      <td class="num">HK$31.20 (US$4.00)</td>
+      <td class="num">US$0.1900</td>
+      <td>256K Context 編程專用端點，Batch 享 6 折</td>
+    </tr>
+<tr>
+      <td>Qwen</td>
+      <td style="font-weight:700;">Qwen4-Max</td>
+      <td><div class="api-hk-inline"><span class="badge badge-hk-ok">✓ 香港免 VPN 可用（阿里雲香港/星洲）</span><span class="api-hk-meta">核實：2026-12-24 · <a href="https://www.alibabacloud.com/help/en/model-studio/getting-started/regions" target="_blank" rel="noopener noreferrer">官方支援頁 ↗</a></span></div></td>
+      <td>旗艦主力</td>
+      <td class="num">HK$11.70 (US$1.50)</td>
+      <td class="num">HK$35.10 (US$4.50)</td>
+      <td class="num">US$0.0750</td>
+      <td>1M Context 無階梯跳價，快取命中低至 $0.075/M</td>
+    </tr>
+<tr>
+      <td>Kimi</td>
+      <td style="font-weight:700;">Kimi K3.1 Pro</td>
+      <td><div class="api-hk-inline"><span class="badge badge-hk-ok">✓ 香港免 VPN 可用 (api.moonshot.ai)</span><span class="api-hk-meta">核實：2026-12-24 · <a href="https://platform.moonshot.ai/docs/overview" target="_blank" rel="noopener noreferrer">官方支援頁 ↗</a></span></div></td>
+      <td>開放權重旗艦</td>
+      <td class="num">HK$15.60 (US$2.00)</td>
+      <td class="num">HK$78.00 (US$10.00)</td>
+      <td class="num">US$0.2000</td>
+      <td>1M Context 深度思考旗艦，國際版美元計費</td>
+    </tr></tbody>
+      </table>
+    </div>
+  </section>
+  <section class="page-card">
+    <h2>需要香港企業雲端中轉的模型</h2>
+    <p>OpenAI（GPT-6 系列）、Google AI Studio（Gemini API）及 Anthropic（Claude 5 系列）官方 Developer API 不支援香港直接呼叫。香港公司如須採購，建議經 <strong>Azure OpenAI</strong>、<strong>Google Cloud Vertex AI</strong> 或合規代理簽署 DPA。</p>
+    <div class="guide-cta-bar">
+      <a class="btn btn-amber" href="./azure-openai-hk.html">查看企業 Azure OpenAI 指南 →</a>
+    </div>
+  </section>
+  </main>
+  <footer class="footer">
+    <div class="footer-groups">
+      <div>
+        <div class="footer-group-label">網站與透明聲明</div>
+        <nav class="footer-nav" aria-label="頁尾導覽">
+          <a href="./index.html">首頁格價</a>
+          <a href="./verify.html">我們如何核實資料</a>
+          <a href="./about.html">關於 AITokenMet 與評分準則</a>
+          <a href="./disclosure.html">聯盟行銷披露聲明</a>
+          <a href="./privacy.html">私隱政策 (PDPO)</a>
+          <a href="./partners.html">供應商／合作夥伴</a>
+        </nav>
+      </div>
+      <div>
+        <div class="footer-group-label">香港 AI 專題指南</div>
+        <div class="footer-seo-links">
+          <a href="./subscriptions.html">月費訂閱比較</a>
+          <a href="./api.html">API Token 價目表</a>
+          <a href="./enterprise-api.html">企業 API / Token 採購</a>
+          <a href="./hk-ai-api-pricing.html">香港 AI API 價格比較</a>
+          <a href="./deepseek-api-hk.html">DeepSeek API 香港</a>
+          <a href="./azure-openai-hk.html">企業 Azure OpenAI 香港</a>
+          <a href="./ai-api-cost-calculator.html">AI API 成本計算器</a>
+          <a href="./student-ai-deals-hk.html">學生 AI 月費優惠</a>
+        </div>
+      </div>
+    </div>
+    <p>最後核實日期：2026-12-24 · 匯率參考 1 USD ≈ HK$7.80 · 訂閱前請以各供應商官方頁面為準。</p>
+  </footer>
+  <script src="./i18n.js"></script>
+  <script src="./page-enhancer.js"></script>
+</body>
+</html>

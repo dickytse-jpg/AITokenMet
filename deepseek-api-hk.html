@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DeepSeek API 香港指南 (2026)：價格、免 VPN 直連與私隱評估 — AITokenMet</title>
+  <meta name="description" content="整理 DeepSeek API 在香港的免 VPN 直連狀態、Input/Output 每 1M Tokens 最新價格、快取折扣及企業數據私隱注意事項。" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="zh_HK" />
+  <meta property="og:title" content="DeepSeek API 香港指南 (2026)：價格、免 VPN 直連與私隱評估 — AITokenMet" />
+  <meta property="og:description" content="整理 DeepSeek API 在香港的免 VPN 直連狀態、Input/Output 每 1M Tokens 最新價格、快取折扣及企業數據私隱注意事項。" />
+  <meta property="og:url" content="https://dickytse-jpg.github.io/AITokenMet/deepseek-api-hk.html" />
+  <meta property="og:image" content="https://dickytse-jpg.github.io/AITokenMet/og-image.jpg" />
+  <link rel="icon" type="image/png" href="./favicon.png" />
+  <link rel="apple-touch-icon" href="./logo.png" />
+  <link rel="canonical" href="https://dickytse-jpg.github.io/AITokenMet/deepseek-api-hk.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"DeepSeek API 香港價格與合規指南 (2026)","dateModified":"2026-12-24","author":{"@type":"Organization","name":"AITokenMet"}}</script>
+</head>
+<body data-title-en="DeepSeek API Hong Kong Guide &amp; Pricing (2026) — AITokenMet">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="./index.html" class="brand" style="text-decoration:none;color:#fff;">
+        <div class="brand-logo"><img src="./logo.png" alt="AITokenMet Logo" width="38" height="38" /></div>
+        <div class="brand-text">
+          <div class="brand-name">AI<span>TokenMet</span></div>
+          <div class="brand-sub">香港 AI 模型月費及 Token 格價平台</div>
+        </div>
+      </a>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <div class="pill-toggle lang-toggle" role="group" aria-label="Language">
+          <button id="lang-zh-hk" class="active" type="button">繁</button>
+          <button id="lang-zh-cn" type="button">简</button>
+          <button id="lang-en" type="button">EN</button>
+        </div>
+        <a href="./index.html" class="btn btn-primary" style="text-decoration:none;">← 返回格價主頁</a>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+    <nav class="subnav-bar" aria-label="專題導覽">
+      <a class="subnav-pill" href="./index.html">總覽配對</a>
+      <a class="subnav-pill" href="./subscriptions.html">月費訂閱專頁</a>
+      <a class="subnav-pill" href="./api.html">API Token 專頁</a>
+      <a class="subnav-pill" href="./hk-ai-api-pricing.html">香港 API 比較</a>
+      <a class="subnav-pill active" href="./deepseek-api-hk.html">DeepSeek 香港</a>
+      <a class="subnav-pill" href="./azure-openai-hk.html">企業 Azure OpenAI</a>
+      <a class="subnav-pill" href="./ai-api-cost-calculator.html">API 計算公式</a>
+      <a class="subnav-pill" href="./student-ai-deals-hk.html">學生優惠</a>
+      <a class="subnav-pill" href="./verify.html">我們如何核實</a>
+    </nav>
+  <section class="guide-hero">
+    <div class="hero-badge">核實日期：2026-12-24 · 香港免 VPN 直連</div>
+    <h1>DeepSeek API 香港指南：價格、快取與私隱評估</h1>
+    <p>DeepSeek 以極具競爭力的 Input/Output 單價與免 VPN 香港連線成為個人開發者熱門選擇。但企業處理機密或個人資料（PDPO）時，必須留意雲端數據儲存位置。</p>
+    <div class="guide-cta-bar">
+      <a class="btn btn-primary" href="./index.html?tab=calc">模擬 DeepSeek 每月帳單 →</a>
+      <a class="btn btn-amber" href="./index.html?openB2b=1&b2bPlan=Alibaba%20Cloud%20HK%20%2F%20Azure%20OpenAI">索取合規替代方案報價 →</a>
+    </div>
+  </section>
+  <section class="page-card">
+    <h2>DeepSeek API 最新公開價格</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>供應商</th><th>模型名稱</th><th>香港可用性</th><th>定位</th><th>Input / 1M</th><th>Output / 1M</th><th>Cached Input</th><th>備註</th></tr></thead>
+        <tbody><tr>
+      <td>DeepSeek</td>
+      <td style="font-weight:700;">DeepSeek V4 / V4.1 Flash</td>
+      <td><div class="api-hk-inline"><span class="badge badge-hk-ok">✓ 香港免 VPN 可用</span><span class="api-hk-meta">核實：2026-12-24 · <a href="https://api-docs.deepseek.com/" target="_blank" rel="noopener noreferrer">官方支援頁 ↗</a></span></div></td>
+      <td>極致性價比</td>
+      <td class="num">HK$1.09 (US$0.14)</td>
+      <td class="num">HK$2.18 (US$0.28)</td>
+      <td class="num">US$0.0028</td>
+      <td>Cache Hit 折扣高達 98%，全場最平主流前沿 API</td>
+    </tr></tbody>
+      </table>
+    </div>
+    <div class="guide-callout warn">私隱提醒：DeepSeek 官方雲端服務數據存於中國內地。涉及客戶個資、金融監管（SFC/HKMA）或商業機密，建議改用阿里雲香港節點 Qwen、Azure OpenAI 或企業自建托管部署。</div>
+  </section>
+  </main>
+  <footer class="footer">
+    <div class="footer-groups">
+      <div>
+        <div class="footer-group-label">網站與透明聲明</div>
+        <nav class="footer-nav" aria-label="頁尾導覽">
+          <a href="./index.html">首頁格價</a>
+          <a href="./verify.html">我們如何核實資料</a>
+          <a href="./about.html">關於 AITokenMet 與評分準則</a>
+          <a href="./disclosure.html">聯盟行銷披露聲明</a>
+          <a href="./privacy.html">私隱政策 (PDPO)</a>
+          <a href="./partners.html">供應商／合作夥伴</a>
+        </nav>
+      </div>
+      <div>
+        <div class="footer-group-label">香港 AI 專題指南</div>
+        <div class="footer-seo-links">
+          <a href="./subscriptions.html">月費訂閱比較</a>
+          <a href="./api.html">API Token 價目表</a>
+          <a href="./enterprise-api.html">企業 API / Token 採購</a>
+          <a href="./hk-ai-api-pricing.html">香港 AI API 價格比較</a>
+          <a href="./deepseek-api-hk.html">DeepSeek API 香港</a>
+          <a href="./azure-openai-hk.html">企業 Azure OpenAI 香港</a>
+          <a href="./ai-api-cost-calculator.html">AI API 成本計算器</a>
+          <a href="./student-ai-deals-hk.html">學生 AI 月費優惠</a>
+        </div>
+      </div>
+    </div>
+    <p>最後核實日期：2026-12-24 · 匯率參考 1 USD ≈ HK$7.80 · 訂閱前請以各供應商官方頁面為準。</p>
+  </footer>
+  <script src="./i18n.js"></script>
+  <script src="./page-enhancer.js"></script>
+</body>
+</html>

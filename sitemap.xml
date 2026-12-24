@@ -1,7 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://dickytse-jpg.github.io/AITokenMet/</loc><lastmod>2026-12-24</lastmod><priority>1.0</priority></url>
+  <url><loc>https://dickytse-jpg.github.io/AITokenMet/subscriptions.html</loc><lastmod>2026-12-24</lastmod><priority>0.9</priority></url>
+  <url><loc>https://dickytse-jpg.github.io/AITokenMet/api.html</loc><lastmod>2026-12-24</lastmod><priority>0.9</priority></url>
+  <url><loc>https://dickytse-jpg.github.io/AITokenMet/enterprise-api.html</loc><lastmod>2026-12-24</lastmod><priority>0.9</priority></url>
+  <url><loc>https://dickytse-jpg.github.io/AITokenMet/claude-api-hk.html</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://dickytse-jpg.github.io/AITokenMet/hk-ai-api-pricing.html</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://dickytse-jpg.github.io/AITokenMet/deepseek-api-hk.html</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://dickytse-jpg.github.io/AITokenMet/azure-openai-hk.html</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://dickytse-jpg.github.io/AITokenMet/ai-api-cost-calculator.html</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://dickytse-jpg.github.io/AITokenMet/student-ai-deals-hk.html</loc><lastmod>2026-12-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://dickytse-jpg.github.io/AITokenMet/verify.html</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
+  <url><loc>https://dickytse-jpg.github.io/AITokenMet/security.html</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
+  <url><loc>https://dickytse-jpg.github.io/AITokenMet/partners.html</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
   <url><loc>https://dickytse-jpg.github.io/AITokenMet/about.html</loc><lastmod>2026-12-24</lastmod><priority>0.6</priority></url>
-  <url><loc>https://dickytse-jpg.github.io/AITokenMet/disclosure.html</loc><lastmod>2026-12-24</lastmod><priority>0.5</priority></url>
+  <url><loc>https://dickytse-jpg.github.io/AITokenMet/disclosure.html</loc><lastmod>2026-12-24</lastmod><priority>0.6</priority></url>
   <url><loc>https://dickytse-jpg.github.io/AITokenMet/privacy.html</loc><lastmod>2026-12-24</lastmod><priority>0.5</priority></url>
 </urlset>

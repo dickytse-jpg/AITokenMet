@@ -4,8 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>關於我們 — AITokenMet</title>
+  <meta name="description" content="AITokenMet 由 SolveFC Consult 營運，公開說明 ★ 5.0 評分計算公式及香港 AI 格價獨立立場。" />
+  <meta property="og:image" content="https://dickytse-jpg.github.io/AITokenMet/og-image.jpg" />
   <link rel="icon" type="image/png" href="./favicon.png" />
   <link rel="apple-touch-icon" href="./logo.png" />
+  <link rel="canonical" href="https://dickytse-jpg.github.io/AITokenMet/about.html" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
@@ -18,24 +21,38 @@
           <div class="brand-sub">香港 AI 模型月費及 Token 格價平台</div>
         </div>
       </a>
-      <a href="./index.html" class="btn btn-primary" style="text-decoration:none;">← 返回格價主頁</a>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <div class="pill-toggle lang-toggle" role="group" aria-label="Language">
+          <button id="lang-zh-hk" class="active" type="button">繁</button>
+          <button id="lang-zh-cn" type="button">简</button>
+          <button id="lang-en" type="button">EN</button>
+        </div>
+        <a href="./index.html" class="btn btn-primary" style="text-decoration:none;">← 返回格價主頁</a>
+      </div>
     </div>
   </header>
   <main class="container">
     <article class="legal-page">
       <h1>關於 AITokenMet 與評分準則</h1>
-      
-<p><strong>AITokenMet</strong> 是專為香港個人用戶、學生、開發者及中小企而設的獨立 AI 模型月費與 API Token 格價比較平台，與任何其他比較平台均無關聯。</p>
-<h2>為什麼建立 AITokenMet？</h2>
-<p>AI 訂閱收費與 Token 價目變化極快，加上香港地區面臨獨特的官方地區限制（例如部分美國模型不支援香港直連、部分服務只支援網頁版而不支援 Developer API）。我們希望提供一個像金融格價網一樣清晰、透明、以港幣直覺呈現的獨立比較工具。</p>
-<h2>我們的評分與標記準則</h2>
-<ul>
-  <li><strong>香港可用性紅／綠標記</strong>：嚴格以各供應商官方支援地區名單及實際香港連線政策為準；官方不支援香港直連的服務均以紅色標記並提醒潛在風險。</li>
-  <li><strong>定價核實</strong>：定期查核各廠公開美元定價頁，並按統一參考匯率換算港幣。</li>
-  <li><strong>客觀立場</strong>：商業合作與聯盟分潤不會影響我們對價格、額度限制或香港可用性的如實披露。</li>
-</ul>
-
+      <p><strong>最後更新日期：2026 年 12 月 24 日</strong></p>
+      <p><strong>AITokenMet</strong> 由香港獨立顧問與數碼合規團隊 <strong>SolveFC Consult</strong> 營運，專為香港個人用戶、學生、開發者及中小企提供 AI 模型月費與 API Token 格價比較。官方聯絡電郵：<code>dickytse@solvefcconsult.com</code>。</p>
+      <h2>為什麼建立 AITokenMet？</h2>
+      <p>AI 訂閱收費與 Token 價目變化極快，加上香港面臨獨特的官方地區限制（例如部分美國模型不支援香港直連、部分服務只支援網頁版而不支援 Developer API）。我們致力提供清晰、透明、以港幣直覺呈現的獨立比較工具。</p>
+      <h2>綜合評分「★ 5.0」點樣計算？</h2>
+      <p>每張方案卡上顯示的評分（例如 <code>★ 4.7</code>）均按以下 <strong>5 項公開權重加權計算（滿分 5.0 分）</strong>，絕不會因商業佣金而改動：</p>
+      <ul>
+        <li><strong>性價比（30%）</strong>：比較同級別模型下的每美元額度、年繳折扣及附送雲端儲存／工具福利。</li>
+        <li><strong>香港可用性與穩定度（25%）</strong>：能否免 VPN 直連註冊、使用及以香港信用卡付款；需 VPN 會有明顯扣分。</li>
+        <li><strong>模型能力與上下文（25%）</strong>：主力模型質素、長文本 Context 長度、編程及多模態表現。</li>
+        <li><strong>額度與條款透明度（10%）</strong>：是否公開清晰披露每日／每 5 小時上限及超額收費規則。</li>
+        <li><strong>私隱與企業合規（10%）</strong>：是否有清晰的「數據不作訓練」選項、PDPO／DPA 支援及資料落地透明度。</li>
+      </ul>
+      <p>例如 <strong>Google AI Plus (★ 4.7)</strong>：性價比近滿分（US$4.99 附送 400 GB 儲存）、香港免 VPN 全面支援、但因不含旗艦模型及 Context 限 128K 而扣減部分模型分。</p>
+      <h2>營運透明與合作</h2>
+      <p>歡迎查閱我們的 <a href="./verify.html">資料核實流程</a>、<a href="./disclosure.html">聯盟行銷披露聲明</a> 及 <a href="./security.html">企業合規與安全聲明</a> 及 <a href="./partners.html">供應商／合作夥伴合作頁</a>。</p>
     </article>
   </main>
+  <script src="./i18n.js"></script>
+  <script>if (window.AITOKENMET_I18N) window.AITOKENMET_I18N.initLegalPageI18n('about');</script>
 </body>
 </html>

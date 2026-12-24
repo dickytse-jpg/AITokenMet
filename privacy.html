@@ -4,8 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>私隱政策 — AITokenMet</title>
+  <meta name="description" content="AITokenMet (SolveFC Consult) PDPO 私隱政策：說明資料收集範圍、第三方處理者、保存期及一鍵退訂權利。" />
+  <meta property="og:image" content="https://dickytse-jpg.github.io/AITokenMet/og-image.jpg" />
   <link rel="icon" type="image/png" href="./favicon.png" />
   <link rel="apple-touch-icon" href="./logo.png" />
+  <link rel="canonical" href="https://dickytse-jpg.github.io/AITokenMet/privacy.html" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
@@ -18,24 +21,45 @@
           <div class="brand-sub">香港 AI 模型月費及 Token 格價平台</div>
         </div>
       </a>
-      <a href="./index.html" class="btn btn-primary" style="text-decoration:none;">← 返回格價主頁</a>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <div class="pill-toggle lang-toggle" role="group" aria-label="Language">
+          <button id="lang-zh-hk" class="active" type="button">繁</button>
+          <button id="lang-zh-cn" type="button">简</button>
+          <button id="lang-en" type="button">EN</button>
+        </div>
+        <a href="./index.html" class="btn btn-primary" style="text-decoration:none;">← 返回格價主頁</a>
+      </div>
     </div>
   </header>
   <main class="container">
     <article class="legal-page">
       <h1>私隱政策聲明 (PDPO)</h1>
-      
-<p><strong>最後更新日期：2026 年 12 月 23 日</strong></p>
-<p>AITokenMet 重視訪客個人資料私隱，並致力遵守香港《個人資料（私隱）條例》（第 486 章，PDPO）的相關規定。</p>
-<h2>我們收集哪些資料？</h2>
-<ul>
-  <li><strong>一般瀏覽與使用計算機</strong>：你在本網站使用用途配對器、篩選器或 API Token 計算機的所有設定均只在瀏覽器記憶體內即時運算，本網不會儲存你的用量滑桿或個人偏好。</li>
-  <li><strong>企業報價表單</strong>：僅當你主動填寫並提交「企業 AI 採購報價」表單時，我們才會收集你提供的公司名稱、聯絡人姓名、電郵及需求備註，並僅用於跟進你的報價查詢或按你意願轉介合適的香港授權服務商。</li>
-</ul>
-<h2>查閱及刪除資料</h2>
-<p>如你曾提交查詢表單並希望查閱、更正或要求刪除你的聯絡資料，請電郵至 <code>contact@aitokenmet.hk</code>（請於上線前在 <code>data.json</code> 更新為你的正式聯絡電郵）。</p>
-
+      <p><strong>最後更新日期：2026 年 12 月 24 日</strong></p>
+      <p><strong>資料控制者：</strong>AITokenMet（由 SolveFC Consult 營運）｜<strong>聯絡電郵：</strong><code>dickytse@solvefcconsult.com</code></p>
+      <p>AITokenMet 致力遵守香港《個人資料（私隱）條例》（第 486 章，PDPO）保障訪客個人資料。</p>
+      <h2>1. 我們收集哪些資料與用途？</h2>
+      <ul>
+        <li><strong>優惠及減價通知訂閱</strong>：當你主動剔選同意並提交訂閱表單時，我們收集你的電郵地址、追蹤平台、通知類型及語言偏好，僅用於發送個人化價格變動摘要。</li>
+        <li><strong>企業報價表單 (B2B)</strong>：僅在你主動提交並同意私隱政策時收集公司名稱、聯絡人、電郵、人數、預算及合規需求。<strong>除非你額外勾選「同意轉交香港授權合作夥伴」</strong>，否則資料僅由 SolveFC Consult 直接跟進回覆。</li>
+        <li><strong>無 Cookie 匿名流量與漏斗統計</strong>：本網不使用第三方廣告追蹤 Cookie；我們僅透過自家 Cloudflare Worker 記錄匿名化事件（頁面路徑、按鈕類型、UTM 來源及每日雜湊 IP），用於改善內容與統計流量（如瀏覽器啟用 Do Not Track 則會略過瀏覽統計）。</li>
+      </ul>
+      <h2>2. 第三方資料處理者</h2>
+      <ul>
+        <li><strong>GitHub Pages</strong>：靜態網頁託管服務。</li>
+        <li><strong>Cloudflare Workers &amp; D1 (APAC/HKG)</strong>：表單接收、資料庫儲存、轉址統計及每日快照監測。</li>
+        <li><strong>Brevo</strong>：寄送優惠通知歡迎信、降價摘要及企業查詢確認信。</li>
+      </ul>
+      <h2>3. 資料保存期與一鍵退訂</h2>
+      <ul>
+        <li><strong>優惠通知電郵</strong>：保存至你退訂為止。每封通知電郵底部均附獨立<strong>一鍵退訂連結</strong>，點擊後會即時停止發信並同步更新至 Brevo 黑名單。</li>
+        <li><strong>企業查詢記錄</strong>：自最後聯絡日起保存最多 <strong>24 個月</strong>，以作報價跟進及合規稽核。</li>
+        <li><strong>匿名統計與每日 IP 雜湊</strong>：僅用於彙總統計，不還原真實 IP。</li>
+      </ul>
+      <h2>4. 查閱、更正及刪除權利</h2>
+      <p>你可隨時電郵至 <code>dickytse@solvefcconsult.com</code> 要求查閱、更正或刪除你的個人資料，我們一般於 7 個工作天內處理。</p>
     </article>
   </main>
+  <script src="./i18n.js"></script>
+  <script>if (window.AITOKENMET_I18N) window.AITOKENMET_I18N.initLegalPageI18n('privacy');</script>
 </body>
 </html>

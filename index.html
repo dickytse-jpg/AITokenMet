@@ -12,11 +12,11 @@
   <meta property="og:title" content="AITokenMet — 香港 AI 模型月費及 API Token 格價比較平台 (2026)" />
   <meta property="og:description" content="30 秒按用途、預算與香港免 VPN 條件配對最抵 AI 方案，內置月費 vs API 按量慳錢計算機。" />
   <meta property="og:url" content="https://dickytse-jpg.github.io/AITokenMet/" />
-  <meta property="og:image" content="https://dickytse-jpg.github.io/AITokenMet/og-image.png" />
+  <meta property="og:image" content="https://dickytse-jpg.github.io/AITokenMet/og-image.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://dickytse-jpg.github.io/AITokenMet/og-image.png" />
+  <meta name="twitter:image" content="https://dickytse-jpg.github.io/AITokenMet/og-image.jpg" />
   <link rel="icon" type="image/png" href="./favicon.png" />
   <link rel="apple-touch-icon" href="./logo.png" />
   <link rel="canonical" href="https://dickytse-jpg.github.io/AITokenMet/" />
@@ -110,6 +110,11 @@
       </nav>
 
       <div class="global-controls">
+        <div class="pill-toggle lang-toggle" role="group" aria-label="Language">
+          <button id="lang-zh-hk" class="active" type="button">繁</button>
+          <button id="lang-zh-cn" type="button">简</button>
+          <button id="lang-en" type="button">EN</button>
+        </div>
         <button id="btn-open-alerts" class="btn-alert-nav" type="button">🔔 優惠即時通知 <span class="promo-count-dot" id="promo-count-dot">4</span></button>
         <div class="pill-toggle" role="group" aria-label="幣別切換">
           <button id="curr-hkd" class="active" type="button">HK$ 港幣</button>
@@ -125,9 +130,49 @@
 
   <section class="hero">
     <div class="hero-inner">
-      <div class="hero-badge" id="hero-updated">最後核實日期：2026-12-23 · 匯率 1 USD ≈ HK$7.80</div>
+      <div class="hero-badge" id="hero-updated">最後核實日期：2026-12-24 · 匯率 1 USD ≈ HK$7.80</div>
       <h1>一頁比較各大 AI 模型月費與 Token 成本</h1>
       <p>專為香港用戶設計的一站式 AI 格價體驗，全面覆蓋 ChatGPT、Claude、Google Gemini、Microsoft 365 Copilot、Perplexity、Grok、DeepSeek、Kimi、Qwen (通義千問)、WorkBuddy 及豆包。一眼睇清香港能否免 VPN 直連、邊款月費最抵，或轉用 API 按量付費更慳錢。</p>
+      <div class="hero-quick-ctas">
+        <a id="hero-cta-token" class="btn btn-amber" href="#view-api">⚡ 立即買 Token / 開通 API →</a>
+        <a id="hero-cta-match" class="btn btn-primary" href="#advisor-panel">30 秒月費格價配對 →</a>
+        <a id="hero-cta-api" class="btn btn-outline" style="background:rgba(255,255,255,0.12);color:#FFFFFF;border-color:rgba(255,255,255,0.35);" href="./api.html">睇完整 API 專頁 →</a>
+      </div>
+      <div class="intent-router" aria-label="選擇你的需求入口">
+        <div class="intent-card" id="intent-sub">
+          <div>
+            <div class="intent-card-icon">👤</div>
+            <div class="intent-card-title">我想買個人 AI 月費</div>
+            <div class="intent-card-desc">比較個人／學生月費方案、附送儲存空間及香港免 VPN 直連狀態。</div>
+          </div>
+          <div class="intent-card-actions">
+            <button type="button" class="intent-main-btn">開始 30 秒配對 →</button>
+            <a class="intent-sublink" href="./subscriptions.html">月費專頁 ↗</a>
+          </div>
+        </div>
+        <div class="intent-card intent-api" id="intent-api">
+          <div>
+            <div class="intent-card-icon">⚡</div>
+            <div class="intent-card-title">我想用 API，按量付費</div>
+            <div class="intent-card-desc">比較每 1M Tokens、Context 長度、快取折扣及月度用量區間估算。</div>
+          </div>
+          <div class="intent-card-actions">
+            <button type="button" class="intent-main-btn">打開成本計算機 →</button>
+            <a class="intent-sublink" href="./api.html">API 價目專頁 ↗</a>
+          </div>
+        </div>
+        <div class="intent-card intent-b2b" id="intent-b2b">
+          <div>
+            <div class="intent-card-icon">🏢</div>
+            <div class="intent-card-title">我是公司，想要企業報價</div>
+            <div class="intent-card-desc">比較 Microsoft 365 Copilot、Azure OpenAI、Vertex AI 及 PDPO/DPA 合規部署。</div>
+          </div>
+          <div class="intent-card-actions">
+            <button type="button" class="intent-main-btn">索取免費企業報價 →</button>
+            <a class="intent-sublink" href="./azure-openai-hk.html">企業指南 ↗</a>
+          </div>
+        </div>
+      </div>
       <div class="hero-stats">
         <div class="hero-stat">
           <div class="hero-stat-label">最平付費入門月費</div>
@@ -168,7 +213,7 @@
           <button id="btn-ticker-alert" class="btn btn-amber" type="button" style="padding:6px 13px;font-size:12px;">🔔 訂閱減價 / 促銷即時通知</button>
         </div>
       </div>
-      <div class="promo-items" id="promo-items"></div>
+      <div class="promo-items" id="promo-items"><div class="promo-item"><div class="promo-item-head"><span class="promo-item-tag">🔥 30% OFF 倒數</span><span class="promo-item-exp">期限：2026-12-31</span></div><div class="promo-item-text">X Subscription Super (Grok 15x) 首 3 個月 7 折 HK$546/月（原價 HK$780）</div></div><div class="promo-item"><div class="promo-item-head"><span class="promo-item-tag">🔥 20% OFF 倒數</span><span class="promo-item-exp">期限：2026-12-31</span></div><div class="promo-item-text">X Subscription Ultra (Grok 50x) 首 3 個月 8 折 HK$1,240/月（原價 HK$1,550）</div></div><div class="promo-item"><div class="promo-item-head"><span class="promo-item-tag">🔥 年底倒數</span><span class="promo-item-exp">期限：2026-12-31</span></div><div class="promo-item-text">Microsoft 365 Copilot Business 年繳限時 US$18/人（正價 $21）</div></div><div class="promo-item"><div class="promo-item-head"><span class="promo-item-tag">🔥 API 限時半價</span><span class="promo-item-exp">期限：2026-12-31</span></div><div class="promo-item-text">Gemini 3.8 Flash API $0.75/$3.75（2027年起調整至 $1.50/$7.50）</div></div></div>
     </section>
 
     <!-- SECTION 1: PLANS COMPARISON -->
@@ -224,6 +269,10 @@
           <button id="btn-compare-top3" class="btn btn-primary" type="button" style="padding:6px 14px;font-size:12px;">一鍵將這 3 個方案並列比較</button>
         </div>
 
+        <div class="rec-method-bar">
+          <span id="rec-method-text">排序依據：按你選擇的用途匹配度、預算區間及香港免 VPN 條件加權計算，絕非付費排名。</span>
+          <a id="rec-method-link" href="./verify.html">查看我們如何核實 →</a>
+        </div>
         <div class="rec-cards" id="rec-cards"></div>
         <div class="rec-api-tip" id="rec-api-tip"></div>
       </div>
@@ -279,11 +328,178 @@
       </div>
 
       <div class="results-meta">
-        <div id="results-count">載入中...</div>
+        <div id="results-count">顯示 29 個 AI 訂閱方案（核實日期：2026-12-24）</div>
         <div><span style="color:#DC2626;font-weight:700;">■ 紅色標記</span>＝官方不支援香港直連（VPN 有封號風險）｜勾選最多 <strong>3 個方案</strong> 可並列比較</div>
       </div>
 
-      <div class="plans-list" id="plans-list"></div>
+      <div class="plans-list" id="plans-list"><article class="plan-card">
+      <div class="plan-card-ribbon">
+        <div class="ribbon-left">
+          <span class="badge badge-hk-ok">✓ 香港免 VPN 可用</span>
+          <span class="link-type-badge link-badge-official">官方連結</span>
+          <span class="badge badge-value">全場最平入門</span>
+          <span class="ribbon-perk">2026年6月減價至 $4.99 · 送 400 GB 雲端儲存</span>
+        </div>
+        <span class="verified-stamp">核實：2026-12-24</span>
+      </div>
+      <div class="plan-card-body">
+        <div class="plan-identity">
+          <div class="provider-tag"><span class="provider-dot" style="background:#2563EB;"></span>Google</div>
+          <div class="plan-name">Google AI Plus</div>
+          <div class="plan-rating"><span class="stars">★ 4.7</span>綜合評分</div>
+          <div class="plan-bestfor">適合：想用最少錢擺脫免費版上限、同時需要雲端空間的輕量用戶</div>
+        </div>
+        <div class="plan-metrics">
+          <div class="metric-box"><div class="metric-label">主力模型</div><div class="metric-value">Gemini 4 Hydrogen + Omni Flash</div></div>
+          <div class="metric-box"><div class="metric-label">使用額度 / 上限</div><div class="metric-value">2x Free 額度 · 128K Context</div></div>
+          <div class="metric-box"><div class="metric-label">額外著數 / 配套</div><div class="metric-value">400 GB 儲存 + 200 Flow 積分</div></div>
+        </div>
+        <div class="plan-pricing-cta">
+          <div class="price-block"><div class="price-main">HK$39<span class="price-unit"> /月</span></div><div class="price-note">US$4.99 / mo</div></div>
+          <div class="cta-group"><a class="btn-official" href="https://one.google.com/about/plans" target="_blank" rel="noopener noreferrer">查看官方價格 ↗</a></div>
+        </div>
+      </div>
+    </article>
+<article class="plan-card">
+      <div class="plan-card-ribbon">
+        <div class="ribbon-left">
+          <span class="badge badge-hk-ok">✓ 香港免 VPN 可用</span>
+          <span class="link-type-badge link-badge-official">官方連結</span>
+          <span class="badge badge-hot">編輯精選 · 最抵著數</span>
+          <span class="ribbon-perk">附送 5 TB Google One 雲端儲存 + 100萬 Context</span>
+        </div>
+        <span class="verified-stamp">核實：2026-12-24</span>
+      </div>
+      <div class="plan-card-body">
+        <div class="plan-identity">
+          <div class="provider-tag"><span class="provider-dot" style="background:#2563EB;"></span>Google</div>
+          <div class="plan-name">Google AI Pro</div>
+          <div class="plan-rating"><span class="stars">★ 4.9</span>綜合評分</div>
+          <div class="plan-bestfor">適合：需要處理超長文件、同時想慳返 Google One 雲端月費的用戶</div>
+        </div>
+        <div class="plan-metrics">
+          <div class="metric-box"><div class="metric-label">主力模型</div><div class="metric-value">Gemini 4 Neon + Deep Research</div></div>
+          <div class="metric-box"><div class="metric-label">使用額度 / 上限</div><div class="metric-value">4x Free 額度 · 1M Token Context</div></div>
+          <div class="metric-box"><div class="metric-label">額外著數 / 配套</div><div class="metric-value">5 TB 儲存 + 1,000 Flow 積分 + 家庭共享</div></div>
+        </div>
+        <div class="plan-pricing-cta">
+          <div class="price-block"><div class="price-main">HK$156<span class="price-unit"> /月</span></div><div class="price-note">US$19.99 / mo</div></div>
+          <div class="cta-group"><a class="btn-official" href="https://one.google.com/about/plans" target="_blank" rel="noopener noreferrer">查看官方價格 ↗</a></div>
+        </div>
+      </div>
+    </article>
+<article class="plan-card">
+      <div class="plan-card-ribbon">
+        <div class="ribbon-left">
+          <span class="badge badge-hk-ok">✓ 香港免 VPN 可用</span>
+          <span class="link-type-badge link-badge-official">官方連結</span>
+          <span class="badge badge-hot">學生半價專享</span>
+          <span class="ribbon-perk">認證學生/教師半價 US$10/月（HK$78）· 內置 Learn Mode 溫書測驗</span>
+        </div>
+        <span class="verified-stamp">核實：2026-12-24</span>
+      </div>
+      <div class="plan-card-body">
+        <div class="plan-identity">
+          <div class="provider-tag"><span class="provider-dot" style="background:#0891B2;"></span>Perplexity</div>
+          <div class="plan-name">Perplexity Education Pro (學生/教師專享)</div>
+          <div class="plan-rating"><span class="stars">★ 4.9</span>綜合評分</div>
+          <div class="plan-bestfor">適合：大專生、中學生及研究生搵文獻、寫論文引用、考前出題溫書</div>
+        </div>
+        <div class="plan-metrics">
+          <div class="metric-box"><div class="metric-label">主力模型</div><div class="metric-value">多模型搜尋引擎 + Deep Research + Learn Mode</div></div>
+          <div class="metric-box"><div class="metric-label">使用額度 / 上限</div><div class="metric-value">Pro 級實時引用搜尋與學術論文檢索額度</div></div>
+          <div class="metric-box"><div class="metric-label">額外著數 / 配套</div><div class="metric-value">Learn Mode 互動講解／出題測驗 + 寫論文可點擊來源引用</div></div>
+        </div>
+        <div class="plan-pricing-cta">
+          <div class="price-block"><div class="price-main">HK$78<span class="price-unit"> /月</span></div><div class="price-note">US$10 / mo</div></div>
+          <div class="cta-group"><a class="btn-official" href="https://www.perplexity.ai/pro" target="_blank" rel="noopener noreferrer">查看官方價格 ↗</a></div>
+        </div>
+      </div>
+    </article>
+<article class="plan-card">
+      <div class="plan-card-ribbon">
+        <div class="ribbon-left">
+          <span class="badge badge-hk-ok">✓ 香港官方商用支援</span>
+          <span class="link-type-badge link-badge-b2b">企業轉介</span>
+          <span class="badge badge-value">香港企業合規首選</span>
+          <span class="ribbon-perk">年繳正價 US$21/人（2026年底優惠 US$18）· 合法直用 GPT/Claude</span>
+        </div>
+        <span class="verified-stamp">核實：2026-12-24</span>
+      </div>
+      <div class="plan-card-body">
+        <div class="plan-identity">
+          <div class="provider-tag"><span class="provider-dot" style="background:#0078D4;"></span>Microsoft</div>
+          <div class="plan-name">Microsoft 365 Copilot Business</div>
+          <div class="plan-rating"><span class="stars">★ 4.7</span>綜合評分</div>
+          <div class="plan-bestfor">適合：香港中小企及金融/專業機構，想合法合規於 Office 內使用頂尖模型</div>
+        </div>
+        <div class="plan-metrics">
+          <div class="metric-box"><div class="metric-label">主力模型</div><div class="metric-value">GPT-6.2 + Claude 模型整合於 Office</div></div>
+          <div class="metric-box"><div class="metric-label">使用額度 / 上限</div><div class="metric-value">300 人以下中小企適用（300+人企業版 US$30/人）</div></div>
+          <div class="metric-box"><div class="metric-label">額外著數 / 配套</div><div class="metric-value">深度嵌入 Word / Excel / Outlook / Teams + 企業私隱保障</div></div>
+        </div>
+        <div class="plan-pricing-cta">
+          <div class="price-block"><div class="price-main">HK$197<span class="price-unit"> /人/月</span></div><div class="price-note">US$25.2 / mo</div></div>
+          <div class="cta-group"><a class="btn-official" href="https://www.microsoft.com/en-us/microsoft-365/copilot/pricing" target="_blank" rel="noopener noreferrer">查看官方價格 ↗</a></div>
+        </div>
+      </div>
+    </article>
+<article class="plan-card">
+      <div class="plan-card-ribbon">
+        <div class="ribbon-left">
+          <span class="badge badge-hk-ok">✓ 香港免 VPN 可用</span>
+          <span class="link-type-badge link-badge-official">官方連結</span>
+          <span class="badge badge-value">免費之王</span>
+          <span class="ribbon-perk">US$0 月費免費任用 DeepSeek V4 · 廣東話表現出色</span>
+        </div>
+        <span class="verified-stamp">核實：2026-12-24</span>
+      </div>
+      <div class="plan-card-body">
+        <div class="plan-identity">
+          <div class="provider-tag"><span class="provider-dot" style="background:#4F46E5;"></span>DeepSeek</div>
+          <div class="plan-name">DeepSeek 網頁版 / App (免費)</div>
+          <div class="plan-rating"><span class="stars">★ 4.7</span>綜合評分</div>
+          <div class="plan-bestfor">適合：零預算個人用戶、廣東話問答、編程輔助及極致性價比開發者</div>
+        </div>
+        <div class="plan-metrics">
+          <div class="metric-box"><div class="metric-label">主力模型</div><div class="metric-value">DeepSeek V4 (MoE 推理與編程模型)</div></div>
+          <div class="metric-box"><div class="metric-label">使用額度 / 上限</div><div class="metric-value">免費日常對話無月費 · 開發者 API 另按極低價計費</div></div>
+          <div class="metric-box"><div class="metric-label">額外著數 / 配套</div><div class="metric-value">開源權重可自架私有部署 + API 低至 $0.14/$0.28 per 1M</div></div>
+        </div>
+        <div class="plan-pricing-cta">
+          <div class="price-block"><div class="price-main">HK$0<span class="price-unit"> /月</span></div><div class="price-note">US$0 / mo</div></div>
+          <div class="cta-group"><a class="btn-official" href="https://api-docs.deepseek.com/quick_start/pricing" target="_blank" rel="noopener noreferrer">查看官方價格 ↗</a></div>
+        </div>
+      </div>
+    </article>
+<article class="plan-card hk-blocked">
+      <div class="plan-card-ribbon">
+        <div class="ribbon-left">
+          <span class="badge badge-danger">✕ 香港無法直連</span>
+          <span class="link-type-badge link-badge-official">官方連結</span>
+          <span class="badge badge-value">最多人用</span>
+          <span class="ribbon-perk">完整旗艦模型庫 (GPT-6.3 Astra) + Codex</span>
+        </div>
+        <span class="verified-stamp">核實：2026-12-24</span>
+      </div>
+      <div class="plan-card-body">
+        <div class="plan-identity">
+          <div class="provider-tag"><span class="provider-dot" style="background:#DC2626;"></span>OpenAI</div>
+          <div class="plan-name">ChatGPT Plus</div>
+          <div class="plan-rating"><span class="stars">★ 4.8</span>綜合評分</div>
+          <div class="plan-bestfor">適合：想要最全能、生態最成熟的一站式 AI 助手</div>
+        </div>
+        <div class="plan-metrics">
+          <div class="metric-box"><div class="metric-label">主力模型</div><div class="metric-value">GPT-6.3 Astra / 6.2 Sol / 6 Luna</div></div>
+          <div class="metric-box"><div class="metric-label">使用額度 / 上限</div><div class="metric-value">5小時滑動窗口 · 含 Codex 額度</div></div>
+          <div class="metric-box"><div class="metric-label">額外著數 / 配套</div><div class="metric-value">Deep Research + 圖片生成 + Memory</div></div>
+        </div>
+        <div class="plan-pricing-cta">
+          <div class="price-block"><div class="price-main">HK$156<span class="price-unit"> /月</span></div><div class="price-note">US$20 / mo</div></div>
+          <div class="cta-group"><a class="btn-official" href="https://openai.com/chatgpt/pricing/" target="_blank" rel="noopener noreferrer">查看官方價格 ↗</a></div>
+        </div>
+      </div>
+    </article></div>
 
       <!-- PRICE CHANGELOG / HISTORY -->
       <section class="card changelog-section" id="changelog-section" aria-label="近期 AI 價格變動紀錄">
@@ -295,7 +511,11 @@
           <button id="btn-changelog-alert" class="btn btn-outline" type="button" style="padding:6px 12px;font-size:12px;">🔔 收到新變動通知我</button>
         </div>
         <div class="changelog-list" id="changelog-list">
-          <div class="changelog-empty">正在載入最新價格變動紀錄...</div>
+          <div class="changelog-item"><div class="changelog-meta"><span class="changelog-prov">xAI / X</span><span class="changelog-tag">限時 7 折</span><span class="changelog-date">2026-12-23</span></div><div class="changelog-title">X Subscription Super / Ultra 首 3 個月 7 折 / 8 折</div><div class="changelog-summary">Start 2027 優惠：Super HK$546/月（原價 HK$780）、Ultra HK$1,240/月（原價 HK$1,550）</div><div class="changelog-exp">截止：2026-12-31</div></div>
+<div class="changelog-item"><div class="changelog-meta"><span class="changelog-prov">Microsoft</span><span class="changelog-tag">年底減價</span><span class="changelog-date">2026-12-20</span></div><div class="changelog-title">Microsoft 365 Copilot Business 年繳限時優惠</div><div class="changelog-summary">年繳由 US$21 減至 US$18/人/月（約 HK$140）</div><div class="changelog-exp">截止：2026-12-31</div></div>
+<div class="changelog-item"><div class="changelog-meta"><span class="changelog-prov">Google</span><span class="changelog-tag">API 限時半價</span><span class="changelog-date">2026-12-01</span></div><div class="changelog-title">Gemini 3.8 Flash API 年底限時半價</div><div class="changelog-summary">Input US$0.75 / Output US$3.75 per 1M（2027年起調整至 $1.50/$7.50）</div><div class="changelog-exp">截止：2026-12-31</div></div>
+<div class="changelog-item"><div class="changelog-meta"><span class="changelog-prov">Anthropic</span><span class="changelog-tag">API 降價</span><span class="changelog-date">2026-11-15</span></div><div class="changelog-title">Claude Fable 5.2 API 降價 20%</div><div class="changelog-summary">Input US$10 → US$8/1M · Output US$50 → US$40/1M</div></div>
+<div class="changelog-item"><div class="changelog-meta"><span class="changelog-prov">Google</span><span class="changelog-tag">月費減價</span><span class="changelog-date">2026-06-01</span></div><div class="changelog-title">Google AI Plus 減價至全場最平入門月費</div><div class="changelog-summary">減價至 US$4.99/月（HK$39），附送 400 GB 雲端儲存</div></div>
         </div>
       </section>
 
@@ -316,6 +536,12 @@
           <h2>AI 用量估算器</h2>
           <p class="card-desc">拖動滑桿模擬你的日常 AI 用量，即時計算改用 API 按量計費是否比月費訂閱更慳錢。</p>
 
+          <div style="margin-bottom:6px;font-size:12px;font-weight:700;color:#0B2545;" id="calc-scenario-label">用量波動情境：</div>
+          <div class="calc-scenario-row" id="calc-scenario">
+            <button type="button" class="calc-scenario-btn" data-sc="low">低用量 (0.7×)</button>
+            <button type="button" class="calc-scenario-btn active" data-sc="mid">標準 (1.0×)</button>
+            <button type="button" class="calc-scenario-btn" data-sc="high">高用量 (1.6×)</button>
+          </div>
           <div class="preset-row">
             <button id="preset-light" class="preset-btn active" type="button">輕度文書用戶</button>
             <button id="preset-daily" class="preset-btn" type="button">每日職場主力</button>
@@ -329,7 +555,7 @@
               <span class="slider-val" id="val-reqs">20 次 / 日</span>
             </div>
             <input id="in-reqs" type="range" min="2" max="200" step="2" value="20" />
-            <div class="slider-hint">按每月 30 日計算（約 600 次 / 月）</div>
+            <div class="slider-hint" id="hint-reqs">按每月 30 日計算（約 600 次 / 月）</div>
           </div>
 
           <div class="slider-group">
@@ -352,19 +578,47 @@
 
           <div class="slider-group">
             <div class="slider-header">
+              <span class="slider-label">輸出比例 (Output Ratio)</span>
+              <span class="slider-val" id="val-io-ratio">29%</span>
+            </div>
+            <input id="in-io-ratio" type="range" min="10" max="80" step="5" value="29" />
+            <div class="slider-hint" id="hint-io-ratio">自動按總 Token 調整輸入／輸出比例（目前輸出佔 29%）</div>
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-header">
               <span class="slider-label">Prompt Caching 命中率</span>
               <span class="slider-val" id="val-cache">30%</span>
             </div>
             <input id="in-cache" type="range" min="0" max="80" step="5" value="30" />
-            <div class="slider-hint">重複系統指令或長文件快取可慳 80%–98% Input 費用</div>
+            <div class="slider-hint" id="hint-cache">重複系統指令或長文件快取可慳 80%–98% Input 費用</div>
+          </div>
+
+          <div class="calc-extras-box">
+            <div class="calc-extras-title" id="calc-extras-title">額外多模態與 Agent 開銷（可選）</div>
+            <div class="calc-extras-grid">
+              <label class="calc-extra-item" for="extra-image"><input id="extra-image" type="checkbox" /><span>圖片生成 / Vision（約 +US$3.00/月）</span></label>
+              <label class="calc-extra-item" for="extra-audio"><input id="extra-audio" type="checkbox" /><span>語音轉錄 / TTS（約 +US$2.50/月）</span></label>
+              <label class="calc-extra-item" for="extra-tools"><input id="extra-tools" type="checkbox" /><span>Tool Calls / Agent 重試（+25% Tokens）</span></label>
+              <label class="calc-extra-item" for="extra-embed"><input id="extra-embed" type="checkbox" /><span>Embeddings / RAG 向量（約 +US$0.80/月）</span></label>
+            </div>
+          </div>
+
+          <div class="calc-budget-box">
+            <label for="in-budget-cap" style="font-size:12.5px;font-weight:700;color:#0B2545;">每月預算上限警報：</label>
+            <div style="display:flex;align-items:center;gap:6px;">
+              <strong id="budget-cap-currency">HK$</strong>
+              <input id="in-budget-cap" class="calc-budget-input" type="number" min="0" step="10" value="156" />
+            </div>
           </div>
         </div>
 
         <div class="card">
           <div class="verdict-banner">
             <div class="verdict-tag">AITokenMet 精明慳錢結論</div>
-            <div class="verdict-title" id="calc-verdict-title">計算中...</div>
+            <div class="verdict-title" id="calc-verdict-title">區間估算：按量 API 或主流月費比較</div>
             <div class="verdict-sub" id="calc-verdict-sub"></div>
+            <div style="margin-top:10px;"><a id="calc-verdict-cta" class="btn btn-amber" href="https://aitokenmet-api.tokenhero-api.workers.dev/go/api-deepseek-v4-flash?pos=calc_verdict" target="_blank" rel="noopener noreferrer" style="display:inline-flex;padding:8px 14px;font-size:12.5px;text-decoration:none;">立即開通此 API →</a></div>
           </div>
 
           <div class="token-summary-strip">
@@ -383,32 +637,326 @@
           </div>
 
           <h2 style="margin-bottom: 12px;">各模型每月預估 API 費用 vs 月費 <span style="font-size:12px;color:#DC2626;font-weight:700;">（紅底＝官方 API 不支援香港直連）</span></h2>
+          <div id="calc-budget-alert" class="calc-budget-alert">調整滑桿後即時顯示月度預算達標提醒。</div>
           <div class="calc-bars" id="calc-bars"></div>
+          <details class="calc-formula-box" id="calc-formula">
+            <summary>估算並非正式報價 · 查看計算公式與額外開支說明</summary>
+            <div class="calc-formula-body">
+              <p id="calc-notice-body">實際帳單可能受匯率波動、海外信用卡手續費（約 1.95%）、各地稅項及平台最低預付儲值影響。此結果顯示低–高情境區間（0.7×–1.6×），僅供預算規劃參考。</p>
+              <code id="calc-formula-code">月費區間 = [((總輸入M × (1 − 快取%) × Input單價) + (總輸入M × 快取% × Cached單價) + (總輸出M × Output單價)) × Tool係數 + 額外多模態費用] × 情境係數</code>
+            </div>
+          </details>
         </div>
       </div>
     </section>
 
     <!-- SECTION 3: API TOKEN RATE CARD -->
     <section id="view-api" class="section-view">
+      <div class="card" style="margin-bottom:20px;">
+        <h2 id="channels-h2">香港合規「模型 × 購買渠道」比較（可買 Token 替代直連）</h2>
+        <p class="card-desc" id="channels-sub">OpenAI、Anthropic 及 Google AI Studio 官方直連不支援香港？直接透過以下合規雲端或高速推理平台開通 API、取得發票或領取試用額度。</p>
+        <div class="table-wrap">
+          <table id="api-channels-table">
+            <thead>
+              <tr>
+                <th>合規購買渠道</th>
+                <th>涵蓋主力模型</th>
+                <th>香港存取狀態</th>
+                <th>結算 / 發票支援</th>
+                <th>參考延遲</th>
+                <th>最適合</th>
+                <th>立即開通</th>
+              </tr>
+            </thead>
+            <tbody id="api-channels-body"><tr>
+    <td style="font-weight:700;">Microsoft Azure OpenAI</td>
+    <td>GPT-6.3 Astra · GPT-6.2 Sol · GPT-6 Luna · Embeddings</td>
+    <td>香港企業全面支援（需審批／企業帳單）</td>
+    <td>月結／用量計費（USD / HKD 經代理） / 支援香港公司 Invoice / DPA</td>
+    <td>40–85 ms (HK/JP/SG)</td>
+    <td>金融、醫療、政府及重視 PDPO 合規之香港企業</td>
+    <td><a class="btn-official-primary" style="padding:5px 10px;font-size:11.5px;white-space:nowrap;" href="https://aitokenmet-api.tokenhero-api.workers.dev/go/ch-azure?pos=channel_matrix" target="_blank" rel="noopener noreferrer">開通 API / 買 Token →</a></td>
+  </tr>
+<tr>
+    <td style="font-weight:700;">AWS Bedrock</td>
+    <td>Claude Opus/Sonnet 5.x · Llama · Nova · DeepSeek</td>
+    <td>香港公司可開通（建議部署東京／新加坡區域）</td>
+    <td>AWS 月結用量計費（支援企業合約） / 支援 AWS 香港／海外企業帳單</td>
+    <td>65–130 ms (SG/JP)</td>
+    <td>已使用 AWS 架構、想合法調用 Claude 與多模型團隊</td>
+    <td><a class="btn-official-primary" style="padding:5px 10px;font-size:11.5px;white-space:nowrap;" href="https://aitokenmet-api.tokenhero-api.workers.dev/go/ch-bedrock?pos=channel_matrix" target="_blank" rel="noopener noreferrer">開通 API / 買 Token →</a></td>
+  </tr>
+<tr>
+    <td style="font-weight:700;">Google Cloud Vertex AI</td>
+    <td>Gemini 4 / 3.8 Flash · Claude (合資格區域) · Imagen</td>
+    <td>香港企業正式支援（替代受限之 AI Studio API）</td>
+    <td>GCP 月結用量計費（新戶贈試用額度） / 支援 GCP 企業帳單與資料落地設定</td>
+    <td>35–80 ms (HK/TW/SG)</td>
+    <td>Google Workspace 團隊及超長文本／多模態應用</td>
+    <td><a class="btn-official-primary" style="padding:5px 10px;font-size:11.5px;white-space:nowrap;" href="https://aitokenmet-api.tokenhero-api.workers.dev/go/ch-vertex?pos=channel_matrix" target="_blank" rel="noopener noreferrer">開通 API / 買 Token →</a></td>
+  </tr>
+<tr>
+    <td style="font-weight:700;">阿里雲香港 Model Studio (Qwen)</td>
+    <td>Qwen4-Max · Qwen3.8-Flash · DeepSeek 托管版</td>
+    <td>香港免 VPN 直連 · 可選香港／新加坡節點</td>
+    <td>按量計費 / 預付資源包（支援港幣／美元） / 支援阿里雲香港官方發票</td>
+    <td>20–45 ms (HK Local)</td>
+    <td>重視低延遲中文表現及香港區域節點的中小企</td>
+    <td><a class="btn-official-primary" style="padding:5px 10px;font-size:11.5px;white-space:nowrap;" href="https://aitokenmet-api.tokenhero-api.workers.dev/go/ch-aliyun-hk?pos=channel_matrix" target="_blank" rel="noopener noreferrer">開通 API / 買 Token →</a></td>
+  </tr>
+<tr>
+    <td style="font-weight:700;">BytePlus ModelArk (豆包國際版)</td>
+    <td>Doubao Seed 2.0 Lite / Pro / Code · 視覺模型</td>
+    <td>香港免 VPN 可直接呼叫國際版 API</td>
+    <td>USD 按量計費（高併發 Batch 5 折） / 支援 BytePlus 國際企業帳單</td>
+    <td>30–60 ms (SG/HK)</td>
+    <td>客服機器人、電商文案與高併發中文摘要團隊</td>
+    <td><a class="btn-official-primary" style="padding:5px 10px;font-size:11.5px;white-space:nowrap;" href="https://aitokenmet-api.tokenhero-api.workers.dev/go/ch-byteplus?pos=channel_matrix" target="_blank" rel="noopener noreferrer">開通 API / 買 Token →</a></td>
+  </tr>
+<tr>
+    <td style="font-weight:700;">OpenRouter（聚合網關）</td>
+    <td>300+ 模型單一 API Key（含 GPT/Claude/Gemini/DeepSeek）</td>
+    <td>香港免 VPN 可連線（部分原廠條款仍需自行核對）</td>
+    <td>預付儲值 USD（信用卡／企業轉帳） / 支援標準電子收據（Receipts）</td>
+    <td>90–180 ms (US/EU)</td>
+    <td>個人開發者及 PoC 團隊快速切換測試多個模型</td>
+    <td><a class="btn-official-primary" style="padding:5px 10px;font-size:11.5px;white-space:nowrap;" href="https://aitokenmet-api.tokenhero-api.workers.dev/go/ch-openrouter?pos=channel_matrix" target="_blank" rel="noopener noreferrer">開通 API / 買 Token →</a></td>
+  </tr>
+<tr>
+    <td style="font-weight:700;">Together AI</td>
+    <td>DeepSeek · Qwen · Llama · 開放權重高速推理</td>
+    <td>香港免 VPN 可用（美國／歐洲託管節點）</td>
+    <td>USD 按量計費（支援 Serverless &amp; Dedicated） / 支援電子帳單／企業 DPA</td>
+    <td>120–210 ms (US)</td>
+    <td>想避開內地資料落地、又想用 DeepSeek/Qwen 的開發者</td>
+    <td><a class="btn-official-primary" style="padding:5px 10px;font-size:11.5px;white-space:nowrap;" href="https://aitokenmet-api.tokenhero-api.workers.dev/go/ch-together?pos=channel_matrix" target="_blank" rel="noopener noreferrer">開通 API / 買 Token →</a></td>
+  </tr>
+<tr>
+    <td style="font-weight:700;">Fireworks AI</td>
+    <td>DeepSeek · Llama · Qwen · 超低延遲推理端點</td>
+    <td>香港免 VPN 可用（美國託管，零留存選項）</td>
+    <td>USD 按量計費（按 Token 或按 GPU 秒） / 支援企業帳單與 SOC2 合規</td>
+    <td>110–190 ms (US)</td>
+    <td>對 TTFT 首字延遲及高吞吐有極致要求的產品</td>
+    <td><a class="btn-official-primary" style="padding:5px 10px;font-size:11.5px;white-space:nowrap;" href="https://aitokenmet-api.tokenhero-api.workers.dev/go/ch-fireworks?pos=channel_matrix" target="_blank" rel="noopener noreferrer">開通 API / 買 Token →</a></td>
+  </tr>
+<tr>
+    <td style="font-weight:700;">SiliconFlow（硅基流動國際版）</td>
+    <td>DeepSeek V4 · Qwen · 多款開源與多模態模型</td>
+    <td>香港免 VPN 可用（新戶常見免費試用額度）</td>
+    <td>USD / 預付儲值按量計費 / 支援電子帳單</td>
+    <td>40–90 ms (APAC)</td>
+    <td>追求極致平價與免費測試額度之個人開發者</td>
+    <td><a class="btn-official-primary" style="padding:5px 10px;font-size:11.5px;white-space:nowrap;" href="https://aitokenmet-api.tokenhero-api.workers.dev/go/ch-siliconflow?pos=channel_matrix" target="_blank" rel="noopener noreferrer">開通 API / 買 Token →</a></td>
+  </tr></tbody>
+          </table>
+        </div>
+      </div>
       <div class="card">
         <h2>2026年12月各大 AI 模型 API Token 價目表</h2>
-        <p class="card-desc">所有價格以每 100 萬 (1M) Tokens 計算。實際帳單可透過 Prompt Caching（快取折扣）及 Batch API（50% 折扣）大幅降低。<strong style="color:#DC2626;">紅色列代表官方 Developer API 不支援香港直接存取</strong>（香港企業可改經 Azure OpenAI 或 Google Cloud Vertex AI）。</p>
+        <p class="card-desc">所有價格以每 100 萬 (1M) Tokens 計算。實際帳單可透過 Prompt Caching（快取折扣）及 Batch API（50% 折扣）大幅降低。<strong style="color:#DC2626;">紅色列代表官方 Developer API 不支援香港直接存取</strong>（香港企業可改經 Azure OpenAI、AWS Bedrock 或 Google Cloud Vertex AI）。</p>
         <div class="table-wrap">
-          <table>
+          <table id="api-models-table">
             <thead>
               <tr>
                 <th>供應商</th>
                 <th>模型名稱</th>
-                <th>香港狀態</th>
-                <th>定位</th>
+                <th>香港狀態 / 推薦合規渠道</th>
+                <th>延遲 / 速度</th>
                 <th>Input (每 1M)</th>
                 <th>Output (每 1M)</th>
-                <th>Cached Input</th>
-                <th>備註 / 特色</th>
-                <th>減價通知</th>
+                <th>Cached / Batch</th>
+                <th>發票 / 特色</th>
+                <th>開通 API / 買 Token</th>
               </tr>
             </thead>
-            <tbody id="api-table-body"></tbody>
+            <tbody id="api-table-body"><tr>
+    <td>DeepSeek</td>
+    <td style="font-weight:700;">DeepSeek V4 / V4.1 Flash</td>
+    <td><div class="api-hk-inline"><span class="badge badge-hk-ok">✓ 香港免 VPN 可用</span><span class="api-hk-meta">DeepSeek 官方 / SiliconFlow</span></div></td>
+    <td>HK 35–70 ms · TTFT 0.3–0.6s · 120–180 tok/s</td>
+    <td class="num">HK$1.09</td>
+    <td class="num">HK$2.18</td>
+    <td class="num">HK$0.0218<br><span style="font-size:10.5px;">離峰 5 折</span></td>
+    <td>官方帳單 / 代理可議 · Cache Hit 折扣高達 98%，全場最平主流前沿 API</td>
+    <td><a class="btn-official-primary" style="padding:5px 8px;font-size:11px;white-space:nowrap;" href="https://aitokenmet-api.tokenhero-api.workers.dev/go/api-deepseek-v4-v4-1-flash?pos=api_table" target="_blank" rel="noopener noreferrer">開通 API →</a></td>
+  </tr>
+<tr>
+    <td>Qwen</td>
+    <td style="font-weight:700;">Qwen3.8-Flash</td>
+    <td><div class="api-hk-inline"><span class="badge badge-hk-ok">✓ 香港免 VPN 可用（阿里雲香港/星洲）</span><span class="api-hk-meta">阿里雲香港 Model Studio</span></div></td>
+    <td>HK 20–45 ms · TTFT 0.3–0.6s · 120–180 tok/s</td>
+    <td class="num">HK$1.17</td>
+    <td class="num">HK$3.67</td>
+    <td class="num">HK$0.1170<br><span style="font-size:10.5px;">Batch 5 折</span></td>
+    <td>支援香港企業帳單 · 1M Context 全段平價無跳級，支援香港/新加坡節點</td>
+    <td><a class="btn-official-primary" style="padding:5px 8px;font-size:11px;white-space:nowrap;" href="https://aitokenmet-api.tokenhero-api.workers.dev/go/api-qwen3-8-flash?pos=api_table" target="_blank" rel="noopener noreferrer">開通 API →</a></td>
+  </tr>
+<tr>
+    <td>豆包</td>
+    <td style="font-weight:700;">Doubao Seed 2.0 Lite</td>
+    <td><div class="api-hk-inline"><span class="badge badge-hk-ok">✓ 香港可用（BytePlus / 火山引擎）</span><span class="api-hk-meta">BytePlus ModelArk</span></div></td>
+    <td>HK 30–60 ms · TTFT 0.3–0.6s · 120–180 tok/s</td>
+    <td class="num">HK$1.01</td>
+    <td class="num">HK$5.93</td>
+    <td class="num">HK$0.1014<br><span style="font-size:10.5px;">Batch 5 折</span></td>
+    <td>支援國際/企業帳單 · 高併發分類、摘要及中文客服極具性價比</td>
+    <td><a class="btn-official-primary" style="padding:5px 8px;font-size:11px;white-space:nowrap;" href="https://aitokenmet-api.tokenhero-api.workers.dev/go/api-doubao-seed-2-0-lite?pos=api_table" target="_blank" rel="noopener noreferrer">開通 API →</a></td>
+  </tr>
+<tr class="api-row-blocked">
+    <td>OpenAI</td>
+    <td style="font-weight:700;">GPT-6 Luna</td>
+    <td><div class="api-hk-inline"><span class="badge badge-danger">✕ 香港無法直連（需 Azure OpenAI）</span><span class="api-hk-meta">Azure OpenAI / OpenRouter</span></div></td>
+    <td>HK 40–95 ms · TTFT 0.3–0.6s · 120–180 tok/s</td>
+    <td class="num">HK$0.78</td>
+    <td class="num">HK$3.90</td>
+    <td class="num">HK$0.0780<br><span style="font-size:10.5px;">Batch 5 折</span></td>
+    <td>Azure 香港 Invoice · 適合高併發分類、摘要與即時客服</td>
+    <td><a class="btn-official-primary" style="padding:5px 8px;font-size:11px;white-space:nowrap;" href="https://aitokenmet-api.tokenhero-api.workers.dev/go/api-gpt-6-luna?pos=api_table" target="_blank" rel="noopener noreferrer">開通 API →</a></td>
+  </tr>
+<tr class="api-row-blocked">
+    <td>Google</td>
+    <td style="font-weight:700;">Gemini 2.5 Flash-Lite</td>
+    <td><div class="api-hk-inline"><span class="badge badge-danger">✕ AI Studio 不支援香港（需 Vertex AI）</span><span class="api-hk-meta">Google Cloud Vertex AI</span></div></td>
+    <td>HK 45–90 ms · TTFT 0.3–0.6s · 120–180 tok/s</td>
+    <td class="num">HK$0.78</td>
+    <td class="num">HK$3.12</td>
+    <td class="num">HK$0.0780<br><span style="font-size:10.5px;">Batch 5 折</span></td>
+    <td>GCP 香港/星洲 Invoice · 超低成本批次處理首選，Batch API 再半價</td>
+    <td><a class="btn-official-primary" style="padding:5px 8px;font-size:11px;white-space:nowrap;" href="https://aitokenmet-api.tokenhero-api.workers.dev/go/api-gemini-2-5-flash-lite?pos=api_table" target="_blank" rel="noopener noreferrer">開通 API →</a></td>
+  </tr>
+<tr>
+    <td>豆包</td>
+    <td style="font-weight:700;">Doubao Seed 2.0 Pro / Code</td>
+    <td><div class="api-hk-inline"><span class="badge badge-hk-ok">✓ 香港可用（BytePlus / 火山引擎）</span><span class="api-hk-meta">BytePlus ModelArk</span></div></td>
+    <td>HK 30–60 ms · TTFT 0.5–1.0s · 75–110 tok/s</td>
+    <td class="num">HK$5.23</td>
+    <td class="num">HK$26.21</td>
+    <td class="num">HK$0.5226<br><span style="font-size:10.5px;">Batch 5 折</span></td>
+    <td>支援國際/企業帳單 · 中文創作與編程主力，Batch 處理再享半價</td>
+    <td><a class="btn-official-primary" style="padding:5px 8px;font-size:11px;white-space:nowrap;" href="https://aitokenmet-api.tokenhero-api.workers.dev/go/api-doubao-seed-2-0-pro-code?pos=api_table" target="_blank" rel="noopener noreferrer">開通 API →</a></td>
+  </tr>
+<tr class="api-row-blocked">
+    <td>Google</td>
+    <td style="font-weight:700;">Gemini 3.8 Flash</td>
+    <td><div class="api-hk-inline"><span class="badge badge-danger">✕ AI Studio 不支援香港（需 Vertex AI）</span><span class="api-hk-meta">Google Cloud Vertex AI</span></div></td>
+    <td>HK 45–90 ms · TTFT 0.3–0.6s · 120–180 tok/s</td>
+    <td class="num">HK$5.85</td>
+    <td class="num">HK$29.25</td>
+    <td class="num">HK$0.5850<br><span style="font-size:10.5px;">Batch 5 折</span></td>
+    <td>GCP 香港/星洲 Invoice · 2026年底優惠價（2027年起調整為 $1.50/$7.50）</td>
+    <td><a class="btn-official-primary" style="padding:5px 8px;font-size:11px;white-space:nowrap;" href="https://aitokenmet-api.tokenhero-api.workers.dev/go/api-gemini-3-8-flash?pos=api_table" target="_blank" rel="noopener noreferrer">開通 API →</a></td>
+  </tr>
+<tr>
+    <td>Kimi</td>
+    <td style="font-weight:700;">Kimi K2.7 Code</td>
+    <td><div class="api-hk-inline"><span class="badge badge-hk-ok">✓ 香港免 VPN 可用 (api.moonshot.ai)</span><span class="api-hk-meta">Moonshot 國際版 (api.moonshot.ai)</span></div></td>
+    <td>HK 45–90 ms · TTFT 0.7–1.4s · 55–85 tok/s</td>
+    <td class="num">HK$7.41</td>
+    <td class="num">HK$31.20</td>
+    <td class="num">HK$1.4820<br><span style="font-size:10.5px;">Batch 6 折</span></td>
+    <td>官方美元帳單 · 256K Context 編程專用端點，Batch 享 6 折</td>
+    <td><a class="btn-official-primary" style="padding:5px 8px;font-size:11px;white-space:nowrap;" href="https://aitokenmet-api.tokenhero-api.workers.dev/go/api-kimi-k2-7-code?pos=api_table" target="_blank" rel="noopener noreferrer">開通 API →</a></td>
+  </tr>
+<tr>
+    <td>Qwen</td>
+    <td style="font-weight:700;">Qwen4-Max</td>
+    <td><div class="api-hk-inline"><span class="badge badge-hk-ok">✓ 香港免 VPN 可用（阿里雲香港/星洲）</span><span class="api-hk-meta">阿里雲香港 Model Studio</span></div></td>
+    <td>HK 20–45 ms · TTFT 0.4–0.9s · 80–120 tok/s</td>
+    <td class="num">HK$11.70</td>
+    <td class="num">HK$35.10</td>
+    <td class="num">HK$0.5850<br><span style="font-size:10.5px;">Batch 5 折</span></td>
+    <td>支援香港企業帳單 · 1M Context 無階梯跳價，快取命中低至 $0.075/M</td>
+    <td><a class="btn-official-primary" style="padding:5px 8px;font-size:11px;white-space:nowrap;" href="https://aitokenmet-api.tokenhero-api.workers.dev/go/api-qwen4-max?pos=api_table" target="_blank" rel="noopener noreferrer">開通 API →</a></td>
+  </tr>
+<tr>
+    <td>Kimi</td>
+    <td style="font-weight:700;">Kimi K3.1 Pro</td>
+    <td><div class="api-hk-inline"><span class="badge badge-hk-ok">✓ 香港免 VPN 可用 (api.moonshot.ai)</span><span class="api-hk-meta">Moonshot 國際版 (api.moonshot.ai)</span></div></td>
+    <td>HK 45–90 ms · TTFT 0.7–1.4s · 55–85 tok/s</td>
+    <td class="num">HK$15.60</td>
+    <td class="num">HK$78.00</td>
+    <td class="num">HK$1.5600<br><span style="font-size:10.5px;">Batch 6 折</span></td>
+    <td>官方美元帳單 · 1M Context 深度思考旗艦，國際版美元計費</td>
+    <td><a class="btn-official-primary" style="padding:5px 8px;font-size:11px;white-space:nowrap;" href="https://aitokenmet-api.tokenhero-api.workers.dev/go/api-kimi-k3-1-pro?pos=api_table" target="_blank" rel="noopener noreferrer">開通 API →</a></td>
+  </tr>
+<tr class="api-row-blocked">
+    <td>OpenAI</td>
+    <td style="font-weight:700;">GPT-6.2 / 6.1 Sol</td>
+    <td><div class="api-hk-inline"><span class="badge badge-danger">✕ 香港無法直連（需 Azure OpenAI）</span><span class="api-hk-meta">Azure OpenAI / OpenRouter</span></div></td>
+    <td>HK 40–95 ms · TTFT 0.5–1.3s · 60–110 tok/s</td>
+    <td class="num">HK$15.60</td>
+    <td class="num">HK$78.00</td>
+    <td class="num">HK$0.7800<br><span style="font-size:10.5px;">Batch 5 折</span></td>
+    <td>Azure 香港 Invoice · 性價比均衡，Cached Input 低至 $0.10/M</td>
+    <td><a class="btn-official-primary" style="padding:5px 8px;font-size:11px;white-space:nowrap;" href="https://aitokenmet-api.tokenhero-api.workers.dev/go/api-gpt-6-2-6-1-sol?pos=api_table" target="_blank" rel="noopener noreferrer">開通 API →</a></td>
+  </tr>
+<tr class="api-row-blocked">
+    <td>Anthropic</td>
+    <td style="font-weight:700;">Claude Sonnet 5.6</td>
+    <td><div class="api-hk-inline"><span class="badge badge-danger">✕ 香港無法直連（官方嚴格封鎖）</span><span class="api-hk-meta">AWS Bedrock / Vertex AI / OpenRouter</span></div></td>
+    <td>HK 80–150 ms · TTFT 0.8–1.6s · 55–90 tok/s</td>
+    <td class="num">HK$15.60</td>
+    <td class="num">HK$78.00</td>
+    <td class="num">HK$1.5600<br><span style="font-size:10.5px;">Batch 5 折</span></td>
+    <td>AWS / GCP 企業帳單 · 代碼生成與日常 Agent 主力，支援 90% 快取折扣</td>
+    <td><a class="btn-official-primary" style="padding:5px 8px;font-size:11px;white-space:nowrap;" href="https://aitokenmet-api.tokenhero-api.workers.dev/go/api-claude-sonnet-5-6?pos=api_table" target="_blank" rel="noopener noreferrer">開通 API →</a></td>
+  </tr>
+<tr class="api-row-blocked">
+    <td>Google</td>
+    <td style="font-weight:700;">Gemini 3.1 Pro</td>
+    <td><div class="api-hk-inline"><span class="badge badge-danger">✕ AI Studio 不支援香港（需 Vertex AI）</span><span class="api-hk-meta">Google Cloud Vertex AI</span></div></td>
+    <td>HK 45–90 ms · TTFT 0.5–1.1s · 85–140 tok/s</td>
+    <td class="num">HK$15.60</td>
+    <td class="num">HK$93.60</td>
+    <td class="num">HK$1.5600<br><span style="font-size:10.5px;">Batch 5 折</span></td>
+    <td>GCP 香港/星洲 Invoice · ≤200K Context 價格（&gt;200K 為 $4/$18）</td>
+    <td><a class="btn-official-primary" style="padding:5px 8px;font-size:11px;white-space:nowrap;" href="https://aitokenmet-api.tokenhero-api.workers.dev/go/api-gemini-3-1-pro?pos=api_table" target="_blank" rel="noopener noreferrer">開通 API →</a></td>
+  </tr>
+<tr class="api-row-blocked">
+    <td>Anthropic</td>
+    <td style="font-weight:700;">Claude Opus 5.5</td>
+    <td><div class="api-hk-inline"><span class="badge badge-danger">✕ 香港無法直連（官方嚴格封鎖）</span><span class="api-hk-meta">AWS Bedrock / Vertex AI / OpenRouter</span></div></td>
+    <td>HK 80–150 ms · TTFT 0.8–1.6s · 55–90 tok/s</td>
+    <td class="num">HK$31.20</td>
+    <td class="num">HK$156.00</td>
+    <td class="num">HK$3.1200<br><span style="font-size:10.5px;">Batch 5 折</span></td>
+    <td>AWS / GCP 企業帳單 · 複雜架構設計與深度推理專用</td>
+    <td><a class="btn-official-primary" style="padding:5px 8px;font-size:11px;white-space:nowrap;" href="https://aitokenmet-api.tokenhero-api.workers.dev/go/api-claude-opus-5-5?pos=api_table" target="_blank" rel="noopener noreferrer">開通 API →</a></td>
+  </tr>
+<tr class="api-row-blocked">
+    <td>Google</td>
+    <td style="font-weight:700;">Gemini 4 Carbon</td>
+    <td><div class="api-hk-inline"><span class="badge badge-danger">✕ AI Studio 不支援香港（需 Vertex AI）</span><span class="api-hk-meta">Google Cloud Vertex AI</span></div></td>
+    <td>HK 45–90 ms · TTFT 0.5–1.1s · 85–140 tok/s</td>
+    <td class="num">HK$31.20</td>
+    <td class="num">HK$156.00</td>
+    <td class="num">HK$3.1200<br><span style="font-size:10.5px;">Batch 5 折</span></td>
+    <td>GCP 香港/星洲 Invoice · Google 最強旗艦 API（取代已退役的 Argon）</td>
+    <td><a class="btn-official-primary" style="padding:5px 8px;font-size:11px;white-space:nowrap;" href="https://aitokenmet-api.tokenhero-api.workers.dev/go/api-gemini-4-carbon?pos=api_table" target="_blank" rel="noopener noreferrer">開通 API →</a></td>
+  </tr>
+<tr class="api-row-blocked">
+    <td>OpenAI</td>
+    <td style="font-weight:700;">GPT-6.3 Astra</td>
+    <td><div class="api-hk-inline"><span class="badge badge-danger">✕ 香港無法直連（需 Azure OpenAI）</span><span class="api-hk-meta">Azure OpenAI / OpenRouter</span></div></td>
+    <td>HK 40–95 ms · TTFT 0.5–1.3s · 60–110 tok/s</td>
+    <td class="num">HK$62.40</td>
+    <td class="num">HK$312.00</td>
+    <td class="num">HK$6.2400<br><span style="font-size:10.5px;">Batch 5 折</span></td>
+    <td>Azure 香港 Invoice · OpenAI 2026年12月最新旗艦模型</td>
+    <td><a class="btn-official-primary" style="padding:5px 8px;font-size:11px;white-space:nowrap;" href="https://aitokenmet-api.tokenhero-api.workers.dev/go/api-gpt-6-3-astra?pos=api_table" target="_blank" rel="noopener noreferrer">開通 API →</a></td>
+  </tr>
+<tr class="api-row-blocked">
+    <td>Anthropic</td>
+    <td style="font-weight:700;">Claude Fable 5.2</td>
+    <td><div class="api-hk-inline"><span class="badge badge-danger">✕ 香港無法直連（官方嚴格封鎖）</span><span class="api-hk-meta">AWS Bedrock / Vertex AI / OpenRouter</span></div></td>
+    <td>HK 80–150 ms · TTFT 0.8–1.6s · 55–90 tok/s</td>
+    <td class="num">HK$62.40</td>
+    <td class="num">HK$312.00</td>
+    <td class="num">HK$6.2400<br><span style="font-size:10.5px;">Batch 5 折</span></td>
+    <td>AWS / GCP 企業帳單 · Anthropic 頂級旗艦，2026年11月由 $10/$50 降價</td>
+    <td><a class="btn-official-primary" style="padding:5px 8px;font-size:11px;white-space:nowrap;" href="https://aitokenmet-api.tokenhero-api.workers.dev/go/api-claude-fable-5-2?pos=api_table" target="_blank" rel="noopener noreferrer">開通 API →</a></td>
+  </tr></tbody>
           </table>
         </div>
       </div>
@@ -511,11 +1059,68 @@
             <label for="b2b-interest">感興趣方案 / 需求</label>
             <input id="b2b-interest" type="text" placeholder="例如：Microsoft 365 Copilot / Azure OpenAI / 阿里雲 Qwen" />
           </div>
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="b2b-usage">預估每月 AI / API 用量</label>
+              <select id="b2b-usage">
+                <option value="starter">輕量 (&lt;US$200/月)</option>
+                <option value="growth">中小企 (US$200–1,000/月)</option>
+                <option value="scale">高用量 (US$1,000–5,000/月)</option>
+                <option value="ent">大型部署 (&gt;US$5,000/月)</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="b2b-budget">每月預算範圍</label>
+              <select id="b2b-budget">
+                <option value="tbd">尚未決定 / 先評估</option>
+                <option value="under-5k">HK$5,000 以下</option>
+                <option value="5k-15k">HK$5,000–15,000</option>
+                <option value="15k-50k">HK$15,000–50,000</option>
+                <option value="50k+">HK$50,000 以上</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="b2b-workflow">所需模型或工作流程（可選）</label>
+              <input id="b2b-workflow" type="text" placeholder="例如：RAG 知識庫、客服自動化、寫 Code Copilot" />
+            </div>
+            <div class="form-field">
+              <label for="b2b-contact-time">期望聯絡時間</label>
+              <select id="b2b-contact-time">
+                <option value="email-only">先以電郵聯絡即可</option>
+                <option value="morning">上午 (09:30–12:30)</option>
+                <option value="afternoon">下午 (14:00–18:00)</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-field">
+            <label id="b2b-compliance-label">合規與私隱要求（可多選）</label>
+            <div class="b2b-checks-grid" id="b2b-compliance">
+              <label class="b2b-check-item"><input type="checkbox" value="HK region node" /><span id="b2b-comp-hk_region-label">香港區域節點</span></label>
+              <label class="b2b-check-item"><input type="checkbox" value="PDPO" /><span id="b2b-comp-pdpo-label">PDPO 合規指引</span></label>
+              <label class="b2b-check-item"><input type="checkbox" value="DPA" /><span id="b2b-comp-dpa-label">需要簽署 DPA</span></label>
+              <label class="b2b-check-item"><input type="checkbox" value="Zero model training" /><span id="b2b-comp-zero_training-label">數據不作模型訓練</span></label>
+            </div>
+          </div>
+          <div class="b2b-disclosure-box">
+            <div id="b2b-disclosure-text"><strong>提交後會發生什麼事？</strong>我們會於 <strong>1 個工作天內</strong> 電郵回覆香港合規方案比較及報價建議。你的資料僅用於處理本次採購評估，並受本網 PDPO 私隱政策保障。</div>
+            <label class="b2b-consent-row" for="b2b-partner-consent">
+              <input id="b2b-partner-consent" type="checkbox" />
+              <span id="b2b-partner-consent-text">（可選）我同意 AITokenMet 在需要獲取授權代理正式報價時，將上述採購需求轉交香港授權合作夥伴聯絡。</span>
+            </label>
+          </div>
           <div class="form-field">
             <label for="b2b-notes">補充備註（可選）</label>
             <textarea id="b2b-notes" rows="3" placeholder="例如：重視 SFC/PDPO 合規、現用 Google Workspace 或 Office 365..."></textarea>
           </div>
+          <label class="privacy-consent-row" for="b2b-privacy-consent">
+            <input id="b2b-privacy-consent" type="checkbox" required />
+            <span id="b2b-privacy-consent-text">我已閱讀並同意 <a href="./privacy.html" target="_blank" rel="noopener">私隱政策 (PDPO)</a>，明白所填電郵及資料將用於處理此請求。</span>
+          </label>
+          <div id="b2b-error" class="form-error" style="display:none;"></div>
           <button type="submit" class="btn btn-amber" style="width:100%;padding:11px;">提交免費評估請求</button>
+          <p style="margin-top:8px;font-size:11.5px;color:#64748B;text-align:center;">急件或大型企業採購？亦可直接電郵 <a href="mailto:dickytse@solvefcconsult.com?subject=AITokenMet%20Enterprise%20Inquiry" style="color:#0066CC;font-weight:700;">dickytse@solvefcconsult.com</a></p>
         </form>
         <div id="b2b-success" class="form-success" style="display:none;"></div>
       </div>
@@ -579,6 +1184,11 @@
             <input id="alert-target" type="text" placeholder="例如：Claude Sonnet API 降價 / Google AI Pro 年繳優惠" />
           </div>
 
+          <label class="privacy-consent-row" for="alert-privacy-consent">
+            <input id="alert-privacy-consent" type="checkbox" required />
+            <span id="alert-privacy-consent-text">我已閱讀並同意 <a href="./privacy.html" target="_blank" rel="noopener">私隱政策 (PDPO)</a>，明白所填電郵及資料將用於處理此請求。</span>
+          </label>
+          <div id="alert-error" class="form-error" style="display:none;"></div>
           <button type="submit" class="btn btn-amber" style="width:100%;padding:11px;">立即開啟免費優惠通知</button>
           <a id="alert-tg-link" class="btn btn-outline" href="#" target="_blank" rel="noopener noreferrer" style="display:none;width:100%;text-align:center;margin-top:8px;padding:9px;font-size:13px;">✈️ 同時加入 AITokenMet Telegram 優惠頻道</a>
         </form>
@@ -588,41 +1198,55 @@
   </div>
 
   <footer class="footer">
-    <nav class="footer-nav" aria-label="頁尾導覽">
-      <a href="./index.html">首頁格價</a>
-      <a href="./about.html">關於 AITokenMet 與評分準則</a>
-      <a href="./disclosure.html">聯盟行銷披露聲明</a>
-      <a href="./privacy.html">私隱政策 (PDPO)</a>
-    </nav>
+    <div class="footer-groups">
+      <div>
+        <div class="footer-group-label">網站與透明聲明</div>
+        <nav class="footer-nav" aria-label="頁尾導覽">
+          <a href="./index.html">首頁格價</a>
+          <a href="./verify.html">我們如何核實資料</a>
+          <a href="./security.html">企業合規與安全聲明</a>
+          <a href="./about.html">關於 AITokenMet 與評分準則</a>
+          <a href="./disclosure.html">聯盟行銷披露聲明</a>
+          <a href="./privacy.html">私隱政策 (PDPO)</a>
+          <a href="./partners.html">供應商／合作夥伴</a>
+        </nav>
+      </div>
+      <div>
+        <div class="footer-group-label">香港 AI 專題指南</div>
+        <div class="footer-seo-links">
+          <a href="./subscriptions.html">月費訂閱比較</a>
+          <a href="./api.html">API Token 價目表</a>
+          <a href="./enterprise-api.html">企業 API / Token 採購</a>
+          <a href="./hk-ai-api-pricing.html">香港 AI API 價格比較</a>
+          <a href="./claude-api-hk.html">香港合法買 Claude API</a>
+          <a href="./deepseek-api-hk.html">DeepSeek API 香港</a>
+          <a href="./azure-openai-hk.html">企業 Azure OpenAI 香港</a>
+          <a href="./ai-api-cost-calculator.html">AI API 成本計算器</a>
+          <a href="./student-ai-deals-hk.html">學生 AI 月費優惠</a>
+        </div>
+      </div>
+    </div>
     <h4>資料來源與價格核實（2026年12月）</h4>
     <div class="sources-list">
-      <span><a href="https://suprmind.ai/hub/chatgpt/pricing/">ChatGPT Pricing (Suprmind.ai)</a></span>
-      <span><a href="https://benchlm.ai/chatgpt/pricing-plans">ChatGPT Plans 2026 (BenchLM)</a></span>
-      <span><a href="https://www.layer3labs.io/guides/claude-pricing">Claude Pricing 2026 (Layer3Labs)</a></span>
-      <span><a href="https://endless.app/blog/claude-pricing">Claude Pricing Dec 2026 (Endless)</a></span>
-      <span><a href="https://www.ai-toolbox.co/gemini-models/gemini-pricing-plans-2026">Gemini Pricing Plans 2026 (AI Toolbox)</a></span>
-      <span><a href="https://www.sentra.app/articles/google-ai-pro">Google AI Pro vs Ultra (Sentra)</a></span>
-      <span><a href="https://www.simular.ai/alternatives/perplexity-pricing">Perplexity Pricing 2026 (Simular)</a></span>
-      <span><a href="https://aibusinessweekly.net/p/ai-pricing-guide-2026">AI Pricing Guide Dec 2026 (AI Business Weekly)</a></span>
-      <span><a href="https://www.aieatingtheworld.com/articles/cursor-pricing">Cursor / Grok Build &amp; X Subscription (AETW)</a></span>
-      <span><a href="https://felloai.com/ai-pricing-comparison/">Complete AI Cost Comparison 2026 (Fello AI)</a></span>
-      <span><a href="https://www.spheron.network/blog/llm-api-pricing-comparison-gpt-claude-gemini-deepseek-2026/">LLM API Pricing 2026 (Spheron)</a></span>
-      <span><a href="https://gitautoreview.com/tools/llm-pricing">API Pricing Comparison (Git AutoReview)</a></span>
-      <span><a href="https://marketingcat.io/en/chatgpt-hong-kong-availability-rules/">OpenAI / ChatGPT 香港可用性 (MarketingCat)</a></span>
-      <span><a href="https://teamorouter.com/blogs/claude-hong-kong-vpn-suspension-2026">Claude 香港限制與 VPN 封號 (TeamoRouter)</a></span>
-      <span><a href="https://www.ssdnodes.com/learn/gemini-in-hong-kong-app-api-and-billing">Google Gemini 香港 App 與 API 狀態 (SSD Nodes)</a></span>
-      <span><a href="https://www.ptsconsulting.com.hk/blog/state-of-ai-in-hong-kong-business-2026">香港 AI 工具可用性總覽 (PTS Consulting)</a></span>
-      <span><a href="https://www.ud.hk/resources/ai/copilot-business-pricing-hong-kong-2026-10-16">Microsoft 365 Copilot 香港定價 (UD Blockchain)</a></span>
-      <span><a href="https://marketingcat.io/en/microsoft-copilot-hong-kong-guide/">Microsoft Copilot 香港企業指南 (MarketingCat)</a></span>
-      <span><a href="https://threatfrontier.com/articles/kimi-k3-1-pro-pricing-api-membership-vs-claude-chatgpt">Kimi K3.1 Pro 會員及 API 定價 (ThreatFrontier)</a></span>
-      <span><a href="https://www.cloudzero.com/blog/qwen-api-pricing/">Qwen / 通義千問 API 地區與定價 (CloudZero)</a></span>
-      <span><a href="https://www.workbuddy.ai/docs/workbuddy/pricing">WorkBuddy 官方定價 (WorkBuddy Docs)</a></span>
-      <span><a href="https://api-ai.cc/en/subscriptions/doubao-pro">豆包 Doubao Pro 定價 (API-AI)</a></span>
-      <span><a href="https://ofox.ai/blog/doubao-seed-2-0-api-guide-bytedance-budget-llm-2026/">Doubao Seed 2.0 API 定價 (Ofox AI)</a></span>
+      <span><a href="https://openai.com/chatgpt/pricing/" target="_blank" rel="noopener noreferrer">OpenAI ChatGPT 官方定價</a></span>
+      <span><a href="https://platform.openai.com/docs/supported-countries" target="_blank" rel="noopener noreferrer">OpenAI 支援地區清單</a></span>
+      <span><a href="https://www.anthropic.com/pricing" target="_blank" rel="noopener noreferrer">Anthropic Claude 官方定價</a></span>
+      <span><a href="https://docs.anthropic.com/en/api/supported-regions" target="_blank" rel="noopener noreferrer">Anthropic 支援地區清單</a></span>
+      <span><a href="https://one.google.com/about/plans" target="_blank" rel="noopener noreferrer">Google AI Plans 官方定價</a></span>
+      <span><a href="https://ai.google.dev/gemini-api/docs/available-regions" target="_blank" rel="noopener noreferrer">Google Gemini API 地區支援</a></span>
+      <span><a href="https://www.microsoft.com/en-us/microsoft-365/copilot/pricing" target="_blank" rel="noopener noreferrer">Microsoft 365 Copilot 官方定價</a></span>
+      <span><a href="https://www.perplexity.ai/pro" target="_blank" rel="noopener noreferrer">Perplexity Pro 官方定價</a></span>
+      <span><a href="https://x.ai/grok" target="_blank" rel="noopener noreferrer">xAI / Grok 官方頁面</a></span>
+      <span><a href="https://api-docs.deepseek.com/quick_start/pricing" target="_blank" rel="noopener noreferrer">DeepSeek API 官方定價</a></span>
+      <span><a href="https://platform.moonshot.ai/docs/pricing/chat" target="_blank" rel="noopener noreferrer">Kimi / Moonshot API 官方定價</a></span>
+      <span><a href="https://www.alibabacloud.com/help/en/model-studio/getting-started/models" target="_blank" rel="noopener noreferrer">阿里雲 Qwen 官方定價</a></span>
+      <span><a href="https://www.workbuddy.ai/docs/workbuddy/pricing" target="_blank" rel="noopener noreferrer">WorkBuddy 官方定價</a></span>
+      <span><a href="https://www.byteplus.com/en/product/modelark" target="_blank" rel="noopener noreferrer">BytePlus / Doubao 官方頁面</a></span>
     </div>
     <p>免責聲明：以上美元定價為 2026 年 12 月公開美國定價（未計各地稅項），港幣價格按 1 USD ≈ HK$7.80 換算僅供參考。香港可用性以各供應商官方支援地區名單為準，各供應商會不定期調整地區政策及定價，訂閱前請以官方頁面為準。</p>
   </footer>
 
+  <script src="./i18n.js"></script>
   <script src="./app.js"></script>
 </body>
 </html>

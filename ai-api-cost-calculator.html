@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI API 成本計算器與計算公式教學 (2026) — AITokenMet</title>
+  <meta name="description" content="教你點樣估算每月 AI API Token 開支，內含低／中／高波動區間、Prompt Caching 慳錢公式、額外多模態開銷與互動計算器入口。" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="zh_HK" />
+  <meta property="og:title" content="AI API 成本計算器與計算公式教學 (2026) — AITokenMet" />
+  <meta property="og:description" content="教你點樣估算每月 AI API Token 開支，內含低／中／高波動區間、Prompt Caching 慳錢公式、額外多模態開銷與互動計算器入口。" />
+  <meta property="og:url" content="https://dickytse-jpg.github.io/AITokenMet/ai-api-cost-calculator.html" />
+  <meta property="og:image" content="https://dickytse-jpg.github.io/AITokenMet/og-image.jpg" />
+  <link rel="icon" type="image/png" href="./favicon.png" />
+  <link rel="apple-touch-icon" href="./logo.png" />
+  <link rel="canonical" href="https://dickytse-jpg.github.io/AITokenMet/ai-api-cost-calculator.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"AITokenMet AI API 成本計算器指南","applicationCategory":"FinanceApplication","inLanguage":"zh-HK","dateModified":"2026-12-24"}</script>
+</head>
+<body data-title-en="AI API Cost Calculator &amp; Formula Guide (2026) — AITokenMet">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="./index.html" class="brand" style="text-decoration:none;color:#fff;">
+        <div class="brand-logo"><img src="./logo.png" alt="AITokenMet Logo" width="38" height="38" /></div>
+        <div class="brand-text">
+          <div class="brand-name">AI<span>TokenMet</span></div>
+          <div class="brand-sub">香港 AI 模型月費及 Token 格價平台</div>
+        </div>
+      </a>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <div class="pill-toggle lang-toggle" role="group" aria-label="Language">
+          <button id="lang-zh-hk" class="active" type="button">繁</button>
+          <button id="lang-zh-cn" type="button">简</button>
+          <button id="lang-en" type="button">EN</button>
+        </div>
+        <a href="./index.html" class="btn btn-primary" style="text-decoration:none;">← 返回格價主頁</a>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+    <nav class="subnav-bar" aria-label="專題導覽">
+      <a class="subnav-pill" href="./index.html">總覽配對</a>
+      <a class="subnav-pill" href="./subscriptions.html">月費訂閱專頁</a>
+      <a class="subnav-pill" href="./api.html">API Token 專頁</a>
+      <a class="subnav-pill" href="./hk-ai-api-pricing.html">香港 API 比較</a>
+      <a class="subnav-pill" href="./deepseek-api-hk.html">DeepSeek 香港</a>
+      <a class="subnav-pill" href="./azure-openai-hk.html">企業 Azure OpenAI</a>
+      <a class="subnav-pill active" href="./ai-api-cost-calculator.html">API 計算公式</a>
+      <a class="subnav-pill" href="./student-ai-deals-hk.html">學生優惠</a>
+      <a class="subnav-pill" href="./verify.html">我們如何核實</a>
+    </nav>
+  <section class="guide-hero">
+    <div class="hero-badge">成本估算指南 · 核實日期：2026-12-24</div>
+    <h1>AI API 成本點樣計？公式、快取折扣與區間估算</h1>
+    <p>單靠「一次問答多少錢」很易低估實際帳單。AITokenMet 建議同時考慮輸入／輸出比例、Prompt Caching、工具呼叫重試及 0.7×–1.6× 波動區間。</p>
+    <div class="guide-cta-bar">
+      <a class="btn btn-primary" href="./index.html?tab=calc" data-track-event="select_use_case" data-track-plan="calc_guide_open">立即使用互動成本計算器 →</a>
+    </div>
+  </section>
+  <section class="page-card">
+    <h2>標準估算公式</h2>
+    <p>以下為 AITokenMet 計算器採用的透明公式（估算並非正式報價）：</p>
+    <pre style="background:#0F172A;color:#6EE7B7;padding:14px;border-radius:10px;overflow-x:auto;font-size:12.5px;margin:10px 0;">每月成本區間 = [
+  ((總輸入M × (1 − 快取%) × Input單價) +
+   (總輸入M × 快取% × Cached單價) +
+   (總輸出M × Output單價)) × Tool重試係數
+  + 額外圖片／語音／Embedding 費用
+] × 波動係數 (0.7× 至 1.6×)</pre>
+    <ul>
+      <li><strong>匯率與手續費</strong>：多數國際 API 以美元結算，香港信用卡可能收取約 1.95% 外幣交易手續費。</li>
+      <li><strong>最低預付儲值</strong>：部分供應商設 US$5–US$10 最低增值門檻或有效期限。</li>
+    </ul>
+  </section>
+  </main>
+  <footer class="footer">
+    <div class="footer-groups">
+      <div>
+        <div class="footer-group-label">網站與透明聲明</div>
+        <nav class="footer-nav" aria-label="頁尾導覽">
+          <a href="./index.html">首頁格價</a>
+          <a href="./verify.html">我們如何核實資料</a>
+          <a href="./about.html">關於 AITokenMet 與評分準則</a>
+          <a href="./disclosure.html">聯盟行銷披露聲明</a>
+          <a href="./privacy.html">私隱政策 (PDPO)</a>
+          <a href="./partners.html">供應商／合作夥伴</a>
+        </nav>
+      </div>
+      <div>
+        <div class="footer-group-label">香港 AI 專題指南</div>
+        <div class="footer-seo-links">
+          <a href="./subscriptions.html">月費訂閱比較</a>
+          <a href="./api.html">API Token 價目表</a>
+          <a href="./enterprise-api.html">企業 API / Token 採購</a>
+          <a href="./hk-ai-api-pricing.html">香港 AI API 價格比較</a>
+          <a href="./deepseek-api-hk.html">DeepSeek API 香港</a>
+          <a href="./azure-openai-hk.html">企業 Azure OpenAI 香港</a>
+          <a href="./ai-api-cost-calculator.html">AI API 成本計算器</a>
+          <a href="./student-ai-deals-hk.html">學生 AI 月費優惠</a>
+        </div>
+      </div>
+    </div>
+    <p>最後核實日期：2026-12-24 · 匯率參考 1 USD ≈ HK$7.80 · 訂閱前請以各供應商官方頁面為準。</p>
+  </footer>
+  <script src="./i18n.js"></script>
+  <script src="./page-enhancer.js"></script>
+</body>
+</html>

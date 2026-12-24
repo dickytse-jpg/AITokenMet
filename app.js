@@ -3,13 +3,37 @@ let PLANS = [];
 let API_MODELS = [];
 let PLAN_USECASE_TAGS = {};
 let SITE_META = {};
+let PROVIDER_META = {};
+let API_CHANNELS = [];
 let ACTIVE_PROMOS = [];
 let HK_REPORTS = {};
 let CHANGELOG_ITEMS = [];
 const DEFAULT_API_BASE = 'https://aitokenmet-api.tokenhero-api.workers.dev';
+const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'];
 const watchedItems = new Set();
 const alertProviders = new Set(["全部平台"]);
 const alertTypes = new Set(["月費限時減價 / 首月優惠", "API Token 降價 / 免費額度"]);
+let calcScenario = 'mid';
+let calcTrackTimer = null;
+let lastB2bRecommendedPlan = '';
+let utmParams = {};
+
+function captureUtmParams() {
+  let stored = {};
+  try {
+    const raw = sessionStorage.getItem('aitokenmet_utm');
+    if (raw) stored = JSON.parse(raw) || {};
+  } catch (_) {}
+  try {
+    const params = new URLSearchParams(window.location.search);
+    UTM_KEYS.forEach(k => {
+      const v = params.get(k);
+      if (v && v.trim()) stored[k] = v.trim().slice(0, 120);
+    });
+    sessionStorage.setItem('aitokenmet_utm', JSON.stringify(stored));
+  } catch (_) {}
+  utmParams = stored;
+}
 
 function getApiBase() {
   if (SITE_META && SITE_META.alertFormEndpoint) {
@@ -19,6 +43,16 @@ function getApiBase() {
     } catch (_) {}
   }
   return DEFAULT_API_BASE;
+}
+
+function getProviderMeta(provider) {
+  return (PROVIDER_META && PROVIDER_META[provider]) || {
+    officialPricingUrl: '',
+    hkSupportUrl: '',
+    verifiedDate: (SITE_META && SITE_META.lastUpdated) || '2026-12-24',
+    hkScope: { signup: 'limited', payment: 'limited', webApp: 'limited', api: 'limited', enterpriseCloud: 'limited' },
+    hkNoteShort: ''
+  };
 }
 
 function getTodayKey() {
@@ -40,6 +74,14 @@ function setLocalVote(planId, voteType) {
     votes[planId + ':' + voteType] = true;
     localStorage.setItem('th_hk_votes_' + getTodayKey(), JSON.stringify(votes));
   } catch (_) {}
+}
+
+function fetchWithTimeout(url, options, timeoutMs) {
+  const ms = timeoutMs || 8000;
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), ms);
+  const opts = Object.assign({}, options || {}, { signal: ctrl.signal });
+  return fetch(url, opts).finally(() => clearTimeout(timer));
 }
 
 function trackClick(planId, placement, targetUrl) {
@@ -64,13 +106,156 @@ function trackClick(planId, placement, targetUrl) {
   } catch (_) {}
 }
 
+function trackEvent(eventName, extra) {
+  const info = extra || {};
+  const endpoint = (SITE_META && SITE_META.eventEndpoint) || (getApiBase() + '/api/event');
+  const body = JSON.stringify({
+    eventName: String(eventName),
+    planId: info.planId ? String(info.planId).slice(0, 80) : '',
+    pagePath: window.location.pathname || '/',
+    utm_source: utmParams.utm_source || '',
+    utm_medium: utmParams.utm_medium || '',
+    utm_campaign: utmParams.utm_campaign || '',
+    utm_content: utmParams.utm_content || '',
+    metadata: info.metadata || {}
+  });
+  try {
+    if (navigator.sendBeacon) {
+      const blob = new Blob([body], { type: 'application/json' });
+      if (navigator.sendBeacon(endpoint, blob)) return;
+    }
+    fetch(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body,
+      keepalive: true
+    }).catch(() => {});
+  } catch (_) {}
+}
+
 function getTrackedGoUrl(planId, placement) {
   return getApiBase() + '/go/' + encodeURIComponent(planId) + '?pos=' + encodeURIComponent(placement || 'card');
+}
+
+const I18N = window.AITOKENMET_I18N;
+function t() {
+  return I18N.getUI(state.lang);
+}
+function locPlan(plan) {
+  return I18N.localizePlan(plan, state.lang);
+}
+function locModel(m) {
+  return I18N.localizeApiModel(m, state.lang);
+}
+function locPromo(pr) {
+  return I18N.localizePromo(pr, state.lang);
+}
+function locChangelog(item) {
+  return I18N.localizeChangelogItem(item, state.lang);
+}
+
+function getPlanLinkType(plan) {
+  if (plan.affiliateUrl && plan.affiliateUrl.trim()) return 'partner';
+  if (plan.categories && plan.categories.includes('team')) return 'b2b';
+  return 'official';
+}
+
+function makeLinkTypeBadge(type) {
+  const span = document.createElement('span');
+  if (type === 'partner') {
+    span.className = 'link-type-badge link-badge-partner';
+    span.textContent = t().linkBadgePartner;
+  } else if (type === 'b2b') {
+    span.className = 'link-type-badge link-badge-b2b';
+    span.textContent = t().linkBadgeB2b;
+  } else {
+    span.className = 'link-type-badge link-badge-official';
+    span.textContent = t().linkBadgeOfficial;
+  }
+  return span;
+}
+
+function makeInlineDisclosure() {
+  const note = document.createElement('div');
+  note.className = 'inline-aff-disclosure';
+  note.textContent = t().inlineAffDisclosure;
+  return note;
+}
+
+function buildHkEvidenceElement(provider) {
+  const pm = getProviderMeta(provider);
+  const vDate = pm.verifiedDate || (SITE_META && SITE_META.lastUpdated) || '2026-12-24';
+  const details = document.createElement('details');
+  details.className = 'hk-evidence';
+
+  const summary = document.createElement('summary');
+  summary.textContent = t().hkEvSummary(vDate);
+  details.appendChild(summary);
+
+  const body = document.createElement('div');
+  body.className = 'hk-evidence-body';
+
+  const scopeGrid = document.createElement('div');
+  scopeGrid.className = 'hk-scope-grid';
+  const scopeOrder = ['signup', 'payment', 'webApp', 'api', 'enterpriseCloud'];
+  scopeOrder.forEach(k => {
+    const val = (pm.hkScope && pm.hkScope[k]) || 'limited';
+    const pill = document.createElement('span');
+    pill.className = 'hk-scope-pill hk-scope-' + val;
+    const icon = val === 'ok' ? '✓' : (val === 'blocked' ? '✕' : '△');
+    const lbl = (t().hkScopeLabels && t().hkScopeLabels[k]) || k;
+    const valLbl = (t().hkScopeValLabels && t().hkScopeValLabels[val]) || val;
+    pill.textContent = icon + ' ' + lbl + '：' + valLbl;
+    scopeGrid.appendChild(pill);
+  });
+  body.appendChild(scopeGrid);
+
+  const metaRow = document.createElement('div');
+  metaRow.className = 'hk-evidence-meta';
+  const vSpan = document.createElement('span');
+  vSpan.textContent = t().verifiedPrefix + vDate;
+  metaRow.appendChild(vSpan);
+  if (pm.hkSupportUrl) {
+    const link = document.createElement('a');
+    link.href = pm.hkSupportUrl;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.textContent = t().hkOfficialSupportLink;
+    link.addEventListener('click', () => {
+      trackEvent('click_official_link', { planId: provider, metadata: { kind: 'hk_support', url: pm.hkSupportUrl } });
+    });
+    metaRow.appendChild(link);
+  }
+  body.appendChild(metaRow);
+
+  const disc = document.createElement('div');
+  disc.className = 'hk-evidence-disclaimer';
+  disc.textContent = t().hkEvDisclaimer;
+  body.appendChild(disc);
+
+  details.appendChild(body);
+  return details;
+}
+
+function setLanguage(lang) {
+  state.lang = I18N.normalizeLang(lang);
+  try { localStorage.setItem('aitokenmet_lang', state.lang); } catch (_) {}
+  I18N.applyStaticTranslations(state.lang);
+  const badge = document.getElementById('hero-updated');
+  if (badge && SITE_META.lastUpdated) {
+    badge.textContent = t().heroUpdated(SITE_META.lastUpdated, FX_HKD);
+  }
+  if (PLANS.length) {
+    refreshAll();
+    renderChangelog();
+  }
+  syncUrlFromState();
 }
 
 function syncUrlFromState() {
   try {
     const params = new URLSearchParams();
+    if (state.lang && state.lang !== 'zh-HK') params.set('lang', state.lang);
     if (state.tab && state.tab !== 'plans') params.set('tab', state.tab);
     if (state.currency !== 'HKD') params.set('curr', state.currency);
     if (state.billing !== 'monthly') params.set('bill', state.billing);
@@ -80,6 +265,10 @@ function syncUrlFromState() {
     if (state.sort !== 'featured') params.set('sort', state.sort);
     if (state.search.trim()) params.set('q', state.search.trim());
     if (state.compareIds.length > 0) params.set('compare', state.compareIds.join(','));
+    // Always preserve UTM attribution parameters across navigation/state updates
+    UTM_KEYS.forEach(k => {
+      if (utmParams[k]) params.set(k, utmParams[k]);
+    });
     const qs = params.toString();
     const newUrl = window.location.pathname + (qs ? '?' + qs : '') + window.location.hash;
     window.history.replaceState(null, '', newUrl);
@@ -89,6 +278,10 @@ function syncUrlFromState() {
 function applyStateFromUrl() {
   try {
     const params = new URLSearchParams(window.location.search);
+    let storedLang = 'zh-HK';
+    try { storedLang = localStorage.getItem('aitokenmet_lang') || 'zh-HK'; } catch (_) {}
+    state.lang = I18N.normalizeLang(params.get('lang') || storedLang);
+    I18N.applyStaticTranslations(state.lang);
     const tab = params.get('tab');
     if (tab && ['plans', 'calc', 'api'].includes(tab)) state.tab = tab;
     const curr = params.get('curr');
@@ -120,9 +313,9 @@ function applyStateFromUrl() {
     }
 
     // Sync UI toggles
-    ['plans', 'calc', 'api'].forEach(t => {
-      document.getElementById('tab-' + t).classList.toggle('active', t === state.tab);
-      document.getElementById('view-' + t).classList.toggle('active', t === state.tab);
+    ['plans', 'calc', 'api'].forEach(tb => {
+      document.getElementById('tab-' + tb).classList.toggle('active', tb === state.tab);
+      document.getElementById('view-' + tb).classList.toggle('active', tb === state.tab);
     });
     document.getElementById('curr-hkd').classList.toggle('active', state.currency === 'HKD');
     document.getElementById('curr-usd').classList.toggle('active', state.currency === 'USD');
@@ -139,7 +332,23 @@ function applyStateFromUrl() {
     if (params.get('openCompare') === '1' && state.compareIds.length > 0) {
       setTimeout(() => openCompareModal(), 80);
     }
+    if (params.get('openB2b') === '1') {
+      setTimeout(() => openB2bModal(params.get('b2bPlan') || ''), 120);
+    }
   } catch (_) {}
+}
+
+function switchTab(tab, scrollTarget) {
+  state.tab = tab;
+  ['plans', 'calc', 'api'].forEach(tb => {
+    document.getElementById('tab-' + tb).classList.toggle('active', tb === tab);
+    document.getElementById('view-' + tb).classList.toggle('active', tb === tab);
+  });
+  syncUrlFromState();
+  if (scrollTarget) {
+    const el = document.getElementById(scrollTarget);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
 }
 
 async function copyCompareLink(btnEl, openModalFlag) {
@@ -164,31 +373,31 @@ async function copyCompareLink(btnEl, openModalFlag) {
   if (btnEl) {
     const orig = btnEl.dataset.origLabel || btnEl.textContent;
     btnEl.dataset.origLabel = orig;
-    btnEl.textContent = '✓ 已複製分享連結！';
-    setTimeout(() => { btnEl.textContent = orig; }, 2200);
+    btnEl.textContent = t().cmpCopied;
+    setTimeout(() => { btnEl.textContent = btnEl.id === 'btn-modal-share-compare' ? t().cmpModalShare : t().cmpShare; }, 2200);
   }
 }
 
 async function fetchHkReports() {
   try {
-    const res = await fetch(getApiBase() + '/api/hk-reports', { cache: 'no-cache' });
+    const res = await fetchWithTimeout(getApiBase() + '/api/hk-reports', { cache: 'no-cache' }, 8000);
     if (!res.ok) return;
     const json = await res.json();
     if (json && json.ok && json.reports) {
       HK_REPORTS = json.reports;
-      renderPlans();
+      if (PLANS.length) renderPlans();
     }
   } catch (_) {}
 }
 
 async function submitHkVote(planId, voteType, feedbackEl) {
-  if (feedbackEl) feedbackEl.textContent = '提交中...';
+  if (feedbackEl) feedbackEl.textContent = t().voteSubmitting;
   try {
-    const res = await fetch(getApiBase() + '/api/hk-reports', {
+    const res = await fetchWithTimeout(getApiBase() + '/api/hk-reports', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: JSON.stringify({ planId, voteType })
-    });
+    }, 8000);
     const json = await res.json();
     if (json && json.ok && json.counts) {
       HK_REPORTS[planId] = json.counts;
@@ -196,28 +405,22 @@ async function submitHkVote(planId, voteType, feedbackEl) {
       renderPlans();
       const updatedFeedback = document.querySelector('[data-hk-fb="' + planId + '"]');
       if (updatedFeedback) {
-        updatedFeedback.textContent = json.alreadyVoted ? '今日已回報過此項目' : '✓ 感謝香港實測回報！';
+        updatedFeedback.textContent = json.alreadyVoted ? t().voteAlready : t().voteThanks;
       }
     } else if (feedbackEl) {
-      feedbackEl.textContent = (json && json.error) || '暫時未能提交，請稍後再試';
+      feedbackEl.textContent = (json && json.error) || t().voteFail;
     }
   } catch (_) {
-    if (feedbackEl) feedbackEl.textContent = '網絡連線異常，請稍後再試';
+    if (feedbackEl) feedbackEl.textContent = t().voteNetErr;
   }
 }
 
 function renderChangelog() {
   const box = document.getElementById('changelog-list');
-  if (!box) return;
+  if (!box || !CHANGELOG_ITEMS.length) return;
   box.innerHTML = '';
-  if (!CHANGELOG_ITEMS.length) {
-    const empty = document.createElement('div');
-    empty.className = 'changelog-empty';
-    empty.textContent = '暫時未有新的變動紀錄。';
-    box.appendChild(empty);
-    return;
-  }
-  CHANGELOG_ITEMS.slice(0, 8).forEach(item => {
+  CHANGELOG_ITEMS.slice(0, 8).forEach(rawItem => {
+    const item = locChangelog(rawItem);
     const card = document.createElement('div');
     card.className = 'changelog-item';
 
@@ -250,7 +453,7 @@ function renderChangelog() {
     if (item.expires) {
       const exp = document.createElement('div');
       exp.className = 'changelog-exp';
-      exp.textContent = '截止：' + item.expires;
+      exp.textContent = t().changelogExpiry(item.expires);
       card.appendChild(exp);
     }
     box.appendChild(card);
@@ -259,14 +462,24 @@ function renderChangelog() {
 
 async function fetchChangelog() {
   try {
-    const res = await fetch(getApiBase() + '/api/changelog', { cache: 'no-cache' });
-    if (!res.ok) return;
+    const res = await fetchWithTimeout(getApiBase() + '/api/changelog', { cache: 'no-cache' }, 8000);
+    if (!res.ok) throw new Error('HTTP ' + res.status);
     const json = await res.json();
-    if (json && json.ok && Array.isArray(json.items)) {
+    if (json && json.ok && Array.isArray(json.items) && json.items.length > 0) {
       CHANGELOG_ITEMS = json.items;
       renderChangelog();
     }
-  } catch (_) {}
+  } catch (_) {
+    // Preserve static fallback changelog already in index.html
+    const box = document.getElementById('changelog-list');
+    if (box && !box.querySelector('.changelog-err-hint')) {
+      const hint = document.createElement('div');
+      hint.className = 'changelog-empty changelog-err-hint';
+      hint.style.fontSize = '11.5px';
+      hint.textContent = t().changelogErrHint;
+      box.appendChild(hint);
+    }
+  }
 }
 
 function updateTelegramLinks() {
@@ -285,31 +498,11 @@ function updateTelegramLinks() {
 }
 
 function getPlanHkStatus(plan) {
-  if (plan.provider === 'OpenAI') {
-    return { available: false, label: '香港無法直連', note: '官方不支援香港地區（VPN 及非支援地區付款有封號風險）' };
-  }
-  if (plan.provider === 'Anthropic') {
-    return { available: false, label: '香港無法直連', note: '官方不支援香港（2026年10月起嚴打 VPN 封號，且限制香港控股企業）' };
-  }
-  if (plan.provider === 'Google') {
-    return { available: true, label: '香港免 VPN 可用', note: '2026年3月起官方全面支援香港網頁版、App 及港幣訂閱' };
-  }
-  if (plan.provider === 'Microsoft') {
-    return { available: true, label: '香港官方商用支援', note: '香港企業全面支援直連，數據受企業合約保障' };
-  }
-  if (plan.provider === 'DeepSeek' || plan.provider === '豆包') {
-    return { available: true, label: '香港免 VPN 可用', note: '香港可直接免 VPN 使用（注意：雲端數據存於內地，勿輸入敏感機密）' };
-  }
-  if (plan.provider === 'Qwen') {
-    return { available: true, label: '香港免 VPN 可用', note: '支援香港免 VPN 直連及阿里雲香港/新加坡節點' };
-  }
-  if (plan.provider === 'Kimi' || plan.provider === 'WorkBuddy') {
-    return { available: true, label: '香港免 VPN 可用', note: '國際版支援香港直接連線及美元訂閱' };
-  }
-  return { available: true, label: '香港免 VPN 可用', note: '香港可直接連線及訂閱使用' };
+  return I18N.getLocalizedHkStatus(plan, state.lang, PROVIDER_META);
 }
 
 const state = {
+  lang: 'zh-HK',
   tab: 'plans',
   currency: 'HKD',
   billing: 'monthly',
@@ -330,16 +523,6 @@ const advisorState = {
   lastTopIds: []
 };
 
-const USECASE_LABELS = {
-  office: '日常文書／翻譯',
-  student: '學生溫書／寫論文',
-  coding: '寫程式／AI Coding',
-  research: '搜尋／讀長文件',
-  m365: 'Office 辦公整合',
-  creative: '多模態生圖／文案',
-  team: '團隊／公司合規'
-};
-
 function fmtMoney(usd, decimals) {
   if (usd === null || usd === undefined) return '—';
   const val = state.currency === 'HKD' ? usd * FX_HKD : usd;
@@ -356,11 +539,14 @@ function getEffectiveUSD(plan) {
 }
 
 function updateHeroStats() {
-  document.getElementById('stat-cheapest').textContent = fmtMoney(4.99) + ' / 月';
-  document.getElementById('stat-standard').textContent = fmtMoney(20) + ' / 月';
+  const c = document.getElementById('stat-cheapest');
+  const s = document.getElementById('stat-standard');
+  if (c) c.textContent = fmtMoney(4.99) + t().perMonth;
+  if (s) s.textContent = fmtMoney(20) + t().perMonth;
 }
 
 function renderPlans() {
+  if (!PLANS.length) return;
   const list = document.getElementById('plans-list');
   list.innerHTML = '';
 
@@ -376,7 +562,8 @@ function renderPlans() {
     if (state.provider !== 'all' && p.provider !== state.provider) return false;
     if (state.search.trim()) {
       const q = state.search.trim().toLowerCase();
-      const hay = (p.name + ' ' + p.provider + ' ' + p.models + ' ' + p.extras + ' ' + p.perk + ' ' + p.bestFor + ' ' + hk.label).toLowerCase();
+      const lp = locPlan(p);
+      const hay = (p.name + ' ' + lp.name + ' ' + p.provider + ' ' + p.models + ' ' + lp.models + ' ' + p.extras + ' ' + lp.extras + ' ' + p.perk + ' ' + lp.perk + ' ' + p.bestFor + ' ' + lp.bestFor + ' ' + hk.label).toLowerCase();
       if (!hay.includes(q)) return false;
     }
     return true;
@@ -390,23 +577,28 @@ function renderPlans() {
     filtered.sort((a, b) => b.rating - a.rating);
   }
 
-  document.getElementById('results-count').textContent = '顯示 ' + filtered.length + ' 個 AI 訂閱方案';
+  document.getElementById('results-count').textContent = t().resultsCount(filtered.length);
 
   if (filtered.length === 0) {
     const empty = document.createElement('div');
     empty.className = 'card';
     empty.style.textAlign = 'center';
     empty.style.padding = '40px';
-    empty.textContent = '找不到符合條件的方案，請嘗試放寬篩選條件或清除搜尋關鍵字。';
+    empty.textContent = t().plansEmpty;
     list.appendChild(empty);
     return;
   }
 
-  filtered.forEach(plan => {
+  const verifiedDate = (SITE_META && SITE_META.lastUpdated) || '2026-12-24';
+
+  filtered.forEach(rawPlan => {
+    const plan = locPlan(rawPlan);
+    const pm = getProviderMeta(rawPlan.provider);
     const isCompare = state.compareIds.includes(plan.id);
     const isExpanded = state.expandedIds.has(plan.id);
     const effUSD = getEffectiveUSD(plan);
-    const hk = getPlanHkStatus(plan);
+    const hk = getPlanHkStatus(rawPlan);
+    const linkType = getPlanLinkType(rawPlan);
 
     const card = document.createElement('article');
     card.className = 'plan-card' + (!hk.available ? ' hk-blocked' : '') + (isCompare ? ' selected-compare' : '');
@@ -422,6 +614,8 @@ function renderPlans() {
     hkBadge.textContent = hk.available ? '✓ ' + hk.label : '✕ ' + hk.label;
     rLeft.appendChild(hkBadge);
 
+    rLeft.appendChild(makeLinkTypeBadge(linkType));
+
     const badge = document.createElement('span');
     badge.className = 'badge badge-' + plan.badgeType;
     badge.textContent = plan.badge;
@@ -433,14 +627,21 @@ function renderPlans() {
     if (!hk.available) perk.style.color = '#991B1B';
     rLeft.appendChild(perk);
 
-    const matchedPromo = ACTIVE_PROMOS.find(pr => pr.targetId === plan.id);
-    if (matchedPromo) {
+    const matchedPromoRaw = ACTIVE_PROMOS.find(pr => pr.targetId === plan.id);
+    if (matchedPromoRaw) {
+      const matchedPromo = locPromo(matchedPromoRaw);
       const pTag = document.createElement('span');
       pTag.className = 'badge badge-hot';
       pTag.textContent = '🔥 ' + matchedPromo.tag;
       rLeft.appendChild(pTag);
     }
     ribbon.appendChild(rLeft);
+
+    const vStamp = document.createElement('span');
+    vStamp.className = 'verified-stamp';
+    vStamp.textContent = t().verifiedPrefix + (pm.verifiedDate || verifiedDate);
+    ribbon.appendChild(vStamp);
+
     card.appendChild(ribbon);
 
     // Body
@@ -478,22 +679,25 @@ function renderPlans() {
     stars.className = 'stars';
     stars.textContent = '★ ' + plan.rating.toFixed(1);
     rating.appendChild(stars);
-    rating.appendChild(document.createTextNode('綜合評分'));
+    rating.appendChild(document.createTextNode(t().ratingLabel));
     idCol.appendChild(rating);
 
     const bestFor = document.createElement('div');
     bestFor.className = 'plan-bestfor';
-    bestFor.textContent = '適合：' + plan.bestFor;
+    bestFor.textContent = t().bestForPrefix + plan.bestFor;
     idCol.appendChild(bestFor);
+
+    // Granular HK Evidence Matrix
+    idCol.appendChild(buildHkEvidenceElement(rawPlan.provider));
     body.appendChild(idCol);
 
     // Col 2: Metrics
     const metrics = document.createElement('div');
     metrics.className = 'plan-metrics';
     [
-      { label: '主力模型', val: plan.models },
-      { label: '使用額度 / 上限', val: plan.limits },
-      { label: '額外著數 / 配套', val: plan.extras }
+      { label: t().metricModels, val: plan.models },
+      { label: t().metricLimits, val: plan.limits },
+      { label: t().metricExtras, val: plan.extras }
     ].forEach(m => {
       const box = document.createElement('div');
       box.className = 'metric-box';
@@ -521,7 +725,7 @@ function renderPlans() {
     pMain.textContent = fmtMoney(effUSD);
     const pUnit = document.createElement('span');
     pUnit.className = 'price-unit';
-    pUnit.textContent = plan.categories.includes('team') ? ' /人/月' : ' /月';
+    pUnit.textContent = plan.categories.includes('team') ? t().perSeatMonth : t().perMonthShort;
     pMain.appendChild(pUnit);
     priceBlock.appendChild(pMain);
 
@@ -529,11 +733,11 @@ function renderPlans() {
     pNote.className = 'price-note';
     if (state.billing === 'annual' && plan.annualUSD !== null) {
       const savePct = Math.round((1 - plan.annualUSD / plan.monthlyUSD) * 100);
-      pNote.textContent = '年繳折實價（慳約 ' + savePct + '%）';
+      pNote.textContent = t().annualSavedNote(savePct);
     } else if (plan.annualUSD !== null) {
-      pNote.textContent = '轉年繳低至 ' + fmtMoney(plan.annualUSD) + '/月';
+      pNote.textContent = t().annualHintNote(fmtMoney(plan.annualUSD));
     } else {
-      pNote.textContent = '僅提供月繳（無年繳折扣）';
+      pNote.textContent = t().monthlyOnlyNote;
       pNote.style.color = '#64748B';
     }
     priceBlock.appendChild(pNote);
@@ -542,31 +746,61 @@ function renderPlans() {
     const ctaGroup = document.createElement('div');
     ctaGroup.className = 'cta-group';
 
-    if (plan.affiliateUrl && plan.affiliateUrl.trim()) {
+    if (linkType === 'partner') {
       const affLink = document.createElement('a');
       affLink.className = 'btn-affiliate';
       affLink.href = getTrackedGoUrl(plan.id, 'card');
       affLink.target = '_blank';
       affLink.rel = 'noopener noreferrer sponsored';
-      affLink.textContent = plan.promoCta || '前往申請 / 領取優惠 →';
+      affLink.textContent = (state.lang === 'zh-HK' && plan.promoCta) ? plan.promoCta : t().btnAffiliateDefault;
+      affLink.addEventListener('click', () => {
+        trackEvent('click_partner_link', { planId: plan.id, metadata: { placement: 'card', provider: rawPlan.provider } });
+      });
       ctaGroup.appendChild(affLink);
-    } else if (plan.categories.includes('team')) {
+      ctaGroup.appendChild(makeInlineDisclosure());
+    } else if (linkType === 'b2b') {
       const quoteBtn = document.createElement('button');
       quoteBtn.type = 'button';
       quoteBtn.className = 'btn btn-amber';
-      quoteBtn.textContent = '索取企業報價 →';
+      quoteBtn.textContent = t().btnQuote;
       quoteBtn.addEventListener('click', () => {
         trackClick(plan.id, 'b2b_card', '');
+        trackEvent('select_use_case', { planId: plan.id, metadata: { choice: 'b2b_card' } });
         openB2bModal(plan.name);
       });
       ctaGroup.appendChild(quoteBtn);
+      if (rawPlan.officialUrl || pm.officialPricingUrl) {
+        const offSmall = document.createElement('a');
+        offSmall.className = 'btn-official';
+        offSmall.style.padding = '6px 10px';
+        offSmall.style.fontSize = '11.5px';
+        offSmall.href = getTrackedGoUrl(plan.id, 'card_b2b_official');
+        offSmall.target = '_blank';
+        offSmall.rel = 'noopener noreferrer';
+        offSmall.textContent = t().btnOfficialPricingSmall;
+        offSmall.addEventListener('click', () => {
+          trackEvent('click_official_link', { planId: plan.id, metadata: { placement: 'card_b2b_official', provider: rawPlan.provider } });
+        });
+        ctaGroup.appendChild(offSmall);
+      }
+    } else if (rawPlan.officialUrl || pm.officialPricingUrl) {
+      const offLink = document.createElement('a');
+      offLink.className = 'btn-official-primary';
+      offLink.href = getTrackedGoUrl(plan.id, 'card_official');
+      offLink.target = '_blank';
+      offLink.rel = 'noopener noreferrer';
+      offLink.textContent = t().btnGoOfficialSub;
+      offLink.addEventListener('click', () => {
+        trackEvent('click_official_link', { planId: plan.id, metadata: { placement: 'card_official', provider: rawPlan.provider } });
+      });
+      ctaGroup.appendChild(offLink);
     }
 
     const detailBtn = document.createElement('button');
     detailBtn.type = 'button';
     detailBtn.className = 'btn btn-primary';
     if (!hk.available) detailBtn.style.background = '#DC2626';
-    detailBtn.textContent = isExpanded ? '收起優缺點評測 ▲' : '查看優缺點詳情 ▼';
+    detailBtn.textContent = isExpanded ? t().btnCollapseDetails : t().btnExpandDetails;
     detailBtn.addEventListener('click', () => {
       if (state.expandedIds.has(plan.id)) state.expandedIds.delete(plan.id);
       else state.expandedIds.add(plan.id);
@@ -577,16 +811,16 @@ function renderPlans() {
     const cmpBtn = document.createElement('button');
     cmpBtn.type = 'button';
     cmpBtn.className = 'btn btn-outline' + (isCompare ? ' active' : '');
-    cmpBtn.textContent = isCompare ? '✓ 已加入比較' : '+ 加入並列比較';
+    cmpBtn.textContent = isCompare ? t().btnInCompare : t().btnAddCompare;
     cmpBtn.addEventListener('click', () => toggleCompare(plan.id));
     ctaGroup.appendChild(cmpBtn);
 
     const watchBtn = document.createElement('button');
     watchBtn.type = 'button';
-    const isWatching = watchedItems.has(plan.name);
+    const isWatching = watchedItems.has(rawPlan.name);
     watchBtn.className = 'btn-watch' + (isWatching ? ' watching' : '');
-    watchBtn.textContent = isWatching ? '✓ 已訂閱優惠通知' : '🔔 有優惠通知我';
-    watchBtn.addEventListener('click', () => openAlertModal(plan.provider, plan.name));
+    watchBtn.textContent = isWatching ? t().btnWatching : t().btnWatch;
+    watchBtn.addEventListener('click', () => openAlertModal(rawPlan.provider, plan.name));
     ctaGroup.appendChild(watchBtn);
 
     ctaCol.appendChild(ctaGroup);
@@ -602,7 +836,7 @@ function renderPlans() {
     const proCol = document.createElement('div');
     proCol.className = 'detail-col';
     const proH = document.createElement('h4');
-    proH.textContent = '主要優點';
+    proH.textContent = t().prosHeading;
     proCol.appendChild(proH);
     const proUl = document.createElement('ul');
     proUl.className = 'detail-list';
@@ -617,7 +851,7 @@ function renderPlans() {
     const conCol = document.createElement('div');
     conCol.className = 'detail-col';
     const conH = document.createElement('h4');
-    conH.textContent = '留意事項 / 限制';
+    conH.textContent = t().consHeading;
     conCol.appendChild(conH);
     const conUl = document.createElement('ul');
     conUl.className = 'detail-list cons';
@@ -640,29 +874,31 @@ function renderPlans() {
     card.appendChild(details);
 
     // HK Community Real-World Status Voting Bar
+    const planCounts = HK_REPORTS[plan.id] || { direct_ok: 0, vpn_needed: 0, hk_card_ok: 0 };
+    const totalVotes = (planCounts.direct_ok || 0) + (planCounts.vpn_needed || 0) + (planCounts.hk_card_ok || 0);
     const voteBar = document.createElement('div');
     voteBar.className = 'hk-vote-bar';
     const voteLabel = document.createElement('span');
     voteLabel.className = 'hk-vote-label';
-    voteLabel.textContent = '香港實測回報：';
+    voteLabel.textContent = totalVotes > 0 ? t().hkVoteLabel : t().hkVotePromptZero;
     voteBar.appendChild(voteLabel);
 
-    const planCounts = HK_REPORTS[plan.id] || { direct_ok: 0, vpn_needed: 0, hk_card_ok: 0 };
     const localVotes = getLocalVotes();
     const feedback = document.createElement('span');
     feedback.className = 'hk-vote-feedback';
     feedback.dataset.hkFb = plan.id;
 
     [
-      { key: 'direct_ok', label: '🟢 免 VPN 正常', cls: '' },
-      { key: 'vpn_needed', label: '🔴 需 VPN / 受阻', cls: ' danger' },
-      { key: 'hk_card_ok', label: '💳 香港卡可扣款', cls: '' }
+      { key: 'direct_ok', label: t().voteDirectOk, cls: '' },
+      { key: 'vpn_needed', label: t().voteVpnNeeded, cls: ' danger' },
+      { key: 'hk_card_ok', label: t().voteCardOk, cls: '' }
     ].forEach(opt => {
       const vBtn = document.createElement('button');
       vBtn.type = 'button';
       const hasVoted = Boolean(localVotes[plan.id + ':' + opt.key]);
+      const cnt = planCounts[opt.key] || 0;
       vBtn.className = 'hk-vote-btn' + opt.cls + (hasVoted ? ' voted' : '');
-      vBtn.textContent = opt.label + ' (' + (planCounts[opt.key] || 0) + ')';
+      vBtn.textContent = cnt > 0 ? opt.label + ' (' + cnt + ')' : opt.label;
       vBtn.addEventListener('click', () => submitHkVote(plan.id, opt.key, feedback));
       voteBar.appendChild(vBtn);
     });
@@ -680,6 +916,7 @@ function toggleCompare(id) {
   } else {
     if (state.compareIds.length >= 3) state.compareIds.shift();
     state.compareIds.push(id);
+    trackEvent('run_comparison', { planId: id, metadata: { action: 'add_compare', count: state.compareIds.length } });
   }
   renderPlans();
   renderCompareBar();
@@ -701,13 +938,14 @@ function renderCompareBar() {
   const label = document.createElement('span');
   label.style.fontSize = '13px';
   label.style.fontWeight = '700';
-  label.textContent = '已選比較 (' + state.compareIds.length + '/3)：';
+  label.textContent = t().cmpSelected(state.compareIds.length);
   chips.appendChild(label);
 
   state.compareIds.forEach(id => {
-    const plan = PLANS.find(p => p.id === id);
-    if (!plan) return;
-    const hk = getPlanHkStatus(plan);
+    const rawPlan = PLANS.find(p => p.id === id);
+    if (!rawPlan) return;
+    const plan = locPlan(rawPlan);
+    const hk = getPlanHkStatus(rawPlan);
     const chip = document.createElement('span');
     chip.className = 'compare-chip';
     if (!hk.available) chip.style.background = 'rgba(220, 38, 38, 0.85)';
@@ -723,6 +961,7 @@ function renderCompareBar() {
 
 function openCompareModal() {
   if (state.compareIds.length < 1) return;
+  trackEvent('run_comparison', { metadata: { action: 'open_modal', ids: state.compareIds.join(',') } });
   const body = document.getElementById('compare-modal-body');
   body.innerHTML = '';
 
@@ -732,10 +971,11 @@ function openCompareModal() {
   const thead = document.createElement('thead');
   const hr = document.createElement('tr');
   const th0 = document.createElement('th');
-  th0.textContent = '比較項目';
+  th0.textContent = t().cmpItemCol;
   hr.appendChild(th0);
-  selected.forEach(p => {
-    const hk = getPlanHkStatus(p);
+  selected.forEach(rawP => {
+    const p = locPlan(rawP);
+    const hk = getPlanHkStatus(rawP);
     const th = document.createElement('th');
     th.textContent = p.name;
     th.style.fontSize = '14px';
@@ -746,17 +986,18 @@ function openCompareModal() {
   tbl.appendChild(thead);
 
   const tbody = document.createElement('tbody');
+  const rl = t().cmpRows;
   const rows = [
-    { label: '香港可用性', fn: p => { const hk = getPlanHkStatus(p); return hk.available ? '✓ ' + hk.label : '✕ ' + hk.label; }, isHk: true },
-    { label: '供應商', fn: p => p.provider },
-    { label: '折實月費', fn: p => fmtMoney(getEffectiveUSD(p)) + '/月' },
-    { label: '年繳方案', fn: p => p.annualUSD !== null ? fmtMoney(p.annualUSD) + '/月' : '不設年繳折扣' },
-    { label: '編輯標籤', fn: p => p.badge },
-    { label: '綜合評分', fn: p => '★ ' + p.rating.toFixed(1) + ' / 5.0' },
-    { label: '主力模型', fn: p => p.models },
-    { label: '使用額度與限制', fn: p => p.limits },
-    { label: '附贈著數 / API Credits', fn: p => p.extras },
-    { label: '最適合人群', fn: p => p.bestFor }
+    { label: rl[0], fn: rawP => { const hk = getPlanHkStatus(rawP); return hk.available ? '✓ ' + hk.label : '✕ ' + hk.label; }, isHk: true },
+    { label: rl[1], fn: rawP => rawP.provider },
+    { label: rl[2], fn: rawP => fmtMoney(getEffectiveUSD(rawP)) + t().perMonthShort },
+    { label: rl[3], fn: rawP => rawP.annualUSD !== null ? fmtMoney(rawP.annualUSD) + t().perMonthShort : t().cmpNoAnnual },
+    { label: rl[4], fn: rawP => locPlan(rawP).badge },
+    { label: rl[5], fn: rawP => '★ ' + rawP.rating.toFixed(1) + ' / 5.0' },
+    { label: rl[6], fn: rawP => locPlan(rawP).models },
+    { label: rl[7], fn: rawP => locPlan(rawP).limits },
+    { label: rl[8], fn: rawP => locPlan(rawP).extras },
+    { label: rl[9], fn: rawP => locPlan(rawP).bestFor }
   ];
 
   rows.forEach(r => {
@@ -785,61 +1026,130 @@ function openCompareModal() {
   document.getElementById('compare-modal').classList.add('open');
 }
 
-function updateCalculator() {
+function getScenarioMultiplier() {
+  if (calcScenario === 'low') return 0.7;
+  if (calcScenario === 'high') return 1.6;
+  return 1.0;
+}
+
+function scheduleCalcEvent(midUSD, lowUSD, highUSD) {
+  if (calcTrackTimer) clearTimeout(calcTrackTimer);
+  calcTrackTimer = setTimeout(() => {
+    trackEvent('use_cost_calculator', {
+      metadata: {
+        scenario: calcScenario,
+        midUSD: Number(midUSD.toFixed(2)),
+        lowUSD: Number(lowUSD.toFixed(2)),
+        highUSD: Number(highUSD.toFixed(2))
+      }
+    });
+  }, 1500);
+}
+
+function updateCalculator(shouldTrack) {
   if (!API_MODELS.length) return;
   const reqsPerDay = Number(document.getElementById('in-reqs').value);
   const inTok = Number(document.getElementById('in-input').value);
   const outTok = Number(document.getElementById('in-output').value);
   const cachePct = Number(document.getElementById('in-cache').value) / 100;
+  const ioRatioEl = document.getElementById('in-io-ratio');
+  const ratioPct = Math.round((outTok / Math.max(1, inTok + outTok)) * 100);
+  if (ioRatioEl && document.activeElement !== ioRatioEl) {
+    ioRatioEl.value = String(Math.max(10, Math.min(80, ratioPct)));
+  }
 
-  document.getElementById('val-reqs').textContent = reqsPerDay + ' 次 / 日';
+  const extraImg = Boolean(document.getElementById('extra-image') && document.getElementById('extra-image').checked);
+  const extraAudio = Boolean(document.getElementById('extra-audio') && document.getElementById('extra-audio').checked);
+  const extraTools = Boolean(document.getElementById('extra-tools') && document.getElementById('extra-tools').checked);
+  const extraEmbed = Boolean(document.getElementById('extra-embed') && document.getElementById('extra-embed').checked);
+  const toolFactor = extraTools ? 1.25 : 1.0;
+  const extraFixedUSD = (extraImg ? 3.0 : 0) + (extraAudio ? 2.5 : 0) + (extraEmbed ? 0.8 : 0);
+  const scMult = getScenarioMultiplier();
+
+  document.getElementById('val-reqs').textContent = t().sliderReqsVal(reqsPerDay);
   document.getElementById('val-input').textContent = inTok.toLocaleString() + ' tokens';
   document.getElementById('val-output').textContent = outTok.toLocaleString() + ' tokens';
   document.getElementById('val-cache').textContent = Math.round(cachePct * 100) + '%';
+  const valIo = document.getElementById('val-io-ratio');
+  if (valIo) valIo.textContent = (ioRatioEl ? ioRatioEl.value : ratioPct) + '%';
+  const hintIo = document.getElementById('hint-io-ratio');
+  if (hintIo) hintIo.textContent = t().sliderIoRatioHint(ioRatioEl ? Number(ioRatioEl.value) : ratioPct);
 
-  document.getElementById('hint-input').textContent = '約 ' + Math.round(inTok * 0.65).toLocaleString() + ' 中文字 / ' + Math.round(inTok * 0.75).toLocaleString() + ' 英文字';
-  document.getElementById('hint-output').textContent = '約 ' + Math.round(outTok * 0.65).toLocaleString() + ' 中文字 / ' + Math.round(outTok * 0.75).toLocaleString() + ' 英文字';
+  const reqsHint = document.getElementById('hint-reqs');
+  if (reqsHint) reqsHint.textContent = t().sliderReqsHint(reqsPerDay);
+  document.getElementById('hint-input').textContent = t().tokHint(Math.round(inTok * 0.65), Math.round(inTok * 0.75));
+  document.getElementById('hint-output').textContent = t().tokHint(Math.round(outTok * 0.65), Math.round(outTok * 0.75));
 
   const monthlyReqs = reqsPerDay * 30;
-  const totalInM = (monthlyReqs * inTok) / 1e6;
-  const totalOutM = (monthlyReqs * outTok) / 1e6;
+  const totalInM = ((monthlyReqs * inTok) / 1e6) * toolFactor;
+  const totalOutM = ((monthlyReqs * outTok) / 1e6) * toolFactor;
 
-  document.getElementById('sum-input').textContent = totalInM.toFixed(2) + 'M';
-  document.getElementById('sum-output').textContent = totalOutM.toFixed(2) + 'M';
+  document.getElementById('sum-input').textContent = (totalInM * scMult).toFixed(2) + 'M';
+  document.getElementById('sum-output').textContent = (totalOutM * scMult).toFixed(2) + 'M';
   document.getElementById('sum-sub-ref').textContent = fmtMoney(20);
 
   const results = API_MODELS.map(m => {
     const uncachedInCost = totalInM * (1 - cachePct) * m.input;
     const cachedInCost = totalInM * cachePct * m.cached;
     const outCost = totalOutM * m.output;
-    const totalUSD = uncachedInCost + cachedInCost + outCost;
-    return { ...m, totalUSD };
+    const baseUSD = uncachedInCost + cachedInCost + outCost + extraFixedUSD;
+    const totalUSD = baseUSD * scMult;
+    const lowUSD = baseUSD * 0.7;
+    const highUSD = baseUSD * 1.6;
+    return { ...m, baseUSD, totalUSD, lowUSD, highUSD };
   }).sort((a, b) => a.totalUSD - b.totalUSD);
 
   const midModel = results.find(r => r.model.includes('Sonnet 5.6')) || results[Math.min(4, results.length - 1)];
   const flagshipModel = results.find(r => r.model.includes('GPT-6.3 Astra')) || results[results.length - 1];
-  const cheapestModel = results[0];
+  const cheapestHk = results.find(r => r.hkAvailable) || results[0];
 
   const vTitle = document.getElementById('calc-verdict-title');
   const vSub = document.getElementById('calc-verdict-sub');
+  const vCta = document.getElementById('calc-verdict-cta');
+
+  const midRangeStr = fmtMoney(midModel.lowUSD, 1) + '–' + fmtMoney(midModel.highUSD, 1);
+  const cheapRangeStr = fmtMoney(cheapestHk.lowUSD, 1) + '–' + fmtMoney(cheapestHk.highUSD, 1);
 
   if (midModel.totalUSD < 15) {
     const save = 20 - midModel.totalUSD;
-    vTitle.textContent = '用 API 按量付費更抵！每月可慳約 ' + fmtMoney(save, 1);
-    vSub.textContent = '按你目前用量，主力模型 API 每月僅需約 ' + fmtMoney(midModel.totalUSD, 2) + '，低於主流 US$20 月費；香港免 VPN 直連的 ' + cheapestModel.model + ' 更低至 ' + fmtMoney(cheapestModel.totalUSD, 2) + '/月。';
+    vTitle.textContent = t().verdictApiTitle(fmtMoney(save, 1));
+    vSub.textContent = t().verdictApiSub(midRangeStr, cheapestHk.model, cheapRangeStr);
   } else if (midModel.totalUSD <= 80) {
-    vTitle.textContent = '直接買 US$20 主流月費最划算！';
-    vSub.textContent = '你的用量若全用主力模型 API 每月需約 ' + fmtMoney(midModel.totalUSD, 1) + '（旗艦模型高達 ' + fmtMoney(flagshipModel.totalUSD, 1) + '），香港用戶直接訂閱免 VPN 的 Google AI Pro / Perplexity Pro (' + fmtMoney(20) + '/月) 更慳錢省心。';
+    vTitle.textContent = t().verdictSubTitle;
+    vSub.textContent = t().verdictSubSub(midRangeStr, fmtMoney(flagshipModel.totalUSD, 1), fmtMoney(20));
   } else {
-    vTitle.textContent = '屬於重度用戶！建議 US$100 重度月費或混搭 DeepSeek / Qwen API';
-    vSub.textContent = '按量調用主力 API 每月已達 ' + fmtMoney(midModel.totalUSD, 0) + '，香港用戶可考慮 Google AI Ultra (5x) 或將高量任務分流至香港免 VPN 的 ' + cheapestModel.model + ' (' + fmtMoney(cheapestModel.totalUSD, 1) + '/月)。';
+    vTitle.textContent = t().verdictHeavyTitle;
+    vSub.textContent = t().verdictHeavySub(midRangeStr, cheapestHk.model, cheapRangeStr);
   }
 
-  const maxCost = Math.max(25, results[results.length - 1].totalUSD);
+  if (vCta && cheapestHk && cheapestHk.id) {
+    const hasAff = Boolean(cheapestHk.affiliateUrl && cheapestHk.affiliateUrl.trim());
+    vCta.href = getTrackedGoUrl(cheapestHk.id, 'calc_verdict');
+    vCta.textContent = hasAff ? t().btnPartnerApi : t().btnCalcBuyApi + ' (' + cheapestHk.model + ')';
+    vCta.style.display = 'inline-flex';
+  }
+
+  // Monthly budget cap alert
+  const capInput = document.getElementById('in-budget-cap');
+  const capAlert = document.getElementById('calc-budget-alert');
+  if (capInput && capAlert) {
+    const capSym = document.getElementById('budget-cap-currency');
+    if (capSym) capSym.textContent = state.currency === 'HKD' ? 'HK$' : 'US$';
+    const rawCap = Math.max(0, Number(capInput.value) || 0);
+    const capUSD = state.currency === 'HKD' ? rawCap / FX_HKD : rawCap;
+    const isOver = cheapestHk.highUSD > capUSD && capUSD > 0;
+    capAlert.classList.toggle('over', isOver);
+    capAlert.textContent = isOver
+      ? t().calcBudgetOver(fmtMoney(capUSD, 0), fmtMoney(cheapestHk.lowUSD, 1), fmtMoney(cheapestHk.highUSD, 1))
+      : t().calcBudgetWithin(fmtMoney(capUSD, 0), fmtMoney(cheapestHk.lowUSD, 1), fmtMoney(cheapestHk.highUSD, 1));
+  }
+
+  const maxCost = Math.max(25, results[results.length - 1].highUSD);
   const bars = document.getElementById('calc-bars');
   bars.innerHTML = '';
 
-  results.forEach(r => {
+  results.forEach(rawR => {
+    const r = locModel(rawR);
     const row = document.createElement('div');
     row.className = 'calc-bar-row' + (!r.hkAvailable ? ' hk-blocked' : '');
 
@@ -858,67 +1168,197 @@ function updateCalculator() {
     track.className = 'bar-track';
     const fill = document.createElement('div');
     fill.className = 'bar-fill';
-    fill.style.width = Math.max(3, Math.min(100, (r.totalUSD / maxCost) * 100)) + '%';
+    fill.style.width = Math.max(3, Math.min(100, (rawR.totalUSD / maxCost) * 100)) + '%';
     fill.style.background = !r.hkAvailable ? '#DC2626' : '#00A878';
     track.appendChild(fill);
 
     const cost = document.createElement('div');
     cost.className = 'calc-cost';
-    cost.textContent = fmtMoney(r.totalUSD, 2) + '/月';
+    cost.style.minWidth = '150px';
+    cost.style.display = 'flex';
+    cost.style.alignItems = 'center';
+    cost.style.justifyContent = 'flex-end';
+    cost.style.gap = '6px';
+    cost.appendChild(document.createTextNode(fmtMoney(rawR.lowUSD, 1) + '–' + fmtMoney(rawR.highUSD, 1) + t().perMonthShort));
+    if (rawR.id) {
+      const buyMini = document.createElement('a');
+      buyMini.href = getTrackedGoUrl(rawR.id, 'calc_row');
+      buyMini.target = '_blank';
+      buyMini.rel = rawR.affiliateUrl ? 'noopener noreferrer sponsored' : 'noopener noreferrer';
+      buyMini.className = 'promo-item-link';
+      buyMini.style.fontSize = '10.5px';
+      buyMini.style.padding = '2px 6px';
+      buyMini.textContent = t().btnCalcBuyShort;
+      buyMini.addEventListener('click', () => {
+        trackEvent(rawR.affiliateUrl ? 'click_partner_link' : 'click_official_link', { planId: rawR.id, metadata: { placement: 'calc_row' } });
+      });
+      cost.appendChild(buyMini);
+    }
 
     row.appendChild(nameBox);
     row.appendChild(track);
     row.appendChild(cost);
     bars.appendChild(row);
   });
+
+  if (shouldTrack) {
+    scheduleCalcEvent(midModel.totalUSD, midModel.lowUSD, midModel.highUSD);
+  }
+}
+
+function renderApiChannels() {
+  const tbody = document.getElementById('api-channels-body');
+  if (!tbody || !API_CHANNELS.length) return;
+  tbody.innerHTML = '';
+  API_CHANNELS.forEach(ch => {
+    const loc = (state.lang === 'en' && ch.en) ? Object.assign({}, ch, ch.en) : (state.lang === 'zh-CN' ? {
+      name: I18N.toZhCN(ch.name),
+      models: I18N.toZhCN(ch.models),
+      hkAccess: I18N.toZhCN(ch.hkAccess),
+      billing: I18N.toZhCN(ch.billing),
+      invoice: I18N.toZhCN(ch.invoice),
+      latency: ch.latency,
+      bestFor: I18N.toZhCN(ch.bestFor),
+      id: ch.id,
+      affiliateUrl: ch.affiliateUrl
+    } : ch);
+
+    const tr = document.createElement('tr');
+    [loc.name, loc.models, loc.hkAccess, loc.billing + ' / ' + loc.invoice, loc.latency, loc.bestFor].forEach((val, idx) => {
+      const td = document.createElement('td');
+      if (idx === 0) td.style.fontWeight = '700';
+      td.textContent = val;
+      tr.appendChild(td);
+    });
+    const tdAct = document.createElement('td');
+    const isPartner = Boolean(ch.affiliateUrl && ch.affiliateUrl.trim());
+    const link = document.createElement('a');
+    link.href = getTrackedGoUrl(ch.id, 'channel_matrix');
+    link.target = '_blank';
+    link.rel = isPartner ? 'noopener noreferrer sponsored' : 'noopener noreferrer';
+    link.className = isPartner ? 'btn-affiliate' : 'btn-official-primary';
+    link.style.padding = '5px 10px';
+    link.style.fontSize = '11.5px';
+    link.style.whiteSpace = 'nowrap';
+    link.textContent = isPartner ? t().btnPartnerApi : t().btnOpenApi;
+    link.addEventListener('click', () => {
+      trackEvent(isPartner ? 'click_partner_link' : 'click_official_link', { planId: ch.id, metadata: { placement: 'channel_matrix' } });
+    });
+    tdAct.appendChild(link);
+    if (isPartner) tdAct.appendChild(makeInlineDisclosure());
+    tr.appendChild(tdAct);
+    tbody.appendChild(tr);
+  });
 }
 
 function renderApiTable() {
+  if (!API_MODELS.length) return;
   const tbody = document.getElementById('api-table-body');
+  if (!tbody) return;
   tbody.innerHTML = '';
-  API_MODELS.forEach(m => {
+  API_MODELS.forEach(rawM => {
+    const m = locModel(rawM);
+    const pm = getProviderMeta(rawM.provider);
     const tr = document.createElement('tr');
     if (!m.hkAvailable) tr.className = 'api-row-blocked';
 
-    const cells = [m.provider, m.model, m.hkNote, m.tier, fmtMoney(m.input, 2), fmtMoney(m.output, 2), fmtMoney(m.cached, 4), m.note];
+    const perfText = [rawM.hkLatency ? 'HK ' + rawM.hkLatency : '', rawM.ttft ? 'TTFT ' + rawM.ttft : '', rawM.tps || ''].filter(Boolean).join(' · ');
+    const cacheBatchText = fmtMoney(m.cached, 4) + (rawM.batchDiscount ? '\n(' + rawM.batchDiscount + ')' : '');
+    const notesText = (rawM.invoiceSupport ? rawM.invoiceSupport + ' · ' : '') + m.note;
+
+    const cells = [m.provider, m.model, m.hkNote, perfText, fmtMoney(m.input, 2), fmtMoney(m.output, 2), cacheBatchText, notesText];
     cells.forEach((c, idx) => {
       const td = document.createElement('td');
       if (idx === 1) td.style.fontWeight = '700';
       if (idx === 2) {
+        const wrap = document.createElement('div');
+        wrap.className = 'api-hk-inline';
         const b = document.createElement('span');
         b.className = 'badge ' + (m.hkAvailable ? 'badge-hk-ok' : 'badge-danger');
         b.textContent = m.hkAvailable ? '✓ ' + c : '✕ ' + c;
-        td.appendChild(b);
+        wrap.appendChild(b);
+        if (rawM.partnerChannel) {
+          const pc = document.createElement('span');
+          pc.className = 'api-hk-meta';
+          pc.textContent = rawM.partnerChannel;
+          wrap.appendChild(pc);
+        }
+        const meta = document.createElement('span');
+        meta.className = 'api-hk-meta';
+        meta.appendChild(document.createTextNode(t().verifiedPrefix + (pm.verifiedDate || '2026-12-24') + ' · '));
+        if (pm.hkSupportUrl) {
+          const sl = document.createElement('a');
+          sl.href = pm.hkSupportUrl;
+          sl.target = '_blank';
+          sl.rel = 'noopener noreferrer';
+          sl.textContent = t().hkOfficialSupportLink;
+          sl.addEventListener('click', () => {
+            trackEvent('click_official_link', { planId: rawM.id || rawM.model, metadata: { kind: 'api_hk_support' } });
+          });
+          meta.appendChild(sl);
+        }
+        wrap.appendChild(meta);
+        td.appendChild(wrap);
       } else {
         if (idx >= 4 && idx <= 6) td.className = 'num';
+        td.style.whiteSpace = 'pre-line';
         td.textContent = c;
       }
       tr.appendChild(td);
     });
-    const tdAlert = document.createElement('td');
+    const tdAct = document.createElement('td');
+    const actWrap = document.createElement('div');
+    actWrap.style.display = 'flex';
+    actWrap.style.flexDirection = 'column';
+    actWrap.style.gap = '4px';
+    actWrap.style.minWidth = '115px';
+
+    if (rawM.id) {
+      const isPartner = Boolean(rawM.affiliateUrl && rawM.affiliateUrl.trim());
+      const openBtn = document.createElement('a');
+      openBtn.href = getTrackedGoUrl(rawM.id, 'api_table');
+      openBtn.target = '_blank';
+      openBtn.rel = isPartner ? 'noopener noreferrer sponsored' : 'noopener noreferrer';
+      openBtn.className = isPartner ? 'btn-affiliate' : 'btn-official-primary';
+      openBtn.style.padding = '5px 8px';
+      openBtn.style.fontSize = '11px';
+      openBtn.textContent = isPartner ? t().btnPartnerApi : t().btnOpenApi;
+      openBtn.addEventListener('click', () => {
+        trackEvent(isPartner ? 'click_partner_link' : 'click_official_link', { planId: rawM.id, metadata: { placement: 'api_table' } });
+      });
+      actWrap.appendChild(openBtn);
+      if (isPartner) actWrap.appendChild(makeInlineDisclosure());
+    }
+
     const aBtn = document.createElement('button');
     aBtn.type = 'button';
-    const wApi = watchedItems.has(m.model);
+    const wApi = watchedItems.has(rawM.model);
     aBtn.className = 'btn-watch' + (wApi ? ' watching' : '');
-    aBtn.textContent = wApi ? '✓ 已追蹤' : '🔔 降價通知';
+    aBtn.style.padding = '4px 8px';
+    aBtn.style.fontSize = '11px';
+    aBtn.textContent = wApi ? t().apiTracked : t().apiTrack + ' ' + (state.lang === 'en' ? 'Alert' : '通知');
     aBtn.addEventListener('click', () => openAlertModal(m.provider, m.model + ' API'));
-    tdAlert.appendChild(aBtn);
-    tr.appendChild(tdAlert);
+    actWrap.appendChild(aBtn);
+
+    tdAct.appendChild(actWrap);
+    tr.appendChild(tdAct);
 
     tbody.appendChild(tr);
   });
 }
 
 function buildReason(plan, matchedUcs, hk) {
+  const sep = state.lang === 'en' ? ', ' : '、';
   const ucText = matchedUcs.length > 0
-    ? '切合「' + matchedUcs.map(u => USECASE_LABELS[u]).join('、') + '」需求。'
-    : '綜合表現均衡。';
-  const extra = plan.perk ? plan.perk + '。' : '';
-  const hkTail = !hk.available ? '（注意：香港需海外帳戶／VPN，有封號風險）' : '';
-  return ucText + extra + hkTail;
+    ? t().recReasonMatched(matchedUcs.map(u => t().usecaseShort[u]).join(sep))
+    : t().recReasonBalanced;
+  const extra = plan.perk ? plan.perk + (state.lang === 'en' ? '.' : '。') : '';
+  const hkTail = !hk.available ? t().recReasonHkWarn : '';
+  return t().recReason(ucText, extra, hkTail);
 }
 
 function renderAdvisor() {
+  if (!PLANS.length) return;
   const ucs = Array.from(advisorState.usecases);
   const scored = [];
 
@@ -973,23 +1413,27 @@ function renderAdvisor() {
   container.innerHTML = '';
 
   const titleEl = document.getElementById('rec-summary-title');
-  const ucNames = ucs.length ? ucs.map(u => USECASE_LABELS[u]).join(' + ') : '一般用途';
-  titleEl.textContent = '根據你的條件（' + ucNames + '），為你推薦以下方案：';
+  const ucNames = ucs.length ? ucs.map(u => t().usecaseShort[u]).join(' + ') : t().usecaseShort.office;
+  titleEl.textContent = t().recSummary(ucNames);
 
   const compareTopBtn = document.getElementById('btn-compare-top3');
   compareTopBtn.style.display = top3.length >= 2 ? 'inline-block' : 'none';
+
+  const verifiedDate = (SITE_META && SITE_META.lastUpdated) || '2026-12-24';
 
   if (top3.length === 0) {
     const empty = document.createElement('div');
     empty.className = 'rec-card';
     empty.style.gridColumn = '1 / -1';
-    empty.textContent = '目前條件組合較嚴格（例如「免費」同時「排除內地數據」），建議將預算放寬至「平價 (<HK$90)」以查看 Google AI Plus (HK$39/月) 或 WorkBuddy Pro。';
+    empty.textContent = t().recEmpty;
     container.appendChild(empty);
   } else {
-    const ranks = ['🥇 最佳首選', '🥈 進階 / 性價比之選', '🥉 備選方案'];
+    const ranks = t().ranks;
     top3.forEach((item, idx) => {
-      const p = item.plan;
+      const p = locPlan(item.plan);
+      const pm = getProviderMeta(item.plan.provider);
       const hk = item.hk;
+      const linkType = getPlanLinkType(item.plan);
       const isCmp = state.compareIds.includes(p.id);
 
       const card = document.createElement('div');
@@ -1000,13 +1444,15 @@ function renderAdvisor() {
       rankRow.className = 'rec-rank-row';
       const rBadge = document.createElement('span');
       rBadge.className = 'rec-rank-badge';
-      rBadge.textContent = ranks[idx] || '推薦';
+      rBadge.textContent = ranks[idx] || ranks[0];
       rankRow.appendChild(rBadge);
 
       const hBadge = document.createElement('span');
       hBadge.className = 'badge ' + (hk.available ? 'badge-hk-ok' : 'badge-danger');
       hBadge.textContent = hk.available ? '✓ ' + hk.label : '✕ ' + hk.label;
       rankRow.appendChild(hBadge);
+
+      rankRow.appendChild(makeLinkTypeBadge(linkType));
       topPart.appendChild(rankRow);
 
       const name = document.createElement('div');
@@ -1016,52 +1462,103 @@ function renderAdvisor() {
 
       const price = document.createElement('div');
       price.className = 'rec-price';
-      price.textContent = fmtMoney(getEffectiveUSD(p)) + (p.categories.includes('team') ? ' /人/月' : ' /月');
+      price.textContent = fmtMoney(getEffectiveUSD(p)) + (p.categories.includes('team') ? t().perSeatMonth : t().perMonthShort);
       topPart.appendChild(price);
 
       const reason = document.createElement('p');
       reason.className = 'rec-reason';
       reason.textContent = buildReason(p, item.matchedUcs, hk);
       topPart.appendChild(reason);
+
+      const facts = document.createElement('div');
+      facts.className = 'rec-facts';
+      const fitRow = document.createElement('div');
+      fitRow.className = 'rec-fact-row';
+      const fitB = document.createElement('strong');
+      fitB.textContent = t().recFitLabel;
+      fitRow.appendChild(fitB);
+      fitRow.appendChild(document.createTextNode(p.bestFor));
+      facts.appendChild(fitRow);
+
+      if (p.cons && p.cons[0]) {
+        const limRow = document.createElement('div');
+        limRow.className = 'rec-fact-row';
+        const limB = document.createElement('strong');
+        limB.textContent = t().recLimitLabel;
+        limRow.appendChild(limB);
+        limRow.appendChild(document.createTextNode(p.cons[0]));
+        facts.appendChild(limRow);
+      }
+
+      const verRow = document.createElement('div');
+      verRow.className = 'rec-fact-row';
+      const verB = document.createElement('strong');
+      verB.textContent = t().recVerifiedLabel;
+      verRow.appendChild(verB);
+      verRow.appendChild(document.createTextNode(pm.verifiedDate || verifiedDate));
+      facts.appendChild(verRow);
+      topPart.appendChild(facts);
+
       card.appendChild(topPart);
 
+      const actWrap = document.createElement('div');
       const actions = document.createElement('div');
       actions.className = 'rec-actions';
 
-      const cmpBtn = document.createElement('button');
-      cmpBtn.type = 'button';
-      cmpBtn.className = 'btn ' + (isCmp ? 'btn-primary' : 'btn-outline');
-      cmpBtn.textContent = isCmp ? '✓ 已在比較列' : '+ 加入比較';
-      cmpBtn.addEventListener('click', () => toggleCompare(p.id));
-      actions.appendChild(cmpBtn);
-
-      if (p.affiliateUrl && p.affiliateUrl.trim()) {
+      if (linkType === 'partner') {
         const aLink = document.createElement('a');
         aLink.className = 'btn-affiliate';
-        aLink.style.flex = '1';
+        aLink.style.flex = '1.3';
         aLink.style.padding = '7px 10px';
         aLink.style.fontSize = '12px';
         aLink.href = getTrackedGoUrl(p.id, 'top3');
         aLink.target = '_blank';
         aLink.rel = 'noopener noreferrer sponsored';
-        aLink.textContent = '前往優惠 →';
-        actions.appendChild(aLink);
-      } else {
-        const filterBtn = document.createElement('button');
-        filterBtn.type = 'button';
-        filterBtn.className = 'btn btn-outline';
-        filterBtn.textContent = '睇 ' + p.provider + ' 全線';
-        filterBtn.addEventListener('click', () => {
-          state.provider = p.provider;
-          state.category = 'all';
-          document.querySelectorAll('#category-pills .cat-pill').forEach(b => b.classList.toggle('active', b.dataset.cat === 'all'));
-          document.querySelectorAll('#provider-pills .prov-pill').forEach(b => b.classList.toggle('active', b.dataset.prov === p.provider));
-          renderPlans();
+        aLink.textContent = t().recGoPromo;
+        aLink.addEventListener('click', () => {
+          trackEvent('click_partner_link', { planId: p.id, metadata: { placement: 'top3', provider: item.plan.provider } });
         });
-        actions.appendChild(filterBtn);
+        actions.appendChild(aLink);
+      } else if (linkType === 'b2b') {
+        const qBtn = document.createElement('button');
+        qBtn.type = 'button';
+        qBtn.className = 'btn btn-amber';
+        qBtn.style.flex = '1.3';
+        qBtn.textContent = t().btnQuote;
+        qBtn.addEventListener('click', () => {
+          trackEvent('select_use_case', { planId: p.id, metadata: { choice: 'top3_b2b' } });
+          openB2bModal(p.name);
+        });
+        actions.appendChild(qBtn);
+      } else if (item.plan.officialUrl || pm.officialPricingUrl) {
+        const oLink = document.createElement('a');
+        oLink.className = 'btn-official-primary';
+        oLink.style.flex = '1.3';
+        oLink.style.padding = '7px 10px';
+        oLink.style.fontSize = '12px';
+        oLink.href = getTrackedGoUrl(p.id, 'top3_official');
+        oLink.target = '_blank';
+        oLink.rel = 'noopener noreferrer';
+        oLink.textContent = t().btnGoOfficialSub;
+        oLink.addEventListener('click', () => {
+          trackEvent('click_official_link', { planId: p.id, metadata: { placement: 'top3_official', provider: item.plan.provider } });
+        });
+        actions.appendChild(oLink);
       }
 
-      card.appendChild(actions);
+      const cmpBtn = document.createElement('button');
+      cmpBtn.type = 'button';
+      cmpBtn.className = 'btn ' + (isCmp ? 'btn-primary' : 'btn-outline');
+      cmpBtn.style.flex = '0.8';
+      cmpBtn.textContent = isCmp ? t().recInCompare : t().recAddCompare;
+      cmpBtn.addEventListener('click', () => toggleCompare(p.id));
+      actions.appendChild(cmpBtn);
+
+      actWrap.appendChild(actions);
+      if (linkType === 'partner') {
+        actWrap.appendChild(makeInlineDisclosure());
+      }
+      card.appendChild(actWrap);
       container.appendChild(card);
     });
   }
@@ -1069,17 +1566,11 @@ function renderAdvisor() {
   const tipBox = document.getElementById('rec-api-tip');
   tipBox.innerHTML = '';
   const tipText = document.createElement('span');
-  if (advisorState.usecases.has('student')) {
-    tipText.textContent = '🎓 學生慳錢貼士：用學校電郵 (.edu.hk) 認證可享 Perplexity Education Pro 半價（US$10/月，包 Learn Mode 及論文引用）；零預算則可免費配搭 DeepSeek + Qwen 網頁版！';
-  } else if (advisorState.usecases.has('team') || advisorState.usecases.has('m365')) {
-    tipText.textContent = '🏢 企業採購貼士：5 人以上香港公司購買 Microsoft 365 Copilot 或雲端 AI 授權，可免費預約香港合作夥伴提供合規報價及試用。';
-  } else if (advisorState.budget === 'free' || advisorState.budget === 'low') {
-    tipText.textContent = '💡 慳錢貼士：如果你每日發問少於 20 次，用香港免 VPN 的 Qwen3.8-Flash / DeepSeek V4 Flash API 按量計費，每月可能只需幾蚊港幣！';
-  } else if (advisorState.usecases.has('coding')) {
-    tipText.textContent = '💡 開發者貼士：寫 Code 消耗大量 Input Tokens，建議善用「月費 vs API 計算機」測試 Prompt Caching（可慳 80%–98% 輸入費用）。';
-  } else {
-    tipText.textContent = '💡 唔確定買月費定用 API 按量更抵？即刻試用「月費 vs API 計算機」，30 秒幫你計出每月實際 Token 開支。';
-  }
+  if (advisorState.usecases.has('student')) tipText.textContent = t().tips.student;
+  else if (advisorState.usecases.has('team') || advisorState.usecases.has('m365')) tipText.textContent = t().tips.team;
+  else if (advisorState.budget === 'free' || advisorState.budget === 'low') tipText.textContent = t().tips.low;
+  else if (advisorState.usecases.has('coding')) tipText.textContent = t().tips.coding;
+  else tipText.textContent = t().tips.default;
   tipBox.appendChild(tipText);
 
   const actionBtn = document.createElement('button');
@@ -1088,23 +1579,25 @@ function renderAdvisor() {
   actionBtn.style.padding = '5px 11px';
   actionBtn.style.fontSize = '12px';
   if (advisorState.usecases.has('team') || advisorState.usecases.has('m365')) {
-    actionBtn.textContent = '免費索取企業報價 →';
-    actionBtn.addEventListener('click', () => openB2bModal('企業 AI / M365 Copilot 採購評估'));
+    actionBtn.textContent = t().tipBtnB2b;
+    actionBtn.addEventListener('click', () => openB2bModal('Microsoft 365 Copilot / Enterprise AI'));
   } else {
-    actionBtn.textContent = '打開 API 計算機 →';
-    actionBtn.addEventListener('click', () => document.getElementById('tab-calc').click());
+    actionBtn.textContent = t().tipBtnCalc;
+    actionBtn.addEventListener('click', () => switchTab('calc', 'view-calc'));
   }
   tipBox.appendChild(actionBtn);
 }
 
 function renderPromoTicker() {
+  if (!ACTIVE_PROMOS.length) return;
   const box = document.getElementById('promo-items');
   const dot = document.getElementById('promo-count-dot');
   if (!box) return;
   box.innerHTML = '';
   if (dot) dot.textContent = String(ACTIVE_PROMOS.length);
 
-  ACTIVE_PROMOS.forEach(pr => {
+  ACTIVE_PROMOS.forEach(rawPr => {
+    const pr = locPromo(rawPr);
     const item = document.createElement('div');
     item.className = 'promo-item';
 
@@ -1115,7 +1608,7 @@ function renderPromoTicker() {
     tag.textContent = '🔥 ' + pr.tag;
     const exp = document.createElement('span');
     exp.className = 'promo-item-exp';
-    exp.textContent = '期限：' + pr.expires;
+    exp.textContent = t().promoExpiry(pr.expires);
     head.appendChild(tag);
     head.appendChild(exp);
 
@@ -1123,18 +1616,39 @@ function renderPromoTicker() {
     txt.className = 'promo-item-text';
     txt.textContent = pr.title;
 
+    const actions = document.createElement('div');
+    actions.className = 'promo-item-actions';
+
+    const pm = getProviderMeta(rawPr.provider);
+    const goHref = rawPr.targetId && PLANS.some(pl => pl.id === rawPr.targetId)
+      ? getTrackedGoUrl(rawPr.targetId, 'promo_ticker')
+      : (pm.officialPricingUrl || '');
+    if (goHref) {
+      const goLink = document.createElement('a');
+      goLink.className = 'promo-item-link';
+      goLink.href = goHref;
+      goLink.target = '_blank';
+      goLink.rel = 'noopener noreferrer';
+      goLink.textContent = t().promoGoOfficial;
+      goLink.addEventListener('click', () => {
+        trackEvent('click_official_link', { planId: rawPr.targetId || rawPr.provider, metadata: { placement: 'promo_ticker' } });
+      });
+      actions.appendChild(goLink);
+    }
+
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'promo-item-btn';
-    btn.textContent = '🔔 追蹤 ' + pr.provider + ' 後續減價通知 →';
+    btn.textContent = t().promoWatchBtn(pr.provider);
     btn.addEventListener('click', () => {
-      trackClick(pr.targetId || pr.id || pr.provider, 'promo_ticker', '');
-      openAlertModal(pr.provider, pr.title);
+      trackClick(rawPr.targetId || rawPr.id || rawPr.provider, 'promo_ticker', '');
+      openAlertModal(rawPr.provider, pr.title);
     });
+    actions.appendChild(btn);
 
     item.appendChild(head);
     item.appendChild(txt);
-    item.appendChild(btn);
+    item.appendChild(actions);
     box.appendChild(item);
   });
 }
@@ -1159,7 +1673,6 @@ function openAlertModal(provider, targetName) {
   modal.classList.add('open');
 }
 
-// B2B Lead Modal
 function openB2bModal(preselectPlan) {
   const modal = document.getElementById('b2b-modal');
   const form = document.getElementById('b2b-form');
@@ -1168,8 +1681,33 @@ function openB2bModal(preselectPlan) {
   success.style.display = 'none';
   if (preselectPlan) {
     document.getElementById('b2b-interest').value = preselectPlan;
+    lastB2bRecommendedPlan = preselectPlan;
   }
   modal.classList.add('open');
+}
+
+function showLoadErrorBanner() {
+  const list = document.getElementById('plans-list');
+  if (!list || document.getElementById('data-error-banner')) return;
+  const banner = document.createElement('div');
+  banner.id = 'data-error-banner';
+  banner.className = 'load-error-banner';
+  const msg = document.createElement('span');
+  msg.textContent = t().dataErr;
+  const btn = document.createElement('button');
+  btn.id = 'btn-retry-data';
+  btn.type = 'button';
+  btn.className = 'btn btn-primary';
+  btn.style.padding = '6px 12px';
+  btn.style.fontSize = '12px';
+  btn.textContent = t().retryBtn;
+  btn.addEventListener('click', () => {
+    banner.remove();
+    loadData();
+  });
+  banner.appendChild(msg);
+  banner.appendChild(btn);
+  list.parentNode.insertBefore(banner, list);
 }
 
 function refreshAll() {
@@ -1178,11 +1716,53 @@ function refreshAll() {
   renderAdvisor();
   renderPlans();
   renderCompareBar();
-  updateCalculator();
+  updateCalculator(false);
+  renderApiChannels();
   renderApiTable();
 }
 
 function bindEvents() {
+  ['zh-HK', 'zh-CN', 'en'].forEach(l => {
+    const btn = document.getElementById('lang-' + l.toLowerCase());
+    if (btn) btn.addEventListener('click', () => setLanguage(l));
+  });
+
+  // Hero Dual-Axis CTA: Buy Token / Open API
+  const heroTokenBtn = document.getElementById('hero-cta-token');
+  if (heroTokenBtn) {
+    heroTokenBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      trackEvent('select_use_case', { metadata: { entry: 'hero_buy_token' } });
+      switchTab('api', 'view-api');
+    });
+  }
+
+  // Hero 3-Path Intent Router
+  const intentSubBtn = document.querySelector('#intent-sub .intent-main-btn');
+  if (intentSubBtn) {
+    intentSubBtn.addEventListener('click', () => {
+      trackEvent('select_use_case', { metadata: { entry: 'hero_personal_subscription' } });
+      switchTab('plans', 'advisor-panel');
+    });
+  }
+  const intentApiBtn = document.querySelector('#intent-api .intent-main-btn');
+  if (intentApiBtn) {
+    intentApiBtn.addEventListener('click', () => {
+      trackEvent('select_use_case', { metadata: { entry: 'hero_api_payg' } });
+      switchTab('calc', 'view-calc');
+    });
+  }
+  const intentB2bBtn = document.querySelector('#intent-b2b .intent-main-btn');
+  if (intentB2bBtn) {
+    intentB2bBtn.addEventListener('click', () => {
+      trackEvent('select_use_case', { metadata: { entry: 'hero_enterprise_quote' } });
+      state.category = 'team';
+      document.querySelectorAll('#category-pills .cat-pill').forEach(b => b.classList.toggle('active', b.dataset.cat === 'team'));
+      renderPlans();
+      openB2bModal('Microsoft 365 Copilot / Azure OpenAI / Vertex AI');
+    });
+  }
+
   document.querySelectorAll('#advisor-usecases .usecase-pill').forEach(btn => {
     btn.addEventListener('click', () => {
       const uc = btn.dataset.uc;
@@ -1195,6 +1775,7 @@ function bindEvents() {
         advisorState.usecases.add(uc);
         btn.classList.add('active');
       }
+      trackEvent('select_use_case', { metadata: { usecases: Array.from(advisorState.usecases).join(',') } });
       renderAdvisor();
     });
   });
@@ -1204,6 +1785,7 @@ function bindEvents() {
       advisorState.budget = btn.dataset.budget;
       document.querySelectorAll('#advisor-budget .prov-pill').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
+      trackEvent('select_use_case', { metadata: { budget: advisorState.budget } });
       renderAdvisor();
     });
   });
@@ -1213,6 +1795,7 @@ function bindEvents() {
       advisorState.region = btn.dataset.region;
       document.querySelectorAll('#advisor-region .prov-pill').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
+      trackEvent('select_use_case', { metadata: { region: advisorState.region } });
       renderAdvisor();
     });
   });
@@ -1243,17 +1826,14 @@ function bindEvents() {
   });
 
   ['plans', 'calc', 'api'].forEach(tab => {
-    document.getElementById('tab-' + tab).addEventListener('click', () => {
-      state.tab = tab;
-      ['plans', 'calc', 'api'].forEach(t => {
-        document.getElementById('tab-' + t).classList.toggle('active', t === tab);
-        document.getElementById('view-' + t).classList.toggle('active', t === tab);
-      });
-      syncUrlFromState();
-    });
+    document.getElementById('tab-' + tab).addEventListener('click', () => switchTab(tab));
   });
 
   document.getElementById('curr-hkd').addEventListener('click', () => {
+    const capEl = document.getElementById('in-budget-cap');
+    if (state.currency === 'USD' && capEl) {
+      capEl.value = String(Math.round((Number(capEl.value) || 20) * FX_HKD));
+    }
     state.currency = 'HKD';
     document.getElementById('curr-hkd').classList.add('active');
     document.getElementById('curr-usd').classList.remove('active');
@@ -1261,6 +1841,10 @@ function bindEvents() {
     syncUrlFromState();
   });
   document.getElementById('curr-usd').addEventListener('click', () => {
+    const capEl = document.getElementById('in-budget-cap');
+    if (state.currency === 'HKD' && capEl) {
+      capEl.value = String(Math.max(1, Math.round((Number(capEl.value) || 156) / FX_HKD)));
+    }
     state.currency = 'USD';
     document.getElementById('curr-usd').classList.add('active');
     document.getElementById('curr-hkd').classList.remove('active');
@@ -1319,6 +1903,7 @@ function bindEvents() {
   });
   document.getElementById('plan-sort').addEventListener('change', e => {
     state.sort = e.target.value;
+    trackEvent('run_comparison', { metadata: { sort: state.sort } });
     renderPlans();
     syncUrlFromState();
   });
@@ -1382,36 +1967,67 @@ function bindEvents() {
 
   document.getElementById('alert-form').addEventListener('submit', async e => {
     e.preventDefault();
+    const form = e.target;
+    const errEl = document.getElementById('alert-error');
+    const submitBtn = form.querySelector('button[type="submit"]');
+    const origBtnText = submitBtn ? submitBtn.textContent : '';
+    if (errEl) { errEl.style.display = 'none'; errEl.textContent = ''; }
+
     const email = document.getElementById('alert-email').value.trim();
     const channel = document.getElementById('alert-channel').value;
     const target = document.getElementById('alert-target').value.trim();
     const payload = {
       email,
       channel,
+      lang: state.lang,
       providers: Array.from(alertProviders),
       types: Array.from(alertTypes),
       target,
+      privacyConsent: true,
       subscribedAt: new Date().toISOString()
     };
 
-    if (SITE_META.alertFormEndpoint) {
-      try {
-        await fetch(SITE_META.alertFormEndpoint, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify(payload)
-        });
-      } catch (_) {}
+    const endpoint = SITE_META.alertFormEndpoint || (getApiBase() + '/api/subscribe');
+    if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = t().formSubmitting; }
+    let succeeded = false;
+    try {
+      const res = await fetchWithTimeout(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(payload)
+      }, 10000);
+      let json = null;
+      try { json = await res.json(); } catch (_) {}
+      if (!res.ok || !json || json.ok !== true) {
+        if (errEl) {
+          errEl.textContent = t().alertErrServer(json && json.error);
+          errEl.style.display = 'block';
+        }
+      } else {
+        succeeded = true;
+      }
+    } catch (_) {
+      if (errEl) {
+        errEl.textContent = t().alertErrNet;
+        errEl.style.display = 'block';
+      }
+    } finally {
+      if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = origBtnText; }
     }
+
+    if (!succeeded) return;
+
+    trackEvent('subscribe_alert', { metadata: { providers: payload.providers.join(','), channel } });
 
     if (target) watchedItems.add(target.replace(/ API$/, ''));
     renderPlans();
     renderApiTable();
 
-    document.getElementById('alert-form').style.display = 'none';
+    form.style.display = 'none';
     const ok = document.getElementById('alert-success');
     ok.style.display = 'block';
-    ok.textContent = '✓ 已成功為 ' + email + ' 開啟優惠通知！追蹤範圍：' + payload.providers.join('、') + '。一旦偵測到限時減價、API 降價或新優惠碼，我們會馬上通知你。';
+    const dispProvs = payload.providers.map(p => t().alertChipProviders[p] || p).join(state.lang === 'en' ? ', ' : '、');
+    ok.textContent = t().alertSuccess(email, dispProvs);
   });
 
   // B2B modal controls
@@ -1426,33 +2042,109 @@ function bindEvents() {
   document.getElementById('b2b-form').addEventListener('submit', async e => {
     e.preventDefault();
     const form = e.target;
+    const errEl = document.getElementById('b2b-error');
+    const submitBtn = form.querySelector('button[type="submit"]');
+    const origBtnText = submitBtn ? submitBtn.textContent : '';
+    if (errEl) { errEl.style.display = 'none'; errEl.textContent = ''; }
+
+    const complianceChecked = Array.from(document.querySelectorAll('#b2b-compliance input:checked')).map(el => el.value);
+    const interest = document.getElementById('b2b-interest').value.trim();
     const payload = {
       company: document.getElementById('b2b-company').value.trim(),
       contact: document.getElementById('b2b-contact').value.trim(),
       email: document.getElementById('b2b-email').value.trim(),
       seats: document.getElementById('b2b-seats').value,
-      interest: document.getElementById('b2b-interest').value.trim(),
-      notes: document.getElementById('b2b-notes').value.trim()
+      interest,
+      monthlyUsage: (document.getElementById('b2b-usage') || {}).value || '',
+      workflow: (document.getElementById('b2b-workflow') || {}).value || '',
+      compliance: complianceChecked.join(', '),
+      budgetRange: (document.getElementById('b2b-budget') || {}).value || '',
+      contactTime: (document.getElementById('b2b-contact-time') || {}).value || '',
+      partnerConsent: Boolean((document.getElementById('b2b-partner-consent') || {}).checked) ? 'true' : 'false',
+      privacyConsent: true,
+      sourcePage: window.location.pathname || '/',
+      recommendedPlan: lastB2bRecommendedPlan || interest,
+      utm_source: utmParams.utm_source || '',
+      utm_medium: utmParams.utm_medium || '',
+      utm_campaign: utmParams.utm_campaign || '',
+      utm_content: utmParams.utm_content || '',
+      notes: document.getElementById('b2b-notes').value.trim(),
+      lang: state.lang
     };
 
-    if (SITE_META.b2bFormEndpoint) {
-      try {
-        await fetch(SITE_META.b2bFormEndpoint, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify(payload)
-        });
-      } catch (_) {}
+    const endpoint = SITE_META.b2bFormEndpoint || (getApiBase() + '/api/b2b');
+    if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = t().formSubmitting; }
+    let succeeded = false;
+    try {
+      const res = await fetchWithTimeout(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(payload)
+      }, 10000);
+      let json = null;
+      try { json = await res.json(); } catch (_) {}
+      if (!res.ok || !json || json.ok !== true) {
+        if (errEl) {
+          errEl.textContent = t().b2bErrServer(json && json.error);
+          errEl.style.display = 'block';
+        }
+      } else {
+        succeeded = true;
+      }
+    } catch (_) {
+      if (errEl) {
+        errEl.textContent = t().b2bErrNet;
+        errEl.style.display = 'block';
+      }
+    } finally {
+      if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = origBtnText; }
     }
+
+    if (!succeeded) return;
+
+    trackEvent('submit_business_quote', {
+      planId: payload.recommendedPlan,
+      metadata: { seats: payload.seats, budget: payload.budgetRange, partnerConsent: payload.partnerConsent }
+    });
 
     form.style.display = 'none';
     const ok = document.getElementById('b2b-success');
     ok.style.display = 'block';
-    ok.textContent = '✓ 已收到「' + payload.company + '」的企業 AI 採購查詢！我們將於 1 個工作天內電郵至 ' + payload.email + ' 提供香港合規報價建議。';
+    ok.textContent = t().b2bSuccess(payload.company, payload.email);
   });
 
+  // Calculator bindings
   ['in-reqs', 'in-input', 'in-output', 'in-cache'].forEach(id => {
-    document.getElementById(id).addEventListener('input', updateCalculator);
+    const el = document.getElementById(id);
+    if (el) el.addEventListener('input', () => updateCalculator(true));
+  });
+  const ioRatioEl = document.getElementById('in-io-ratio');
+  if (ioRatioEl) {
+    ioRatioEl.addEventListener('input', () => {
+      const inEl = document.getElementById('in-input');
+      const outEl = document.getElementById('in-output');
+      const total = Math.max(400, Number(inEl.value) + Number(outEl.value));
+      const r = Number(ioRatioEl.value) / 100;
+      const newOut = Math.max(100, Math.min(6000, Math.round((total * r) / 100) * 100));
+      const newIn = Math.max(200, Math.min(30000, Math.round((total - newOut) / 200) * 200));
+      inEl.value = String(newIn);
+      outEl.value = String(newOut);
+      updateCalculator(true);
+    });
+  }
+  ['extra-image', 'extra-audio', 'extra-tools', 'extra-embed'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener('change', () => updateCalculator(true));
+  });
+  const budgetCapEl = document.getElementById('in-budget-cap');
+  if (budgetCapEl) budgetCapEl.addEventListener('input', () => updateCalculator(false));
+
+  document.querySelectorAll('#calc-scenario .calc-scenario-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      calcScenario = btn.dataset.sc || 'mid';
+      document.querySelectorAll('#calc-scenario .calc-scenario-btn').forEach(b => b.classList.toggle('active', b === btn));
+      updateCalculator(true);
+    });
   });
 
   const PRESETS = {
@@ -1471,35 +2163,48 @@ function bindEvents() {
       document.getElementById('in-cache').value = p.cache;
       document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
       document.getElementById(pid).classList.add('active');
-      updateCalculator();
+      updateCalculator(true);
     });
   });
 }
 
-async function init() {
-  bindEvents();
+async function loadData() {
   try {
-    const res = await fetch('./data.json', { cache: 'no-cache' });
+    const res = await fetchWithTimeout('./data.json', { cache: 'no-cache' }, 8000);
     if (!res.ok) throw new Error('HTTP ' + res.status);
     const data = await res.json();
     SITE_META = data.meta || {};
+    PROVIDER_META = data.providerMeta || {};
     FX_HKD = SITE_META.fxHkd || 7.80;
     PLANS = data.plans || [];
     API_MODELS = data.apiModels || [];
+    API_CHANNELS = data.apiChannels || [];
     ACTIVE_PROMOS = data.activePromos || [];
     PLAN_USECASE_TAGS = {};
     PLANS.forEach(p => { PLAN_USECASE_TAGS[p.id] = p.usecaseTags || ['office']; });
-    const badge = document.getElementById('hero-updated');
-    if (badge && SITE_META.lastUpdated) {
-      badge.textContent = '最後核實日期：' + SITE_META.lastUpdated + ' · 匯率 1 USD ≈ HK$' + FX_HKD.toFixed(2);
-    }
     updateTelegramLinks();
     applyStateFromUrl();
+    const badge = document.getElementById('hero-updated');
+    if (badge && SITE_META.lastUpdated) {
+      badge.textContent = t().heroUpdated(SITE_META.lastUpdated, FX_HKD);
+    }
     refreshAll();
     fetchChangelog();
     fetchHkReports();
   } catch (err) {
-    document.getElementById('plans-list').textContent = '無法載入 data.json（如在本地預覽，請用靜態伺服器開啟或部署至 Cloudflare Pages / Vercel）。';
+    applyStateFromUrl();
+    showLoadErrorBanner();
+  }
+}
+
+function init() {
+  captureUtmParams();
+  bindEvents();
+  loadData();
+  if (navigator.doNotTrack !== '1') {
+    let referrerHost = '';
+    try { if (document.referrer) referrerHost = new URL(document.referrer).hostname; } catch (_) {}
+    trackEvent('page_view', { metadata: { referrerHost } });
   }
 }
 
