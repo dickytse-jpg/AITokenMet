@@ -11,9 +11,10 @@
     "operator": "AITokenMet (SolveFC Consult)",
     "eventEndpoint": "https://aitokenmet-api.tokenhero-api.workers.dev/api/event",
     "benchmarkMeta": {
-      "lastRun": null,
-      "colo": null,
-      "mode": "reference"
+      "lastRun": "2026-12-24",
+      "colo": "IAD",
+      "mode": "worker-edge",
+      "streamingMeasured": 0
     }
   },
   "plans": [
@@ -1109,8 +1110,9 @@
       "tps": "120–180 tok/s",
       "batchDiscount": "離峰 5 折",
       "invoiceSupport": "官方帳單 / 代理可議",
-      "hkLatency": "35–70 ms",
-      "verifiedAt": "2026-12-24"
+      "hkLatency": "346 ms",
+      "verifiedAt": "2026-12-24",
+      "benchmarkDate": "2026-12-24"
     },
     {
       "provider": "Qwen",
@@ -1132,8 +1134,9 @@
       "tps": "120–180 tok/s",
       "batchDiscount": "Batch 5 折",
       "invoiceSupport": "支援香港企業帳單",
-      "hkLatency": "20–45 ms",
-      "verifiedAt": "2026-12-24"
+      "hkLatency": "738 ms",
+      "verifiedAt": "2026-12-24",
+      "benchmarkDate": "2026-12-24"
     },
     {
       "provider": "豆包",
@@ -1155,8 +1158,9 @@
       "tps": "120–180 tok/s",
       "batchDiscount": "Batch 5 折",
       "invoiceSupport": "支援國際/企業帳單",
-      "hkLatency": "30–60 ms",
-      "verifiedAt": "2026-12-24"
+      "hkLatency": "740 ms",
+      "verifiedAt": "2026-12-24",
+      "benchmarkDate": "2026-12-24"
     },
     {
       "provider": "OpenAI",
@@ -1224,8 +1228,9 @@
       "tps": "75–110 tok/s",
       "batchDiscount": "Batch 5 折",
       "invoiceSupport": "支援國際/企業帳單",
-      "hkLatency": "30–60 ms",
-      "verifiedAt": "2026-12-24"
+      "hkLatency": "740 ms",
+      "verifiedAt": "2026-12-24",
+      "benchmarkDate": "2026-12-24"
     },
     {
       "provider": "Google",
@@ -1270,8 +1275,9 @@
       "tps": "55–85 tok/s",
       "batchDiscount": "Batch 6 折",
       "invoiceSupport": "官方美元帳單",
-      "hkLatency": "45–90 ms",
-      "verifiedAt": "2026-12-24"
+      "hkLatency": "244 ms",
+      "verifiedAt": "2026-12-24",
+      "benchmarkDate": "2026-12-24"
     },
     {
       "provider": "Qwen",
@@ -1293,8 +1299,9 @@
       "tps": "80–120 tok/s",
       "batchDiscount": "Batch 5 折",
       "invoiceSupport": "支援香港企業帳單",
-      "hkLatency": "20–45 ms",
-      "verifiedAt": "2026-12-24"
+      "hkLatency": "738 ms",
+      "verifiedAt": "2026-12-24",
+      "benchmarkDate": "2026-12-24"
     },
     {
       "provider": "Kimi",
@@ -1316,8 +1323,9 @@
       "tps": "55–85 tok/s",
       "batchDiscount": "Batch 6 折",
       "invoiceSupport": "官方美元帳單",
-      "hkLatency": "45–90 ms",
-      "verifiedAt": "2026-12-24"
+      "hkLatency": "244 ms",
+      "verifiedAt": "2026-12-24",
+      "benchmarkDate": "2026-12-24"
     },
     {
       "provider": "OpenAI",
@@ -1852,7 +1860,7 @@
       "hkAccess": "香港免 VPN 直連 · 可選香港／新加坡節點",
       "billing": "按量計費 / 預付資源包（支援港幣／美元）",
       "invoice": "支援阿里雲香港官方發票",
-      "latency": "20–45 ms (HK Local)",
+      "latency": "738 ms (IAD)",
       "bestFor": "重視低延遲中文表現及香港區域節點的中小企",
       "buyUrl": "https://www.alibabacloud.com/product/model-studio",
       "affiliateUrl": "",
@@ -1864,7 +1872,8 @@
         "invoice": "Alibaba Cloud HK official invoice",
         "bestFor": "SMEs needing low-latency Chinese models & HK node residency"
       },
-      "verifiedAt": "2026-12-24"
+      "verifiedAt": "2026-12-24",
+      "benchmarkDate": "2026-12-24"
     },
     {
       "id": "ch-byteplus",
@@ -1873,7 +1882,7 @@
       "hkAccess": "香港免 VPN 可直接呼叫國際版 API",
       "billing": "USD 按量計費（高併發 Batch 5 折）",
       "invoice": "支援 BytePlus 國際企業帳單",
-      "latency": "30–60 ms (SG/HK)",
+      "latency": "740 ms (IAD)",
       "bestFor": "客服機器人、電商文案與高併發中文摘要團隊",
       "buyUrl": "https://www.byteplus.com/en/product/modelark",
       "affiliateUrl": "",
@@ -1885,7 +1894,8 @@
         "invoice": "BytePlus international enterprise invoice",
         "bestFor": "High-volume Chinese chat, copywriting & ecommerce apps"
       },
-      "verifiedAt": "2026-12-24"
+      "verifiedAt": "2026-12-24",
+      "benchmarkDate": "2026-12-24"
     },
     {
       "id": "ch-openrouter",
@@ -1894,7 +1904,7 @@
       "hkAccess": "香港免 VPN 可連線（部分原廠條款仍需自行核對）",
       "billing": "預付儲值 USD（信用卡／企業轉帳）",
       "invoice": "支援標準電子收據（Receipts）",
-      "latency": "90–180 ms (US/EU)",
+      "latency": "16 ms (IAD)",
       "bestFor": "個人開發者及 PoC 團隊快速切換測試多個模型",
       "buyUrl": "https://openrouter.ai/",
       "affiliateUrl": "",
@@ -1906,7 +1916,8 @@
         "invoice": "Standard electronic receipts",
         "bestFor": "Indie devs & PoC teams rapidly benchmarking models"
       },
-      "verifiedAt": "2026-12-24"
+      "verifiedAt": "2026-12-24",
+      "benchmarkDate": "2026-12-24"
     },
     {
       "id": "ch-together",
@@ -1915,7 +1926,7 @@
       "hkAccess": "香港免 VPN 可用（美國／歐洲託管節點）",
       "billing": "USD 按量計費（支援 Serverless & Dedicated）",
       "invoice": "支援電子帳單／企業 DPA",
-      "latency": "120–210 ms (US)",
+      "latency": "103 ms (IAD)",
       "bestFor": "想避開內地資料落地、又想用 DeepSeek/Qwen 的開發者",
       "buyUrl": "https://www.together.ai/",
       "affiliateUrl": "",
@@ -1927,7 +1938,8 @@
         "invoice": "Electronic billing & enterprise DPA",
         "bestFor": "Teams running DeepSeek/Qwen outside Mainland China"
       },
-      "verifiedAt": "2026-12-24"
+      "verifiedAt": "2026-12-24",
+      "benchmarkDate": "2026-12-24"
     },
     {
       "id": "ch-fireworks",
@@ -1936,7 +1948,7 @@
       "hkAccess": "香港免 VPN 可用（美國託管，零留存選項）",
       "billing": "USD 按量計費（按 Token 或按 GPU 秒）",
       "invoice": "支援企業帳單與 SOC2 合規",
-      "latency": "110–190 ms (US)",
+      "latency": "35 ms (IAD)",
       "bestFor": "對 TTFT 首字延遲及高吞吐有極致要求的產品",
       "buyUrl": "https://fireworks.ai/",
       "affiliateUrl": "",
@@ -1948,7 +1960,8 @@
         "invoice": "Enterprise billing & SOC2 compliance",
         "bestFor": "Low-TTFT, high-throughput production AI products"
       },
-      "verifiedAt": "2026-12-24"
+      "verifiedAt": "2026-12-24",
+      "benchmarkDate": "2026-12-24"
     },
     {
       "id": "ch-siliconflow",
@@ -1957,7 +1970,7 @@
       "hkAccess": "香港免 VPN 可用（新戶常見免費試用額度）",
       "billing": "USD / 預付儲值按量計費",
       "invoice": "支援電子帳單",
-      "latency": "40–90 ms (APAC)",
+      "latency": "42 ms (IAD)",
       "bestFor": "追求極致平價與免費測試額度之個人開發者",
       "buyUrl": "https://siliconflow.com/",
       "affiliateUrl": "",
@@ -1969,7 +1982,8 @@
         "invoice": "Electronic receipts",
         "bestFor": "Budget-focused indie devs seeking fast APAC inference"
       },
-      "verifiedAt": "2026-12-24"
+      "verifiedAt": "2026-12-24",
+      "benchmarkDate": "2026-12-24"
     }
   ]
 }
