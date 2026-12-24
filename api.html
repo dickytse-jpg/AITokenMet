@@ -54,7 +54,7 @@
       <a class="subnav-pill" href="./verify.html">我們如何核實</a>
     </nav>
   <section class="guide-hero">
-    <div class="hero-badge">最後核實：2026-12-24 · API 按量計費專頁</div>
+    <div class="hero-badge"><!-- SYNC:API_VERIFIED:START -->最後核實：2026-12-24 · API 按量計費專頁<!-- SYNC:API_VERIFIED:END --></div>
     <h1>2026 AI API Token 價目表與香港區域比較</h1>
     <p>API 計費按實際 Input、Output、Cached Input 及 Batch 折扣計算，與固定月費訂閱完全不同。紅色列代表官方 Developer API 不支援香港直連（建議改經 Azure OpenAI、Vertex AI 或阿里雲香港節點）。</p>
     <div class="guide-cta-bar">
@@ -68,7 +68,7 @@
     <div class="table-wrap">
       <table>
         <thead><tr><th>合規購買渠道</th><th>涵蓋主力模型</th><th>香港存取狀態</th><th>結算 / 發票支援</th><th>參考延遲</th><th>最適合</th><th>立即開通</th></tr></thead>
-        <tbody><tr>
+        <tbody><!-- SYNC:API_CHANNELS:START --><tr>
     <td style="font-weight:700;">Microsoft Azure OpenAI</td>
     <td>GPT-6.3 Astra · GPT-6.2 Sol · GPT-6 Luna · Embeddings</td>
     <td>香港企業全面支援（需審批／企業帳單）</td>
@@ -148,7 +148,7 @@
     <td>40–90 ms (APAC)</td>
     <td>追求極致平價與免費測試額度之個人開發者</td>
     <td><a class="btn-official-primary" style="padding:5px 10px;font-size:11.5px;white-space:nowrap;" href="https://aitokenmet-api.tokenhero-api.workers.dev/go/ch-siliconflow?pos=channel_matrix" target="_blank" rel="noopener noreferrer">開通 API / 買 Token →</a></td>
-  </tr></tbody>
+  </tr><!-- SYNC:API_CHANNELS:END --></tbody>
       </table>
     </div>
   </section>
@@ -157,7 +157,7 @@
     <div class="table-wrap">
       <table>
         <thead><tr><th>供應商</th><th>模型名稱</th><th>香港狀態 / 推薦合規渠道</th><th>延遲 / 速度</th><th>Input / 1M</th><th>Output / 1M</th><th>Cached / Batch</th><th>發票 / 特色</th><th>開通 API</th></tr></thead>
-        <tbody><tr>
+        <tbody><!-- SYNC:API_MODELS:START --><tr>
     <td>DeepSeek</td>
     <td style="font-weight:700;">DeepSeek V4 / V4.1 Flash</td>
     <td><div class="api-hk-inline"><span class="badge badge-hk-ok">✓ 香港免 VPN 可用</span><span class="api-hk-meta">DeepSeek 官方 / SiliconFlow</span></div></td>
@@ -343,7 +343,7 @@
     <td class="num">HK$6.2400<br><span style="font-size:10.5px;">Batch 5 折</span></td>
     <td>AWS / GCP 企業帳單 · Anthropic 頂級旗艦，2026年11月由 $10/$50 降價</td>
     <td><a class="btn-official-primary" style="padding:5px 8px;font-size:11px;white-space:nowrap;" href="https://aitokenmet-api.tokenhero-api.workers.dev/go/api-claude-fable-5-2?pos=api_table" target="_blank" rel="noopener noreferrer">開通 API →</a></td>
-  </tr></tbody>
+  </tr><!-- SYNC:API_MODELS:END --></tbody>
       </table>
     </div>
     <div class="guide-callout">提示：善用 Prompt Caching 可減省 80%–98% Input 成本；非即時任務改用 Batch API 一般可再享 50% 折扣。</div>
