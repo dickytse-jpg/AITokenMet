@@ -1251,6 +1251,29 @@
       "verifiedAt": "2026-12-24"
     },
     {
+      "provider": "Google",
+      "model": "Gemini Transcribe 1",
+      "hkAvailable": false,
+      "hkNote": "AI Studio 不支援香港（需 Vertex AI）",
+      "tier": "語音轉錄專用",
+      "input": 1.25,
+      "output": 7.5,
+      "cached": 0,
+      "color": "#2563EB",
+      "note": "2026年12月新推：音訊輸入 $1.25 / 文字輸出 $7.50（約 $0.0032/分鐘），較前代降價 37%",
+      "id": "api-gemini-transcribe-1",
+      "buyUrl": "https://cloud.google.com/vertex-ai",
+      "affiliateUrl": "",
+      "partnerChannel": "Google Cloud Vertex AI",
+      "promoCode": "",
+      "ttft": "0.4–0.9s",
+      "tps": "串流／非同步轉錄",
+      "batchDiscount": "Batch 5 折",
+      "invoiceSupport": "GCP 香港/星洲 Invoice",
+      "hkLatency": "45–90 ms",
+      "verifiedAt": "2026-12-24"
+    },
+    {
       "provider": "Kimi",
       "model": "Kimi K2.7 Code",
       "hkAvailable": true,
@@ -1516,6 +1539,15 @@
       "tag": "API 限時半價",
       "title": "Gemini 3.8 Flash API $0.75/$3.75（2027年起調整至 $1.50/$7.50）",
       "expires": "2026-12-31",
+      "type": "api"
+    },
+    {
+      "id": "promo-byteplus-seedance-2027",
+      "provider": "豆包",
+      "targetId": "ch-byteplus",
+      "tag": "API 限時 8 折",
+      "title": "BytePlus Dreamina-Seedance-2.6-flash 影片生成 API 全解像度 8 折（個人至 1/14，企業至 1/31）",
+      "expires": "2027-01-31",
       "type": "api"
     },
     {

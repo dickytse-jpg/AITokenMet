@@ -684,11 +684,12 @@
   const API_MODELS_EN = {
     'DeepSeek V4 / V4.1 Flash': { hkNote: 'VPN-free in HK', tier: 'Best Value', note: 'Up to 98% cache-hit discount; cheapest frontier API' },
     'Qwen3.8-Flash': { hkNote: 'VPN-free in HK (Alibaba Cloud HK/SG)', tier: 'Fast & Light', note: 'Flat 1M context pricing with HK & Singapore nodes' },
-    'Doubao Seed 2.0 Lite': { hkNote: 'Available in HK (BytePlus / Volcano)', tier: 'Fast & Light', note: 'Great value for classification, summaries & Chinese support' },
+    'Doubao Seed 2.0 Lite': { hkNote: 'Available in HK (BytePlus / Volcano)', tier: 'Fast & Light', note: 'Official BytePlus USD rate (≤128K; >128K $0.50/$4.00); Seed 2.0 Mini from $0.10/$0.40' },
     'GPT-6 Luna': { hkNote: 'Blocked in HK (Azure OpenAI req.)', tier: 'Fast & Light', note: 'Built for high-concurrency triage, summaries & live chat' },
     'Gemini 2.5 Flash-Lite': { hkNote: 'AI Studio blocked (Vertex AI req.)', tier: 'Fast & Light', note: 'Ultra-low-cost batching; 50% off via Batch API' },
-    'Doubao Seed 2.0 Pro / Code': { hkNote: 'Available in HK (BytePlus / Volcano)', tier: 'All-Rounder', note: 'Strong Chinese writing & coding; 50% off Batch API' },
+    'Doubao Seed 2.0 Pro / Code': { hkNote: 'Available in HK (BytePlus / Volcano)', tier: 'All-Rounder', note: 'Official BytePlus USD rate (≤128K; >128K $1.00/$6.00); 50% off Batch / Flex' },
     'Gemini 3.8 Flash': { hkNote: 'AI Studio blocked (Vertex AI req.)', tier: 'Mid-High Workhorse', note: 'Year-end 2026 promo rate (resets to $1.50/$7.50 in 2027)' },
+    'Gemini Transcribe 1': { hkNote: 'AI Studio blocked (Vertex AI req.)', tier: 'Audio Transcription', note: 'New Dec 2026 audio-to-text API ($1.25 audio in / $7.50 text out; ~37% cheaper than 3.5)' },
     'Kimi K2.7 Code': { hkNote: 'VPN-free in HK (api.moonshot.ai)', tier: 'Coding Specialist', note: '256K context coding endpoint; 40% off Batch API' },
     'Qwen4-Max': { hkNote: 'VPN-free in HK (Alibaba Cloud HK/SG)', tier: 'Flagship Workhorse', note: 'Flat 1M context pricing; cache hits down to $0.075/M' },
     'Kimi K3.1 Pro': { hkNote: 'VPN-free in HK (api.moonshot.ai)', tier: 'Open-Weight Flagship', note: '1M context deep-thinking flagship, billed in USD' },
@@ -707,6 +708,7 @@
     'promo-grok-ultra-2027': { tag: '20% OFF Ending', title: 'X Subscription Ultra (Grok 50x): 20% off first 3 mos at HK$1,240/mo (reg. HK$1,550)', expires: '2026-12-31' },
     'promo-m365-2026': { tag: 'Year-End Deal', title: 'Microsoft 365 Copilot Business annual promo US$18/seat (reg. $21)', expires: '2026-12-31' },
     'promo-gemini-flash-2026': { tag: '50% Off API', title: 'Gemini 3.8 Flash API $0.75/$3.75 (adjusts to $1.50/$7.50 in 2027)', expires: '2026-12-31' },
+    'promo-byteplus-seedance-2027': { tag: '20% Off Video API', title: 'BytePlus Dreamina-Seedance-2.6-flash: 20% off all resolutions (Indiv. Jan 14 / Ent. Jan 31)', expires: '2027-01-31' },
     'promo-workbuddy-first': { tag: 'New User Deal', title: 'WorkBuddy Pro first month US$7 (reg. $10; annual from $8/mo)', expires: 'Limited Time' },
     'promo-perplexity-edu': { tag: '50% Student Off', title: 'Perplexity Education Pro: 50% off at US$10/mo for students & educators', expires: 'Ongoing' }
   };

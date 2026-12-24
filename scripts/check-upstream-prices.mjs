@@ -97,6 +97,7 @@ const MODEL_MATCH_PATTERNS = {
   'api-kimi-k3-1-pro': [/moonshotai\/kimi-k3\.1-pro$/i, /kimi-k3\.1-pro/i],
   'api-gemini-2-5-flash-lite': [/gemini-2\.5-flash-lite$/i],
   'api-gemini-3-8-flash': [/gemini-3\.8-flash$/i],
+  'api-gemini-transcribe-1': [/gemini-transcribe-1$/i],
   'api-gemini-3-1-pro': [/gemini-3\.1-pro$/i],
   'api-gemini-4-carbon': [/gemini-4-carbon$/i],
   'api-claude-sonnet-5-6': [/claude-sonnet-5\.6$/i, /claude-sonnet-5-6/i],
