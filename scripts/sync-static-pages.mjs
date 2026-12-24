@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
-const API_BASE = 'https://aitokenmet-api.tokenhero-api.workers.dev';
+const API_BASE = 'https://api.aitokenmet.com';
 const checkOnly = process.argv.includes('--check');
 
 const data = JSON.parse(fs.readFileSync(path.join(ROOT, 'data.json'), 'utf8'));

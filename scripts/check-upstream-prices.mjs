@@ -23,7 +23,7 @@ const baseline = fs.existsSync(BASELINE_PATH)
   ? JSON.parse(fs.readFileSync(BASELINE_PATH, 'utf8'))
   : { updatedAt: null, hkPages: {} };
 
-const BROWSER_UA = 'Mozilla/5.0 (compatible; AITokenMetPriceWatch/1.0; +https://dickytse-jpg.github.io/AITokenMet/)';
+const BROWSER_UA = 'Mozilla/5.0 (compatible; AITokenMetPriceWatch/1.0; +https://aitokenmet.com/)';
 
 async function fetchJson(url, timeoutMs = 10000) {
   const res = await fetch(url, {

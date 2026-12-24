@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 const DATA_PATH = path.join(ROOT, 'data.json');
-const WORKER_PROBE_URL = 'https://aitokenmet-api.tokenhero-api.workers.dev/api/admin/hk-probe';
+const WORKER_PROBE_URL = 'https://api.aitokenmet.com/api/admin/hk-probe';
 
 const args = process.argv.slice(2);
 function getArg(name) {
