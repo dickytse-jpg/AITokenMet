@@ -708,6 +708,8 @@
     'promo-grok-ultra-2027': { tag: '20% OFF Ending', title: 'X Subscription Ultra (Grok 50x): 20% off first 3 mos at HK$1,240/mo (reg. HK$1,550)', expires: '2026-12-31' },
     'promo-m365-2026': { tag: 'Year-End Deal', title: 'Microsoft 365 Copilot Business annual promo US$18/seat (reg. $21)', expires: '2026-12-31' },
     'promo-gemini-flash-2026': { tag: '50% Off API', title: 'Gemini 3.8 Flash API $0.75/$3.75 (adjusts to $1.50/$7.50 in 2027)', expires: '2026-12-31' },
+    'promo-gemini-live-2026': { tag: '50% Off Live API', title: 'Google Gemini Live API / ER 2.0 year-end 50% off at $1.00/$5.00 (resets to $2.00/$10.00 in 2027)', expires: '2026-12-31' },
+    'promo-openai-ultrafast-2027': { tag: 'Ultrafast Deal', title: 'OpenAI GPT-6.2 Astra Ultrafast promo 3x multiplier through Feb 28, 2027 (6x from Mar 1)', expires: '2027-02-28' },
     'promo-byteplus-seedance-2027': { tag: '20% Off Video API', title: 'BytePlus Dreamina-Seedance-2.6-flash: 20% off all resolutions (Indiv. Jan 14 / Ent. Jan 31)', expires: '2027-01-31' },
     'promo-workbuddy-first': { tag: 'New User Deal', title: 'WorkBuddy Pro first month US$7 (reg. $10; annual from $8/mo)', expires: 'Limited Time' },
     'promo-perplexity-edu': { tag: '50% Student Off', title: 'Perplexity Education Pro: 50% off at US$10/mo for students & educators', expires: 'Ongoing' }

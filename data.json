@@ -1,13 +1,13 @@
 {
   "meta": {
     "siteName": "AITokenMet",
-    "lastUpdated": "2026-12-24",
+    "lastUpdated": "2026-12-25",
     "fxHkd": 7.84,
     "b2bFormEndpoint": "https://api.aitokenmet.com/api/b2b",
     "contactEmail": "contact@aitokenmet.com",
     "alertFormEndpoint": "https://api.aitokenmet.com/api/subscribe",
     "telegramChannelUrl": "https://t.me/AITokenMetHK",
-    "dataVersion": "2026.12.24",
+    "dataVersion": "2026.12.25",
     "operator": "AITokenMet (SolveFC Consultancy Limited)",
     "eventEndpoint": "https://api.aitokenmet.com/api/event",
     "benchmarkMeta": {
@@ -1542,6 +1542,24 @@
       "type": "api"
     },
     {
+      "id": "promo-gemini-live-2026",
+      "provider": "Google",
+      "targetId": "api-gemini-3-8-flash",
+      "tag": "Live API 半價",
+      "title": "Google Gemini Live API / ER 2.0 年底限時半價 $1.00/$5.00（2027年起回復 $2.00/$10.00）",
+      "expires": "2026-12-31",
+      "type": "api"
+    },
+    {
+      "id": "promo-openai-ultrafast-2027",
+      "provider": "OpenAI",
+      "targetId": "api-gpt-6-2-6-1-sol",
+      "tag": "加速費率優惠",
+      "title": "OpenAI GPT-6.2 Astra Ultrafast 加速模式限時 3x 費率（2027年3月起回復 6x）",
+      "expires": "2027-02-28",
+      "type": "api"
+    },
+    {
       "id": "promo-byteplus-seedance-2027",
       "provider": "豆包",
       "targetId": "ch-byteplus",
@@ -1595,7 +1613,7 @@
     "Anthropic": {
       "officialPricingUrl": "https://www.anthropic.com/pricing",
       "hkSupportUrl": "https://docs.anthropic.com/en/api/supported-regions",
-      "verifiedDate": "2026-12-24",
+      "verifiedDate": "2026-12-25",
       "hkScope": {
         "signup": "blocked",
         "payment": "blocked",

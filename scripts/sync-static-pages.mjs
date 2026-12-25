@@ -107,7 +107,7 @@ function buildFullApiRows() {
 }
 
 function buildPromoFallback() {
-  return (data.activePromos || []).slice(0, 4).map((pr) => {
+  return (data.activePromos || []).map((pr) => {
     const pm = data.providerMeta?.[pr.provider] || {};
     const targetPlan = (data.plans || []).find((pl) => pl.id === pr.targetId);
     const goHref = targetPlan
