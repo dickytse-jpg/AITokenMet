@@ -1016,12 +1016,12 @@
       "provider": "xAI / X",
       "color": "#0F172A",
       "name": "X Subscription Super (Grok 15x)",
-      "monthlyUSD": 70,
-      "annualUSD": null,
+      "monthlyUSD": 100,
+      "annualUSD": 83.33,
       "rating": 4.7,
-      "badge": "年底 7 折至 12/31",
-      "badgeType": "hot",
-      "perk": "Start 2027 優惠：首 3 個月 7 折 HK$546/月（原價 HK$780）· 15x Plus 額度",
+      "badge": "15x 重度額度",
+      "badgeType": "navy",
+      "perk": "月繳 US$100（約 HK$784/月）· 年繳 US$1,000（約 83 折）· 15x Plus 額度",
       "categories": [
         "power",
         "coding",
@@ -1029,14 +1029,14 @@
       ],
       "models": "最新 Grok 全系列 + Cloud Agents + Grok Build / API",
       "limits": "15x Plus 額度 · 繁忙時段優先權",
-      "extras": "首 3 個月慳 HK$702（至 2026-12-31 止）+ 更快生成速度",
+      "extras": "年繳慳 2 個月費（US$1,000/年）+ 更快生成與搶先體驗",
       "bestFor": "重度使用 Grok Build 寫 Code、Cloud Agents 自動化及高頻研究用戶",
       "pros": [
-        "2026年12月31日前訂閱享首 3 個月 30% off（HK$546/月，之後回復 HK$780/月）",
-        "香港免 VPN 直連，15x Plus 額度並享繁忙時段優先存取"
+        "香港免 VPN 直連，15x Plus 共用額度池並享繁忙時段優先存取",
+        "年繳 US$1,000（約 US$83.33/月），比月繳慳約 17%"
       ],
       "cons": [
-        "優惠期僅限首 3 個月（第 4 個月起按 HK$780/月續費）",
+        "月費較高（US$100/月），適合重度 Grok Build 與 Cloud Agents 用戶",
         "Grok Build 內的第三方模型不包含在內"
       ],
       "affiliateUrl": "",
@@ -1047,19 +1047,19 @@
         "office"
       ],
       "officialUrl": "https://x.ai/grok",
-      "verifiedAt": "2026-12-24"
+      "verifiedAt": "2026-12-25"
     },
     {
       "id": "x-ultra",
       "provider": "xAI / X",
       "color": "#0F172A",
       "name": "X Subscription Ultra (Grok 50x)",
-      "monthlyUSD": 158.97,
-      "annualUSD": null,
+      "monthlyUSD": 200,
+      "annualUSD": 166.67,
       "rating": 4.6,
-      "badge": "年底 8 折至 12/31",
-      "badgeType": "hot",
-      "perk": "Start 2027 優惠：首 3 個月 8 折 HK$1,240/月（原價 HK$1,550）· 50x Plus 額度",
+      "badge": "50x 旗艦額度",
+      "badgeType": "navy",
+      "perk": "月繳 US$200（約 HK$1,568/月）· 年繳 US$2,000（約 83 折）· 50x Plus 額度",
       "categories": [
         "power",
         "coding",
@@ -1067,14 +1067,14 @@
       ],
       "models": "最強 Grok Chat 模型 + 所有新產品與模型最早搶先體驗",
       "limits": "50x Plus 額度 · 最快回應與生成速度",
-      "extras": "首 3 個月慳 HK$930（至 2026-12-31 止）+ 最優先新功能權限",
+      "extras": "年繳慳 2 個月費（US$2,000/年）+ 最高優先權與無廣告體驗",
       "bestFor": "極重度開發者、AI 自動化團隊及需要 50x 超高額度的專業用戶",
       "pros": [
-        "2026年12月31日前訂閱享首 3 個月 20% off（HK$1,240/月，之後回復 HK$1,550/月）",
-        "50x Plus 超高額度及所有新模型最早存取權，香港免 VPN 直連"
+        "50x Plus 超高額度及所有新模型最早存取權，香港免 VPN 直連",
+        "年繳 US$2,000（約 US$166.67/月），比月繳慳約 17%"
       ],
       "cons": [
-        "第 4 個月起回復 HK$1,550/月正價",
+        "定價達 US$200/月（約 HK$1,568/月），僅適合極高頻團隊或專業開發者",
         "Grok Build 內的第三方模型不包含在內"
       ],
       "affiliateUrl": "",
@@ -1085,7 +1085,7 @@
         "office"
       ],
       "officialUrl": "https://x.ai/grok",
-      "verifiedAt": "2026-12-24"
+      "verifiedAt": "2026-12-25"
     }
   ],
   "apiModels": [
@@ -1505,24 +1505,6 @@
     }
   ],
   "activePromos": [
-    {
-      "id": "promo-grok-super-2027",
-      "provider": "xAI / X",
-      "targetId": "x-super",
-      "tag": "30% OFF 倒數",
-      "title": "X Subscription Super (Grok 15x) 首 3 個月 7 折 HK$546/月（原價 HK$780）",
-      "expires": "2026-12-31",
-      "type": "subscription"
-    },
-    {
-      "id": "promo-grok-ultra-2027",
-      "provider": "xAI / X",
-      "targetId": "x-ultra",
-      "tag": "20% OFF 倒數",
-      "title": "X Subscription Ultra (Grok 50x) 首 3 個月 8 折 HK$1,240/月（原價 HK$1,550）",
-      "expires": "2026-12-31",
-      "type": "subscription"
-    },
     {
       "id": "promo-m365-2026",
       "provider": "Microsoft",

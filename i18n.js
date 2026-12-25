@@ -646,35 +646,35 @@
     },
     'x-super': {
       name: 'X Subscription Super (Grok 15x)',
-      badge: '30% Off Until 12/31',
-      perk: 'Start 2027 promo: 30% off first 3 mos HK$546/mo (reg. HK$780) · 15x Plus quota',
+      badge: '15x Heavy Quota',
+      perk: 'US$100/mo (~HK$784) · Annual US$1,000 (~17% off) · 15x Plus quota',
       models: 'Full Grok lineup + Cloud Agents + Grok Build / API',
       limits: '15x Plus quota · Peak-hour priority',
-      extras: 'Save HK$702 over first 3 mos (ends 2026-12-31) + faster generation',
+      extras: 'Save 2 months on annual billing (US$1,000/yr) + faster generation & early access',
       bestFor: 'Heavy Grok Build coders, Cloud Agent automation, and high-frequency researchers',
       pros: [
-        '30% off first 3 months if subscribed before Dec 31, 2026 (HK$546/mo, then HK$780)',
-        'VPN-free in HK with 15x Plus quota and priority peak access'
+        'VPN-free in HK with 15x Plus shared quota pool and peak-hour priority',
+        'Annual plan at US$1,000/yr (~US$83.33/mo) saves ~17% vs monthly'
       ],
       cons: [
-        'Discount applies to first 3 months only (renews at HK$780/mo)',
+        'High monthly price (US$100/mo), suited to heavy Grok Build & Agent users',
         'Third-party models inside Grok Build are excluded'
       ]
     },
     'x-ultra': {
       name: 'X Subscription Ultra (Grok 50x)',
-      badge: '20% Off Until 12/31',
-      perk: 'Start 2027 promo: 20% off first 3 mos HK$1,240/mo (reg. HK$1,550) · 50x Plus quota',
+      badge: '50x Flagship Quota',
+      perk: 'US$200/mo (~HK$1,568) · Annual US$2,000 (~17% off) · 50x Plus quota',
       models: 'Strongest Grok Chat + earliest access to all new releases',
       limits: '50x Plus quota · Fastest response & generation speeds',
-      extras: 'Save HK$930 over first 3 mos (ends 2026-12-31) + earliest beta access',
+      extras: 'Save 2 months on annual billing (US$2,000/yr) + top priority & ad-free experience',
       bestFor: 'Extreme developers, AI automation teams, and users needing 50x capacity',
       pros: [
-        '20% off first 3 months before Dec 31, 2026 (HK$1,240/mo, then HK$1,550)',
-        'Massive 50x Plus quota with earliest model access, VPN-free in HK'
+        'Massive 50x Plus quota with earliest model access, VPN-free in HK',
+        'Annual plan at US$2,000/yr (~US$166.67/mo) saves ~17% vs monthly'
       ],
       cons: [
-        'Renews at HK$1,550/mo regular price from month 4',
+        'Premium US$200/mo (~HK$1,568/mo) tier aimed at extreme power users',
         'Third-party models inside Grok Build are excluded'
       ]
     }
@@ -704,8 +704,6 @@
 
   // Full English translations for all 6 active promos (keyed by promo.id)
   const PROMOS_EN = {
-    'promo-grok-super-2027': { tag: '30% OFF Ending', title: 'X Subscription Super (Grok 15x): 30% off first 3 mos at HK$546/mo (reg. HK$780)', expires: '2026-12-31' },
-    'promo-grok-ultra-2027': { tag: '20% OFF Ending', title: 'X Subscription Ultra (Grok 50x): 20% off first 3 mos at HK$1,240/mo (reg. HK$1,550)', expires: '2026-12-31' },
     'promo-m365-2026': { tag: 'Year-End Deal', title: 'Microsoft 365 Copilot Business annual promo US$18/seat (reg. $21)', expires: '2026-12-31' },
     'promo-gemini-flash-2026': { tag: '50% Off API', title: 'Gemini 3.8 Flash API $0.75/$3.75 (adjusts to $1.50/$7.50 in 2027)', expires: '2026-12-31' },
     'promo-gemini-live-2026': { tag: '50% Off Live API', title: 'Google Gemini Live API / ER 2.0 year-end 50% off at $1.00/$5.00 (resets to $2.00/$10.00 in 2027)', expires: '2026-12-31' },
