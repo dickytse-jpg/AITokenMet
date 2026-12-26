@@ -1,67 +1,67 @@
 {
-  "updatedAt": "2026-12-25T01:35:26.011Z",
+  "updatedAt": "2026-12-26T01:31:51.306Z",
   "hkPages": {
     "Anthropic": {
       "url": "https://docs.anthropic.com/en/api/supported-regions",
       "mentionsHongKong": false,
-      "hash": "cc2727a49839ebc049b11aced4f395603301d3149fd7493fceb54ac612ce72d3",
-      "checkedAt": "2026-12-25T01:35:26.513Z",
+      "hash": "88b3aa4b118030098753a2f18cdd794d1445fa01755a8016196d15945e7b9182",
+      "checkedAt": "2026-12-26T01:31:51.886Z",
       "status": "ok"
     },
     "Google": {
       "url": "https://ai.google.dev/gemini-api/docs/available-regions",
       "mentionsHongKong": false,
       "hash": "bbdf11592c98bf8969d422b9fecdc1d3da5ba513d7e288478d6f26b7ab244efb",
-      "checkedAt": "2026-12-25T01:35:26.905Z",
+      "checkedAt": "2026-12-26T01:31:52.300Z",
       "status": "ok"
     },
     "Microsoft": {
       "url": "https://learn.microsoft.com/en-us/copilot/microsoft-365/microsoft-365-copilot-requirements",
       "mentionsHongKong": false,
       "hash": "8d2f1135a770154ad849f3318a201c4544f35be09bd0ad4fe1be59209531db8c",
-      "checkedAt": "2026-12-25T01:35:27.467Z",
+      "checkedAt": "2026-12-26T01:31:52.930Z",
       "status": "ok"
     },
     "DeepSeek": {
       "url": "https://api-docs.deepseek.com/",
       "mentionsHongKong": false,
-      "hash": "2b3a6d8ad831ebc44801dfbe29f00a8ef35fae42b1066a215266d6cde377b61a",
-      "checkedAt": "2026-12-25T01:35:28.262Z",
+      "hash": "5b954fcc83571e37d1aedbdd5e2b1e6a9116e3e0cdfadb0ba288ec82e8d5f5ec",
+      "checkedAt": "2026-12-26T01:31:54.581Z",
       "status": "ok"
     },
     "Kimi": {
       "url": "https://platform.moonshot.ai/docs/overview",
       "mentionsHongKong": false,
-      "hash": "b9785300eb8f84e90b01a7de58003d698339e49915b5f22c4d69c11c25645ab5",
-      "checkedAt": "2026-12-25T01:35:29.834Z",
+      "hash": "7b2f7259f46f6711d8bd02dd64e0194542193c54147c528f672d7230fa227f51",
+      "checkedAt": "2026-12-26T01:31:56.126Z",
       "status": "ok"
     },
     "Qwen": {
       "url": "https://www.alibabacloud.com/help/en/model-studio/getting-started/regions",
       "mentionsHongKong": false,
       "hash": "d6492098871a087555ea2737c3c5d892b9f6c4f6a697a29b9629c7476a9e3421",
-      "checkedAt": "2026-12-25T01:35:31.452Z",
+      "checkedAt": "2026-12-26T01:31:57.772Z",
       "status": "ok"
     },
     "WorkBuddy": {
       "url": "https://www.workbuddy.ai/docs/workbuddy/pricing",
       "mentionsHongKong": false,
       "hash": "47e6d5c8ef7bf28ed334c5c6049ab5fe0148f2264e5bb21927ac359f2bb19def",
-      "checkedAt": "2026-12-25T01:35:32.634Z",
+      "checkedAt": "2026-12-26T01:31:58.369Z",
       "status": "ok"
     },
     "豆包": {
       "url": "https://docs.byteplus.com/en/docs/ModelArk/1099455",
       "mentionsHongKong": false,
       "hash": "c098f163ab7599cd9025f0d1dae1d2c346bf6e1ca4ab780ca78ba9578e0af040",
-      "checkedAt": "2026-12-25T01:35:33.951Z",
+      "checkedAt": "2026-12-26T01:31:59.481Z",
       "status": "ok"
     },
     "OpenAI": {
       "url": "https://platform.openai.com/docs/supported-countries",
       "mentionsHongKong": false,
       "hash": "546d6de96ff708da204f1e505972f53bcae8bf5045c6e484049e557778130d0b",
-      "checkedAt": "2026-12-25T01:35:26.184Z",
+      "checkedAt": "2026-12-26T01:31:51.542Z",
       "status": "ok"
     }
   }
