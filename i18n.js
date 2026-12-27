@@ -290,7 +290,7 @@
       name: 'Claude Pro',
       badge: 'Top Pick for Writing & Code',
       perk: 'US$200/yr (~US$17/mo) · Includes Claude Code',
-      models: 'Claude Opus 5.5 / Sonnet 5.6',
+      models: 'Claude Opus 5.6 / Sonnet 5.6',
       limits: '5-hour & weekly caps · Projects',
       extras: 'Claude Code + Research + Duet',
       bestFor: 'Professionals prioritizing natural writing quality and high-accuracy coding',
@@ -358,7 +358,7 @@
       name: 'Claude Max (5x)',
       badge: 'All-Day Claude Code',
       perk: 'Includes US$100/mo Claude Platform API credits',
-      models: 'Opus 5.5 + Sonnet 5.6 + Fable (50% cap)',
+      models: 'Opus 5.6 + Sonnet 5.6 + Fable (50% cap)',
       limits: '5x Pro 5-hour & weekly quotas',
       extras: 'US$100/mo API credits + peak-hour priority',
       bestFor: 'Engineers running Claude Code for extended daily refactoring sessions',
@@ -454,7 +454,7 @@
       name: 'Claude Team (Standard)',
       badge: 'Team Collaboration',
       perk: 'US$20/seat/mo annual · Mix with 5x Premium seats',
-      models: 'Opus 5.5 / Sonnet 5.6 + Claude Code',
+      models: 'Opus 5.6 / Sonnet 5.6 + Claude Code',
       limits: '1.25x Pro quota · 2–150 seats',
       extras: 'Shared team Projects + admin prepaid extra credits',
       bestFor: 'Engineering teams, law firms, advisors, and shared knowledge teams',
@@ -495,7 +495,7 @@
         'Year-end 2026 annual promo drops to US$18/seat/mo (~HK$140)'
       ],
       cons: [
-        'Requires an existing Microsoft 365 business license',
+        'Can be bought standalone, but Work IQ grounding in Outlook/Teams/SharePoint still requires M365 licenses',
         'Advanced Agents (Cowork / Autopilot) billed separately by usage'
       ]
     },
@@ -694,12 +694,12 @@
     'Qwen4-Max': { hkNote: 'VPN-free in HK (Alibaba Cloud HK/SG)', tier: 'Flagship Workhorse', note: 'Flat 1M context pricing; cache hits down to $0.075/M' },
     'Kimi K3.1 Pro': { hkNote: 'VPN-free in HK (api.moonshot.ai)', tier: 'Open-Weight Flagship', note: '1M context deep-thinking flagship, billed in USD' },
     'GPT-6.2 / 6.1 Sol': { hkNote: 'Blocked in HK (Azure OpenAI req.)', tier: 'All-Rounder', note: 'Balanced cost/performance; cached input from $0.10/M' },
-    'Claude Sonnet 5.6': { hkNote: 'Blocked in HK (strictly enforced)', tier: 'Coding Workhorse', note: 'Go-to coding & Agent model; 90% prompt caching discount' },
+    'Claude Sonnet 5.6': { hkNote: 'Blocked in HK (strictly enforced)', tier: 'Coding Workhorse', note: 'Go-to coding & Agent model; 95% prompt caching read discount ($0.10/M)' },
     'Gemini 3.1 Pro': { hkNote: 'AI Studio blocked (Vertex AI req.)', tier: 'Long-Context Core', note: '≤200K context rate (>200K billed at $4/$18)' },
-    'Claude Opus 5.5': { hkNote: 'Blocked in HK (strictly enforced)', tier: 'Deep Reasoning', note: 'Designed for complex architecture & deep reasoning' },
+    'Claude Opus 5.6': { hkNote: 'Blocked in HK (strictly enforced)', tier: 'Deep Reasoning', note: 'Released Dec 21, 2026 for complex architecture & deep reasoning; cache reads down to $0.20/M (95% off)' },
     'Gemini 4 Carbon': { hkNote: 'AI Studio blocked (Vertex AI req.)', tier: 'Flagship Model', note: 'Google’s strongest API (replaces retired Argon)' },
     'GPT-6.3 Astra': { hkNote: 'Blocked in HK (Azure OpenAI req.)', tier: 'Top Flagship', note: 'OpenAI’s latest Dec 2026 flagship model' },
-    'Claude Fable 5.2': { hkNote: 'Blocked in HK (strictly enforced)', tier: 'Top Flagship', note: 'Anthropic top flagship; reduced from $10/$50 in Nov 2026' }
+    'Claude Fable 5.2': { hkNote: 'Blocked in HK (strictly enforced)', tier: 'Top Flagship', note: 'Anthropic top flagship; cut from $10/$50 in Nov 2026; cache reads down to $0.20/M' }
   };
 
   // Full English translations for all 6 active promos (keyed by promo.id)

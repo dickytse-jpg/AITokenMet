@@ -1,13 +1,13 @@
 {
   "meta": {
     "siteName": "AITokenMet",
-    "lastUpdated": "2026-12-26",
+    "lastUpdated": "2026-12-27",
     "fxHkd": 7.84,
     "b2bFormEndpoint": "https://api.aitokenmet.com/api/b2b",
     "contactEmail": "contact@aitokenmet.com",
     "alertFormEndpoint": "https://api.aitokenmet.com/api/subscribe",
     "telegramChannelUrl": "https://t.me/AITokenMetHK",
-    "dataVersion": "2026.12.26",
+    "dataVersion": "2026.12.27",
     "operator": "AITokenMet (SolveFC Consultancy Limited)",
     "eventEndpoint": "https://api.aitokenmet.com/api/event",
     "benchmarkMeta": {
@@ -220,7 +220,7 @@
         "standard",
         "coding"
       ],
-      "models": "Claude Opus 5.5 / Sonnet 5.6",
+      "models": "Claude Opus 5.6 / Sonnet 5.6",
       "limits": "每5小時及每週額度 · Projects",
       "extras": "Claude Code + Research + Duet",
       "bestFor": "追求自然中文/英文寫作質感、高準確度編程的專業人士",
@@ -242,7 +242,7 @@
         "student"
       ],
       "officialUrl": "https://www.anthropic.com/pricing",
-      "verifiedAt": "2026-12-24"
+      "verifiedAt": "2026-12-27"
     },
     {
       "id": "perplexity-pro",
@@ -368,7 +368,7 @@
         "power",
         "coding"
       ],
-      "models": "Opus 5.5 + Sonnet 5.6 + Fable (50%上限)",
+      "models": "Opus 5.6 + Sonnet 5.6 + Fable (50%上限)",
       "limits": "5x Pro 每5小時及每週額度",
       "extras": "US$100/月 API Credits + 繁忙時段優先",
       "bestFor": "每日長時間跑 Claude Code 重構項目的工程師",
@@ -387,7 +387,7 @@
         "research"
       ],
       "officialUrl": "https://www.anthropic.com/pricing",
-      "verifiedAt": "2026-12-24"
+      "verifiedAt": "2026-12-27"
     },
     {
       "id": "chatgpt-pro-100",
@@ -583,7 +583,7 @@
         "team",
         "coding"
       ],
-      "models": "Opus 5.5 / Sonnet 5.6 + Claude Code",
+      "models": "Opus 5.6 / Sonnet 5.6 + Claude Code",
       "limits": "1.25x Pro 額度 · 支援 2–150 人",
       "extras": "團隊共享 Projects + 管理員預付額外 Credits",
       "bestFor": "研發團隊、律師樓、財顧及需要共享知識庫的企業",
@@ -602,7 +602,7 @@
         "office"
       ],
       "officialUrl": "https://www.anthropic.com/pricing#team",
-      "verifiedAt": "2026-12-24"
+      "verifiedAt": "2026-12-27"
     },
     {
       "id": "perplexity-ent",
@@ -663,7 +663,7 @@
         "2026年底前年繳優惠低至 US$18/人/月（約 HK$140）"
       ],
       "cons": [
-        "需配合既有 Microsoft 365 商業授權使用",
+        "支援獨立購買，但深入讀取 Outlook／Teams／SharePoint 內部資料仍需配合 Microsoft 365 授權",
         "進階 Agent (Cowork / Autopilot) 需另按用量計費"
       ],
       "affiliateUrl": "",
@@ -674,7 +674,7 @@
         "office"
       ],
       "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/copilot/pricing",
-      "verifiedAt": "2026-12-24"
+      "verifiedAt": "2026-12-27"
     },
     {
       "id": "m365-copilot-bundle",
@@ -1373,9 +1373,9 @@
       "tier": "編程主力",
       "input": 2,
       "output": 10,
-      "cached": 0.2,
+      "cached": 0.1,
       "color": "#D97706",
-      "note": "代碼生成與日常 Agent 主力，支援 90% 快取折扣",
+      "note": "代碼生成與日常 Agent 主力，支援 95% 快取讀取折扣（$0.10/M）",
       "id": "api-claude-sonnet-5-6",
       "buyUrl": "https://aws.amazon.com/bedrock/",
       "affiliateUrl": "",
@@ -1386,7 +1386,7 @@
       "batchDiscount": "Batch 5 折",
       "invoiceSupport": "AWS / GCP 企業帳單",
       "hkLatency": "80–150 ms",
-      "verifiedAt": "2026-12-24"
+      "verifiedAt": "2026-12-27"
     },
     {
       "provider": "Google",
@@ -1413,15 +1413,15 @@
     },
     {
       "provider": "Anthropic",
-      "model": "Claude Opus 5.5",
+      "model": "Claude Opus 5.6",
       "hkAvailable": false,
       "hkNote": "香港無法直連（官方嚴格封鎖）",
       "tier": "高階推理",
       "input": 4,
       "output": 20,
-      "cached": 0.4,
+      "cached": 0.2,
       "color": "#D97706",
-      "note": "複雜架構設計與深度推理專用",
+      "note": "2026年12月21日新發佈：複雜架構設計與深度推理專用，Cache Read 低至 $0.20/M（95% 折扣）",
       "id": "api-claude-opus-5-5",
       "buyUrl": "https://aws.amazon.com/bedrock/",
       "affiliateUrl": "",
@@ -1432,7 +1432,7 @@
       "batchDiscount": "Batch 5 折",
       "invoiceSupport": "AWS / GCP 企業帳單",
       "hkLatency": "80–150 ms",
-      "verifiedAt": "2026-12-24"
+      "verifiedAt": "2026-12-27"
     },
     {
       "provider": "Google",
@@ -1488,9 +1488,9 @@
       "tier": "頂級旗艦",
       "input": 8,
       "output": 40,
-      "cached": 0.8,
+      "cached": 0.2,
       "color": "#D97706",
-      "note": "Anthropic 頂級旗艦，2026年11月由 $10/$50 降價",
+      "note": "Anthropic 頂級旗艦，2026年11月由 $10/$50 降價，Cache Read 低至 $0.20/M",
       "id": "api-claude-fable-5-2",
       "buyUrl": "https://aws.amazon.com/bedrock/",
       "affiliateUrl": "",
@@ -1501,7 +1501,7 @@
       "batchDiscount": "Batch 5 折",
       "invoiceSupport": "AWS / GCP 企業帳單",
       "hkLatency": "80–150 ms",
-      "verifiedAt": "2026-12-24"
+      "verifiedAt": "2026-12-27"
     }
   ],
   "activePromos": [
@@ -1595,7 +1595,7 @@
     "Anthropic": {
       "officialPricingUrl": "https://www.anthropic.com/pricing",
       "hkSupportUrl": "https://docs.anthropic.com/en/api/supported-regions",
-      "verifiedDate": "2026-12-25",
+      "verifiedDate": "2026-12-27",
       "hkScope": {
         "signup": "blocked",
         "payment": "blocked",
@@ -1639,7 +1639,7 @@
     "Microsoft": {
       "officialPricingUrl": "https://www.microsoft.com/en-us/microsoft-365/copilot/pricing",
       "hkSupportUrl": "https://learn.microsoft.com/en-us/copilot/microsoft-365/microsoft-365-copilot-requirements",
-      "verifiedDate": "2026-12-24",
+      "verifiedDate": "2026-12-27",
       "hkScope": {
         "signup": "ok",
         "payment": "ok",
