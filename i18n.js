@@ -521,7 +521,7 @@
       perk: 'US$0 unlimited DeepSeek V4 · Excellent Cantonese support',
       models: 'DeepSeek V4 (MoE reasoning & coding)',
       limits: 'Free daily chat · Developer API billed ultra-low',
-      extras: 'Open weights for self-hosting + API from $0.14/$0.28 per 1M',
+      extras: 'Open weights for self-hosting + API from $0.15/$0.60 off-peak per 1M',
       bestFor: 'Zero-budget users, Cantonese Q&A, coding help, and cost-focused devs',
       pros: [
         'Completely free and VPN-free in HK (top-2 HK AI traffic)',
@@ -682,7 +682,7 @@
 
   // Full English translations for all 17 API models (keyed by model.model)
   const API_MODELS_EN = {
-    'DeepSeek V4 / V4.1 Flash': { hkNote: 'VPN-free in HK', tier: 'Best Value', note: 'Up to 98% cache-hit discount; cheapest frontier API' },
+    'DeepSeek V4 / V4.1 Flash': { hkNote: 'VPN-free in HK', tier: 'Best Value', note: 'Off-peak $0.15/$0.60 (peak $0.30/$1.20); up to 98% cache-hit discount' },
     'Qwen3.8-Flash': { hkNote: 'VPN-free in HK (Alibaba Cloud HK/SG)', tier: 'Fast & Light', note: 'Flat 1M context pricing with HK & Singapore nodes' },
     'Doubao Seed 2.0 Lite': { hkNote: 'Available in HK (BytePlus / Volcano)', tier: 'Fast & Light', note: 'Official BytePlus USD rate (≤128K; >128K $0.50/$4.00); Seed 2.0 Mini from $0.10/$0.40' },
     'GPT-6 Luna': { hkNote: 'Blocked in HK (Azure OpenAI req.)', tier: 'Fast & Light', note: 'Built for high-concurrency triage, summaries & live chat' },

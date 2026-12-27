@@ -1,13 +1,13 @@
 {
   "meta": {
     "siteName": "AITokenMet",
-    "lastUpdated": "2026-12-25",
+    "lastUpdated": "2026-12-26",
     "fxHkd": 7.84,
     "b2bFormEndpoint": "https://api.aitokenmet.com/api/b2b",
     "contactEmail": "contact@aitokenmet.com",
     "alertFormEndpoint": "https://api.aitokenmet.com/api/subscribe",
     "telegramChannelUrl": "https://t.me/AITokenMetHK",
-    "dataVersion": "2026.12.25",
+    "dataVersion": "2026.12.26",
     "operator": "AITokenMet (SolveFC Consultancy Limited)",
     "eventEndpoint": "https://api.aitokenmet.com/api/event",
     "benchmarkMeta": {
@@ -730,7 +730,7 @@
       ],
       "models": "DeepSeek V4 (MoE 推理與編程模型)",
       "limits": "免費日常對話無月費 · 開發者 API 另按極低價計費",
-      "extras": "開源權重可自架私有部署 + API 低至 $0.14/$0.28 per 1M",
+      "extras": "開源權重可自架私有部署 + API 離峰低至 $0.15/$0.60 per 1M",
       "bestFor": "零預算個人用戶、廣東話問答、編程輔助及極致性價比開發者",
       "pros": [
         "完全免費免 VPN 直連，香港用戶流量排名前 2 位",
@@ -748,7 +748,7 @@
         "student"
       ],
       "officialUrl": "https://chat.deepseek.com/",
-      "verifiedAt": "2026-12-24"
+      "verifiedAt": "2026-12-26"
     },
     {
       "id": "kimi-plus",
@@ -1095,11 +1095,11 @@
       "hkAvailable": true,
       "hkNote": "香港免 VPN 可用",
       "tier": "極致性價比",
-      "input": 0.14,
-      "output": 0.28,
-      "cached": 0.0028,
+      "input": 0.15,
+      "output": 0.6,
+      "cached": 0.003,
       "color": "#059669",
-      "note": "Cache Hit 折扣高達 98%，全場最平主流前沿 API",
+      "note": "離峰價 $0.15/$0.60（繁忙時段 $0.30/$1.20），Cache Hit 折扣高達 98%",
       "id": "api-deepseek-v4-v4-1-flash",
       "buyUrl": "https://api-docs.deepseek.com/quick_start/pricing",
       "affiliateUrl": "",
@@ -1110,7 +1110,7 @@
       "batchDiscount": "離峰 5 折",
       "invoiceSupport": "官方帳單 / 代理可議",
       "hkLatency": "35–70 ms",
-      "verifiedAt": "2026-12-24"
+      "verifiedAt": "2026-12-26"
     },
     {
       "provider": "Qwen",
@@ -1705,7 +1705,7 @@
     "DeepSeek": {
       "officialPricingUrl": "https://api-docs.deepseek.com/quick_start/pricing",
       "hkSupportUrl": "https://api-docs.deepseek.com/",
-      "verifiedDate": "2026-12-24",
+      "verifiedDate": "2026-12-26",
       "hkScope": {
         "signup": "ok",
         "payment": "ok",
