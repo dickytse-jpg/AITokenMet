@@ -759,6 +759,7 @@
       tabPlans: '月費計劃比較',
       tabCalc: '月費 vs API 計算機',
       tabApi: 'API Token 價目表',
+      tabAgents: 'AI Agent',
       btnAlertsNav: '🔔 優惠即時通知',
       currHkd: 'HK$ 港幣',
       currUsd: 'US$ 美元',
@@ -940,6 +941,22 @@
       channelsH2: '香港合規「模型 × 購買渠道」比較（可買 Token 替代直連）',
       channelsSub: 'OpenAI、Anthropic 及 Google AI Studio 官方直連不支援香港？直接透過以下合規雲端或高速推理平台開通 API、取得發票或領取試用額度。',
       channelHeaders: ['合規購買渠道', '涵蓋主力模型', '香港存取狀態', '結算 / 發票支援', '參考延遲', '最適合', '立即開通'],
+      heroCtaAgents: '🤖 AI Agent 比較 →',
+      agentsH2: '2026 香港 AI Agent 平台比較（12 款主流代理工具）',
+      agentsSub: '涵蓋通用自主 Agent（Manus）、編程 Agent（Claude Code、Codex、Cursor、Devin）、自動化編排（n8n、Zapier、Dify、Coze）及企業合規平台（Copilot Studio、BytePlus、Runpod）。',
+      agentsSubpageLink: 'AI Agent 獨立專頁 ↗',
+      agentCatPills: { all: '全部類型', general: '通用自主', coding: '編程 Agent', workflow: '流程自動化', enterprise: '企業合規' },
+      agentHkPills: { all: '全部地區', hk: '✓ 僅限香港免 VPN', selfhost: '🛠 支援自架' },
+      agentHeaders: ['類型', '平台名稱', '香港可用性', '參考起始月費', '免費層 / 計費單位', '資料私隱與合規', '最適合場景', '官方連結'],
+      agentSelfHostTag: '可自架',
+      agentBtnOfficial: '官方了解 →',
+      agentBtnPartner: '合作優惠 →',
+      agentsEmpty: '沒有符合條件的 AI Agent 平台。',
+      agentTips: [
+        { title: '🤖 自主任務入門', text: '想免 VPN 快速完成研究與報告整理，可由 Manus AI 免費 Credits 起步。' },
+        { title: '💻 編程 Agent 提醒', text: 'Cursor / Devin 支援香港使用；Claude Code 及 Codex 官方地區受限，企業建議走 AWS Bedrock / Azure OpenAI。' },
+        { title: '🏢 PDPO 合規自架', text: 'n8n 與 Dify 支援香港伺服器開源自架，配合阿里雲香港或 Azure API 可掌控資料落地。' }
+      ],
       heroCtaToken: '⚡ 立即買 Token / 開通 API →',
       footerSecurity: '企業合規與安全聲明',
       cmpSelected: n => '已選比較 (' + n + '/3)：',
@@ -1097,6 +1114,7 @@
       tabPlans: 'AI Plans',
       tabCalc: 'Plan vs API Calculator',
       tabApi: 'API Token Rates',
+      tabAgents: 'AI Agents',
       btnAlertsNav: '🔔 Price Alerts',
       currHkd: 'HK$ HKD',
       currUsd: 'US$ USD',
@@ -1278,6 +1296,22 @@
       channelsH2: 'HK Compliant Model × Channel Matrix (Buy Tokens Legally)',
       channelsSub: 'Blocked from direct OpenAI, Anthropic, or AI Studio endpoints? Use these compliant cloud platforms or inference gateways in Hong Kong.',
       channelHeaders: ['Channel', 'Models Covered', 'HK Access', 'Billing / Invoice', 'HK Latency', 'Best For', 'Open'],
+      heroCtaAgents: '🤖 Compare AI Agents →',
+      agentsH2: '2026 Hong Kong AI Agent Platforms (12 Leading Tools)',
+      agentsSub: 'Compare autonomous general agents (Manus), coding agents (Claude Code, Codex, Cursor, Devin), workflow automation (n8n, Zapier, Dify, Coze), and enterprise compliant platforms (Copilot Studio, BytePlus, Runpod).',
+      agentsSubpageLink: 'Full AI Agents Page ↗',
+      agentCatPills: { all: 'All Types', general: 'General', coding: 'Coding Agents', workflow: 'Workflow', enterprise: 'Enterprise' },
+      agentHkPills: { all: 'All Regions', hk: '✓ HK VPN-Free', selfhost: '🛠 Self-Hostable' },
+      agentHeaders: ['Type', 'Platform', 'HK Access', 'Starting Price', 'Free Tier / Billing Unit', 'Privacy & Compliance', 'Best For', 'Link'],
+      agentSelfHostTag: 'Self-Host',
+      agentBtnOfficial: 'Official Site →',
+      agentBtnPartner: 'Partner Offer →',
+      agentsEmpty: 'No AI Agent platforms match the selected filters.',
+      agentTips: [
+        { title: '🤖 Autonomous Tasks', text: 'Try Manus AI free monthly credits for VPN-free research, web browsing, and report generation.' },
+        { title: '💻 Coding Agents Note', text: 'Cursor and Devin work in HK; Claude Code and Codex are geo-restricted — use AWS Bedrock / Azure OpenAI for compliant teams.' },
+        { title: '🏢 PDPO Self-Hosting', text: 'Self-host open-source n8n or Dify on HK servers with Alibaba Cloud HK or Azure APIs for full data control.' }
+      ],
       heroCtaToken: '⚡ Buy Token / Open API →',
       footerSecurity: 'Security & Compliance',
       cmpSelected: n => 'Comparing (' + n + '/3):',
@@ -1591,6 +1625,7 @@
     setText(document.getElementById('tab-plans'), t.tabPlans);
     setText(document.getElementById('tab-calc'), t.tabCalc);
     setText(document.getElementById('tab-api'), t.tabApi);
+    setText(document.getElementById('tab-agents'), t.tabAgents);
 
     const alertNav = document.getElementById('btn-open-alerts');
     if (alertNav) {
@@ -1619,6 +1654,7 @@
     setSelText('#intent-b2b .intent-sublink', t.intentB2bLink);
     setText(document.getElementById('hero-cta-token'), t.heroCtaToken);
     setText(document.getElementById('hero-cta-match'), t.heroCtaMatch);
+    setText(document.getElementById('hero-cta-agents'), t.heroCtaAgents);
     setText(document.getElementById('hero-cta-api'), t.heroCtaApi);
     setSelHtml('#alert-privacy-consent-text', t.privacyConsentHtml);
     setSelHtml('#b2b-privacy-consent-text', t.privacyConsentHtml);
@@ -1739,6 +1775,27 @@
     });
     document.querySelectorAll('#api-models-table thead th').forEach((th, idx) => {
       if (t.apiHeaders[idx]) th.textContent = t.apiHeaders[idx];
+    });
+
+    setText(document.getElementById('agents-h2'), t.agentsH2);
+    setText(document.getElementById('agents-sub'), t.agentsSub);
+    setText(document.getElementById('agents-subpage-link'), t.agentsSubpageLink);
+    document.querySelectorAll('#agent-cat-pills .cat-pill').forEach(b => {
+      if (t.agentCatPills && t.agentCatPills[b.dataset.acat]) b.textContent = t.agentCatPills[b.dataset.acat];
+    });
+    document.querySelectorAll('#agent-hk-pills .prov-pill').forEach(b => {
+      if (t.agentHkPills && t.agentHkPills[b.dataset.ahk]) b.textContent = t.agentHkPills[b.dataset.ahk];
+    });
+    document.querySelectorAll('#ai-agents-table thead th').forEach((th, idx) => {
+      if (t.agentHeaders && t.agentHeaders[idx]) th.textContent = t.agentHeaders[idx];
+    });
+    document.querySelectorAll('#agent-tips .agent-tip-box').forEach((box, idx) => {
+      if (t.agentTips && t.agentTips[idx]) {
+        const st = box.querySelector('strong');
+        const sp = box.querySelector('span');
+        if (st) st.textContent = t.agentTips[idx].title;
+        if (sp) sp.textContent = t.agentTips[idx].text;
+      }
     });
 
     setText(document.getElementById('btn-share-compare'), t.cmpShare);

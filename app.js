@@ -5,7 +5,10 @@ let PLAN_USECASE_TAGS = {};
 let SITE_META = {};
 let PROVIDER_META = {};
 let API_CHANNELS = [];
+let AI_AGENTS = [];
 let ACTIVE_PROMOS = [];
+let agentCatFilter = 'all';
+let agentHkFilter = 'all';
 let HK_REPORTS = {};
 let CHANGELOG_ITEMS = [];
 const DEFAULT_API_BASE = 'https://api.aitokenmet.com';
@@ -283,7 +286,7 @@ function applyStateFromUrl() {
     state.lang = I18N.normalizeLang(params.get('lang') || storedLang);
     I18N.applyStaticTranslations(state.lang);
     const tab = params.get('tab');
-    if (tab && ['plans', 'calc', 'api'].includes(tab)) state.tab = tab;
+    if (tab && ['plans', 'calc', 'api', 'agents'].includes(tab)) state.tab = tab;
     const curr = params.get('curr');
     if (curr === 'USD' || curr === 'HKD') state.currency = curr;
     const bill = params.get('bill');
@@ -313,9 +316,11 @@ function applyStateFromUrl() {
     }
 
     // Sync UI toggles
-    ['plans', 'calc', 'api'].forEach(tb => {
-      document.getElementById('tab-' + tb).classList.toggle('active', tb === state.tab);
-      document.getElementById('view-' + tb).classList.toggle('active', tb === state.tab);
+    ['plans', 'calc', 'api', 'agents'].forEach(tb => {
+      const btn = document.getElementById('tab-' + tb);
+      const vw = document.getElementById('view-' + tb);
+      if (btn) btn.classList.toggle('active', tb === state.tab);
+      if (vw) vw.classList.toggle('active', tb === state.tab);
     });
     document.getElementById('curr-hkd').classList.toggle('active', state.currency === 'HKD');
     document.getElementById('curr-usd').classList.toggle('active', state.currency === 'USD');
@@ -340,9 +345,11 @@ function applyStateFromUrl() {
 
 function switchTab(tab, scrollTarget) {
   state.tab = tab;
-  ['plans', 'calc', 'api'].forEach(tb => {
-    document.getElementById('tab-' + tb).classList.toggle('active', tb === tab);
-    document.getElementById('view-' + tb).classList.toggle('active', tb === tab);
+  ['plans', 'calc', 'api', 'agents'].forEach(tb => {
+    const btn = document.getElementById('tab-' + tb);
+    const vw = document.getElementById('view-' + tb);
+    if (btn) btn.classList.toggle('active', tb === tab);
+    if (vw) vw.classList.toggle('active', tb === tab);
   });
   syncUrlFromState();
   if (scrollTarget) {
@@ -1251,6 +1258,174 @@ function renderApiChannels() {
   });
 }
 
+function renderAiAgents() {
+  const tbody = document.getElementById('ai-agents-body');
+  if (!tbody || !AI_AGENTS.length) return;
+  tbody.innerHTML = '';
+
+  const filtered = AI_AGENTS.filter(a => {
+    if (agentCatFilter !== 'all' && a.category !== agentCatFilter) return false;
+    if (agentHkFilter === 'hk' && !a.hkAvailable) return false;
+    if (agentHkFilter === 'selfhost' && !a.selfHost) return false;
+    return true;
+  });
+
+  if (!filtered.length) {
+    const tr = document.createElement('tr');
+    const td = document.createElement('td');
+    td.colSpan = 8;
+    td.style.textAlign = 'center';
+    td.style.color = '#64748B';
+    td.style.padding = '20px';
+    td.textContent = t().agentsEmpty || '沒有符合條件的 AI Agent 平台。';
+    tr.appendChild(td);
+    tbody.appendChild(tr);
+    return;
+  }
+
+  filtered.forEach(a => {
+    const loc = (state.lang === 'en' && a.en) ? Object.assign({}, a, a.en) : (state.lang === 'zh-CN' ? {
+      id: a.id,
+      provider: I18N.toZhCN(a.provider),
+      name: I18N.toZhCN(a.name),
+      category: a.category,
+      categoryLabel: I18N.toZhCN(a.categoryLabel),
+      hkAvailable: a.hkAvailable,
+      hkNote: I18N.toZhCN(a.hkNote),
+      freeTier: I18N.toZhCN(a.freeTier),
+      billingUnit: I18N.toZhCN(a.billingUnit),
+      dataPrivacy: I18N.toZhCN(a.dataPrivacy),
+      bestFor: I18N.toZhCN(a.bestFor),
+      monthlyUSD: a.monthlyUSD,
+      annualUSD: a.annualUSD,
+      selfHost: a.selfHost,
+      affiliateUrl: a.affiliateUrl,
+      buyUrl: a.buyUrl,
+      verifiedAt: a.verifiedAt
+    } : a);
+
+    const tr = document.createElement('tr');
+    if (!loc.hkAvailable) tr.className = 'api-row-blocked';
+
+    // Category + Self-host
+    const tdCat = document.createElement('td');
+    const catSpan = document.createElement('span');
+    catSpan.className = 'agent-cat-badge agent-cat-' + loc.category;
+    catSpan.textContent = loc.categoryLabel;
+    tdCat.appendChild(catSpan);
+    if (loc.selfHost) {
+      const shSpan = document.createElement('span');
+      shSpan.className = 'badge badge-value';
+      shSpan.style.marginTop = '4px';
+      shSpan.style.display = 'inline-block';
+      shSpan.textContent = t().agentSelfHostTag || '可自架';
+      tdCat.appendChild(document.createElement('br'));
+      tdCat.appendChild(shSpan);
+    }
+    tr.appendChild(tdCat);
+
+    // Name + Provider
+    const tdName = document.createElement('td');
+    tdName.style.fontWeight = '700';
+    tdName.appendChild(document.createTextNode(loc.name));
+    tdName.appendChild(document.createElement('br'));
+    const provSpan = document.createElement('span');
+    provSpan.style.fontSize = '11px';
+    provSpan.style.color = '#64748B';
+    provSpan.style.fontWeight = '500';
+    provSpan.textContent = loc.provider;
+    tdName.appendChild(provSpan);
+    tr.appendChild(tdName);
+
+    // HK Availability
+    const tdHk = document.createElement('td');
+    const hkWrap = document.createElement('div');
+    hkWrap.className = 'api-hk-inline';
+    const hkBadge = document.createElement('span');
+    hkBadge.className = 'badge ' + (loc.hkAvailable ? 'badge-hk-ok' : 'badge-danger');
+    hkBadge.textContent = (loc.hkAvailable ? '✓ ' : '✕ ') + loc.hkNote;
+    hkWrap.appendChild(hkBadge);
+    const vMeta = document.createElement('span');
+    vMeta.className = 'api-hk-meta';
+    vMeta.textContent = (t().verifiedPrefix || '核實：') + (loc.verifiedAt || SITE_META.lastUpdated || '');
+    hkWrap.appendChild(vMeta);
+    tdHk.appendChild(hkWrap);
+    tr.appendChild(tdHk);
+
+    // Price
+    const tdPrice = document.createElement('td');
+    tdPrice.className = 'num';
+    if (loc.monthlyUSD > 0) {
+      const strong = document.createElement('strong');
+      strong.textContent = formatMoney(loc.monthlyUSD);
+      tdPrice.appendChild(strong);
+      tdPrice.appendChild(document.createTextNode(t().perMonthShort || ' /月'));
+      tdPrice.appendChild(document.createElement('br'));
+      const sub = document.createElement('span');
+      sub.style.fontSize = '11px';
+      sub.style.color = '#64748B';
+      sub.textContent = (state.currency === 'HKD' ? ('US$' + loc.monthlyUSD) : ('HK$' + Math.round(loc.monthlyUSD * FX_HKD))) +
+        (loc.annualUSD ? (' · ' + (state.lang === 'en' ? 'Annual ' : '年繳 ') + formatMoney(loc.annualUSD)) : '');
+      tdPrice.appendChild(sub);
+    } else if (a.id === 'agent-runpod') {
+      const strong = document.createElement('strong');
+      strong.textContent = state.lang === 'en' ? 'Per GPU-sec' : (state.lang === 'zh-CN' ? '按秒计费' : '按秒計費');
+      tdPrice.appendChild(strong);
+      tdPrice.appendChild(document.createElement('br'));
+      const sub = document.createElement('span');
+      sub.style.fontSize = '11px';
+      sub.style.color = '#64748B';
+      sub.textContent = state.lang === 'en' ? 'No monthly min.' : (state.lang === 'zh-CN' ? '无月费最低消费' : '無月費最低消費');
+      tdPrice.appendChild(sub);
+    } else {
+      tdPrice.textContent = state.lang === 'en' ? 'Custom / Usage' : (state.lang === 'zh-CN' ? '按量／企业报价' : '按量／企業報價');
+    }
+    tr.appendChild(tdPrice);
+
+    // Free Tier + Billing Unit
+    const tdUnit = document.createElement('td');
+    tdUnit.appendChild(document.createTextNode(loc.freeTier || '—'));
+    tdUnit.appendChild(document.createElement('br'));
+    const unitSub = document.createElement('span');
+    unitSub.style.fontSize = '11px';
+    unitSub.style.color = '#64748B';
+    unitSub.textContent = loc.billingUnit || '';
+    tdUnit.appendChild(unitSub);
+    tr.appendChild(tdUnit);
+
+    // Privacy
+    const tdPriv = document.createElement('td');
+    tdPriv.textContent = loc.dataPrivacy || '';
+    tr.appendChild(tdPriv);
+
+    // Best For
+    const tdBest = document.createElement('td');
+    tdBest.textContent = loc.bestFor || '';
+    tr.appendChild(tdBest);
+
+    // CTA
+    const tdAct = document.createElement('td');
+    const isPartner = Boolean(a.affiliateUrl && a.affiliateUrl.trim());
+    const link = document.createElement('a');
+    link.href = isPartner ? getTrackedGoUrl(a.id, 'agent_table') : (a.buyUrl || getTrackedGoUrl(a.id, 'agent_table'));
+    link.target = '_blank';
+    link.rel = isPartner ? 'noopener noreferrer sponsored' : 'noopener noreferrer';
+    link.className = isPartner ? 'btn-affiliate' : 'btn-official-primary';
+    link.style.padding = '5px 10px';
+    link.style.fontSize = '11.5px';
+    link.style.whiteSpace = 'nowrap';
+    link.textContent = isPartner ? (t().agentBtnPartner || '合作優惠 →') : (t().agentBtnOfficial || '官方了解 →');
+    link.addEventListener('click', () => {
+      trackEvent(isPartner ? 'click_partner_link' : 'click_official_link', { planId: a.id, metadata: { placement: 'agent_table' } });
+    });
+    tdAct.appendChild(link);
+    if (isPartner) tdAct.appendChild(makeInlineDisclosure());
+    tr.appendChild(tdAct);
+
+    tbody.appendChild(tr);
+  });
+}
+
 function renderApiTable() {
   if (!API_MODELS.length) return;
   const tbody = document.getElementById('api-table-body');
@@ -1723,6 +1898,7 @@ function refreshAll() {
   updateCalculator(false);
   renderApiChannels();
   renderApiTable();
+  renderAiAgents();
 }
 
 function bindEvents() {
@@ -1829,8 +2005,35 @@ function bindEvents() {
     renderAdvisor();
   });
 
-  ['plans', 'calc', 'api'].forEach(tab => {
-    document.getElementById('tab-' + tab).addEventListener('click', () => switchTab(tab));
+  const heroAgentsBtn = document.getElementById('hero-cta-agents');
+  if (heroAgentsBtn) {
+    heroAgentsBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      trackEvent('select_use_case', { metadata: { entry: 'hero_ai_agents' } });
+      switchTab('agents', 'view-agents');
+    });
+  }
+
+  document.querySelectorAll('#agent-cat-pills .cat-pill').forEach(btn => {
+    btn.addEventListener('click', () => {
+      agentCatFilter = btn.dataset.acat || 'all';
+      document.querySelectorAll('#agent-cat-pills .cat-pill').forEach(b => b.classList.toggle('active', b === btn));
+      trackEvent('run_comparison', { metadata: { tab: 'agents', cat: agentCatFilter } });
+      renderAiAgents();
+    });
+  });
+
+  document.querySelectorAll('#agent-hk-pills .prov-pill').forEach(btn => {
+    btn.addEventListener('click', () => {
+      agentHkFilter = btn.dataset.ahk || 'all';
+      document.querySelectorAll('#agent-hk-pills .prov-pill').forEach(b => b.classList.toggle('active', b === btn));
+      renderAiAgents();
+    });
+  });
+
+  ['plans', 'calc', 'api', 'agents'].forEach(tab => {
+    const el = document.getElementById('tab-' + tab);
+    if (el) el.addEventListener('click', () => switchTab(tab));
   });
 
   document.getElementById('curr-hkd').addEventListener('click', () => {
@@ -2183,6 +2386,7 @@ async function loadData() {
     PLANS = data.plans || [];
     API_MODELS = data.apiModels || [];
     API_CHANNELS = data.apiChannels || [];
+    AI_AGENTS = data.aiAgents || [];
     ACTIVE_PROMOS = data.activePromos || [];
     PLAN_USECASE_TAGS = {};
     PLANS.forEach(p => { PLAN_USECASE_TAGS[p.id] = p.usecaseTags || ['office']; });

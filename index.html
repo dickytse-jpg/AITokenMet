@@ -107,6 +107,7 @@
         <button id="tab-plans" class="nav-tab active" type="button">月費計劃比較</button>
         <button id="tab-calc" class="nav-tab" type="button">月費 vs API 計算機</button>
         <button id="tab-api" class="nav-tab" type="button">API Token 價目表</button>
+        <button id="tab-agents" class="nav-tab" type="button">AI Agent</button>
       </nav>
 
       <div class="global-controls">
@@ -136,6 +137,7 @@
       <div class="hero-quick-ctas">
         <a id="hero-cta-token" class="btn btn-amber" href="#view-api">⚡ 立即買 Token / 開通 API →</a>
         <a id="hero-cta-match" class="btn btn-primary" href="#advisor-panel">30 秒月費格價配對 →</a>
+        <a id="hero-cta-agents" class="btn btn-outline" style="background:rgba(255,255,255,0.14);color:#FFFFFF;border-color:rgba(255,255,255,0.38);" href="#view-agents">🤖 AI Agent 比較 →</a>
         <a id="hero-cta-api" class="btn btn-outline" style="background:rgba(255,255,255,0.12);color:#FFFFFF;border-color:rgba(255,255,255,0.35);" href="./api.html">睇完整 API 專頁 →</a>
       </div>
       <div class="intent-router" aria-label="選擇你的需求入口">
@@ -992,6 +994,186 @@
       </div>
     </section>
 
+    <!-- SECTION 4: AI AGENT PLATFORMS -->
+    <section id="view-agents" class="section-view">
+      <div class="card">
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:8px;">
+          <div>
+            <h2 id="agents-h2">2026 香港 AI Agent 平台比較（12 款主流代理工具）</h2>
+            <p class="card-desc" id="agents-sub" style="margin-bottom:0;">涵蓋通用自主 Agent（Manus）、編程 Agent（Claude Code、Codex、Cursor、Devin）、自動化編排（n8n、Zapier、Dify、Coze）及企業合規平台（Copilot Studio、BytePlus、Runpod）。</p>
+          </div>
+          <a id="agents-subpage-link" class="btn btn-outline" href="./ai-agents.html" style="text-decoration:none;white-space:nowrap;font-size:12.5px;">AI Agent 獨立專頁 ↗</a>
+        </div>
+
+        <div class="agent-filter-bar">
+          <div class="agent-filter-pills" id="agent-cat-pills">
+            <button type="button" class="cat-pill active" data-acat="all">全部類型</button>
+            <button type="button" class="cat-pill" data-acat="general">通用自主</button>
+            <button type="button" class="cat-pill" data-acat="coding">編程 Agent</button>
+            <button type="button" class="cat-pill" data-acat="workflow">流程自動化</button>
+            <button type="button" class="cat-pill" data-acat="enterprise">企業合規</button>
+          </div>
+          <div class="agent-filter-pills" id="agent-hk-pills">
+            <button type="button" class="prov-pill active" data-ahk="all">全部地區</button>
+            <button type="button" class="prov-pill" data-ahk="hk">✓ 僅限香港免 VPN</button>
+            <button type="button" class="prov-pill" data-ahk="selfhost">🛠 支援自架</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table id="ai-agents-table">
+            <thead>
+              <tr>
+                <th>類型</th>
+                <th>平台名稱</th>
+                <th>香港可用性</th>
+                <th>參考起始月費</th>
+                <th>免費層 / 計費單位</th>
+                <th>資料私隱與合規</th>
+                <th>最適合場景</th>
+                <th>官方連結</th>
+              </tr>
+            </thead>
+            <tbody id="ai-agents-body"><!-- SYNC:AI_AGENTS:START --><tr>
+    <td><span class="agent-cat-badge agent-cat-general">通用自主 Agent</span></td>
+    <td style="font-weight:700;">Manus AI<br><span style="font-size:11px;color:#64748B;font-weight:500;">Manus</span></td>
+    <td><div class="api-hk-inline"><span class="badge badge-hk-ok">✓ 香港免 VPN 可用（支援信用卡／雲端任務）</span><span class="api-hk-meta">核實：2026-12-31</span></div></td>
+    <td class="num"><strong>HK$157</strong>/月<br><span style="font-size:11px;color:#64748B;">US$20 · 年繳 HK$130</span></td>
+    <td>每月約 1,500 Credits（每日有限額）<br><span style="font-size:11px;color:#64748B;">Pro 約 4,000 Credits／月起（另設 $40 / $200 檔）</span></td>
+    <td>雲端沙盒執行；企業建議先評估機密資料政策</td>
+    <td>自動研究、報告製作、網頁瀏覽與跨工具複雜任務</td>
+    <td><a class="btn-official-primary" style="padding:5px 10px;font-size:11.5px;white-space:nowrap;" href="https://api.aitokenmet.com/go/agent-manus?pos=agent_table" target="_blank" rel="noopener noreferrer">官方了解 →</a></td>
+  </tr>
+<tr class="api-row-blocked">
+    <td><span class="agent-cat-badge agent-cat-coding">編程 Agent</span></td>
+    <td style="font-weight:700;">Claude Code<br><span style="font-size:11px;color:#64748B;font-weight:500;">Anthropic</span></td>
+    <td><div class="api-hk-inline"><span class="badge badge-danger">✕ 官方不支援香港直連（可評估 AWS Bedrock / Vertex AI）</span><span class="api-hk-meta">核實：2026-12-31</span></div></td>
+    <td class="num"><strong>HK$157</strong>/月<br><span style="font-size:11px;color:#64748B;">US$20 · 年繳 HK$131</span></td>
+    <td>無（免費版不含 Claude Code）<br><span style="font-size:11px;color:#64748B;">Pro 1x / Max $100 (5x) / Ultra $200 (10x) 或 API 計費</span></td>
+    <td>Team/API 版不作訓練；官方地區限制嚴格</td>
+    <td>大型 Repo 重構、終端機自動化及多檔案工程開發</td>
+    <td><a class="btn-official-primary" style="padding:5px 10px;font-size:11.5px;white-space:nowrap;" href="https://api.aitokenmet.com/go/agent-claude-code?pos=agent_table" target="_blank" rel="noopener noreferrer">官方了解 →</a></td>
+  </tr>
+<tr class="api-row-blocked">
+    <td><span class="agent-cat-badge agent-cat-coding">編程 Agent</span></td>
+    <td style="font-weight:700;">OpenAI Codex / ChatGPT Agent<br><span style="font-size:11px;color:#64748B;font-weight:500;">OpenAI</span></td>
+    <td><div class="api-hk-inline"><span class="badge badge-danger">✕ 官方不支援香港直連（企業可經 Azure OpenAI）</span><span class="api-hk-meta">核實：2026-12-31</span></div></td>
+    <td class="num"><strong>HK$157</strong>/月<br><span style="font-size:11px;color:#64748B;">US$20</span></td>
+    <td>Go $8 起附基本體驗<br><span style="font-size:11px;color:#64748B;">Plus $20 / Pro $100–$500（加速模式 2.5x–8x 額度）</span></td>
+    <td>Business/Enterprise 及 API 不用於模型訓練</td>
+    <td>CLI／IDE 編程代理、雲端 PR 自動化與研究任務</td>
+    <td><a class="btn-official-primary" style="padding:5px 10px;font-size:11.5px;white-space:nowrap;" href="https://api.aitokenmet.com/go/agent-chatgpt-codex?pos=agent_table" target="_blank" rel="noopener noreferrer">官方了解 →</a></td>
+  </tr>
+<tr>
+    <td><span class="agent-cat-badge agent-cat-coding">編程 Agent</span></td>
+    <td style="font-weight:700;">Cursor Cloud Agents<br><span style="font-size:11px;color:#64748B;font-weight:500;">Cursor</span></td>
+    <td><div class="api-hk-inline"><span class="badge badge-hk-ok">✓ 香港可用（部分第三方美國模型需留意原廠條款）</span><span class="api-hk-meta">核實：2026-12-31</span></div></td>
+    <td class="num"><strong>HK$235</strong>/月<br><span style="font-size:11px;color:#64748B;">US$30 · 年繳 HK$196</span></td>
+    <td>Free（限量原生模型）/ Plus $8<br><span style="font-size:11px;color:#64748B;">Premium $30 (4x) / Super $100 (15x) / Ultra $200 (50x)</span></td>
+    <td>支援 Privacy Mode（不留存／不訓練代碼）</td>
+    <td>日常 IDE 開發、背景雲端 Agent 與 Bugbot 自動 Code Review</td>
+    <td><a class="btn-official-primary" style="padding:5px 10px;font-size:11.5px;white-space:nowrap;" href="https://api.aitokenmet.com/go/agent-cursor?pos=agent_table" target="_blank" rel="noopener noreferrer">官方了解 →</a></td>
+  </tr>
+<tr>
+    <td><span class="agent-cat-badge agent-cat-coding">編程 Agent</span></td>
+    <td style="font-weight:700;">Devin AI Software Engineer<br><span style="font-size:11px;color:#64748B;font-weight:500;">Cognition</span></td>
+    <td><div class="api-hk-inline"><span class="badge badge-hk-ok">✓ 香港免 VPN 可存取雲端工作區</span><span class="api-hk-meta">核實：2026-12-31</span></div></td>
+    <td class="num"><strong>HK$157</strong>/月<br><span style="font-size:11px;color:#64748B;">US$20</span></td>
+    <td>Free（輕量額度＋無限 Tab 補全）<br><span style="font-size:11px;color:#64748B;">Pro $20 / Max $200 / Teams $80 底費＋$40/席</span></td>
+    <td>企業版支援獨立部署與 SOC2 安全合規</td>
+    <td>把完整工單、修 Bug 與部署交予全自主工程代理</td>
+    <td><a class="btn-official-primary" style="padding:5px 10px;font-size:11.5px;white-space:nowrap;" href="https://api.aitokenmet.com/go/agent-devin?pos=agent_table" target="_blank" rel="noopener noreferrer">官方了解 →</a></td>
+  </tr>
+<tr>
+    <td><span class="agent-cat-badge agent-cat-workflow">流程自動化</span> <span class="badge badge-value" style="margin-top:4px;">可自架</span></td>
+    <td style="font-weight:700;">n8n（Workflow + AI Agent）<br><span style="font-size:11px;color:#64748B;font-weight:500;">n8n</span></td>
+    <td><div class="api-hk-inline"><span class="badge badge-hk-ok">✓ 香港完全支援（雲端或香港自架均可）</span><span class="api-hk-meta">核實：2026-12-31</span></div></td>
+    <td class="num"><strong>HK$204</strong>/月<br><span style="font-size:11px;color:#64748B;">US$26 · 年繳 HK$169</span></td>
+    <td>Community 開源免費自架（無限次執行）<br><span style="font-size:11px;color:#64748B;">Cloud Starter €24/月（2,500 次執行）· Pro €60/月（10,000 次）</span></td>
+    <td>自架可 100% 掌控資料落地及 API Key</td>
+    <td>串接 CRM、電郵、WhatsApp、MCP 與多步驟 LLM 自動化</td>
+    <td><a class="btn-official-primary" style="padding:5px 10px;font-size:11.5px;white-space:nowrap;" href="https://api.aitokenmet.com/go/agent-n8n?pos=agent_table" target="_blank" rel="noopener noreferrer">官方了解 →</a></td>
+  </tr>
+<tr>
+    <td><span class="agent-cat-badge agent-cat-workflow">流程自動化</span></td>
+    <td style="font-weight:700;">Zapier Agents<br><span style="font-size:11px;color:#64748B;font-weight:500;">Zapier</span></td>
+    <td><div class="api-hk-inline"><span class="badge badge-hk-ok">✓ 香港免 VPN 全面支援</span><span class="api-hk-meta">核實：2026-12-31</span></div></td>
+    <td class="num"><strong>HK$392</strong>/月<br><span style="font-size:11px;color:#64748B;">US$50 · 年繳 HK$157</span></td>
+    <td>免費 400 Agent Activities＋100 Zaps/月<br><span style="font-size:11px;color:#64748B;">Agents Pro $50/月（1,500 活動）；主站 Pro 年繳 $19.99/月起</span></td>
+    <td>SOC2 Type II 與企業權限管控</td>
+    <td>零代碼連接 10,000+ 商業 App 的非技術團隊與中小企</td>
+    <td><a class="btn-official-primary" style="padding:5px 10px;font-size:11.5px;white-space:nowrap;" href="https://api.aitokenmet.com/go/agent-zapier?pos=agent_table" target="_blank" rel="noopener noreferrer">官方了解 →</a></td>
+  </tr>
+<tr>
+    <td><span class="agent-cat-badge agent-cat-workflow">流程自動化</span> <span class="badge badge-value" style="margin-top:4px;">可自架</span></td>
+    <td style="font-weight:700;">Dify（LLMOps / Agent 編排）<br><span style="font-size:11px;color:#64748B;font-weight:500;">Dify</span></td>
+    <td><div class="api-hk-inline"><span class="badge badge-hk-ok">✓ 香港完全支援（強烈推薦自架／雲端均可）</span><span class="api-hk-meta">核實：2026-12-31</span></div></td>
+    <td class="num"><strong>HK$463</strong>/月<br><span style="font-size:11px;color:#64748B;">US$59 · 年繳 HK$385</span></td>
+    <td>開源免費自架 / Cloud Sandbox $0（200 Credits）<br><span style="font-size:11px;color:#64748B;">Pro $59/月（3 人＋5,000 Credits）；LLM Token 另計</span></td>
+    <td>自架可直連阿里雲香港／Azure／本地私有模型，符合 PDPO</td>
+    <td>構建企業 RAG 知識庫、內部 AI 助手與可視化 Agent 流程</td>
+    <td><a class="btn-official-primary" style="padding:5px 10px;font-size:11.5px;white-space:nowrap;" href="https://api.aitokenmet.com/go/agent-dify?pos=agent_table" target="_blank" rel="noopener noreferrer">官方了解 →</a></td>
+  </tr>
+<tr>
+    <td><span class="agent-cat-badge agent-cat-enterprise">企業合規 Agent</span></td>
+    <td style="font-weight:700;">Microsoft Copilot Studio<br><span style="font-size:11px;color:#64748B;font-weight:500;">Microsoft</span></td>
+    <td><div class="api-hk-inline"><span class="badge badge-hk-ok">✓ 香港官方全面支援（Azure / M365 企業帳單）</span><span class="api-hk-meta">核實：2026-12-31</span></div></td>
+    <td class="num"><strong>HK$1568</strong>/月<br><span style="font-size:11px;color:#64748B;">US$200</span></td>
+    <td>持有 M365 Copilot 授權可免額外費用建內部 Agent<br><span style="font-size:11px;color:#64748B;">預付包 $200/月（25,000 Credits）或 $0.01/Credit 按量</span></td>
+    <td>商業合約保障＋SharePoint/Teams 權限繼承＋PDPO/DPA</td>
+    <td>已用 Microsoft 365 的香港企業、金融與政府合規部門</td>
+    <td><a class="btn-official-primary" style="padding:5px 10px;font-size:11.5px;white-space:nowrap;" href="https://api.aitokenmet.com/go/agent-copilot-studio?pos=agent_table" target="_blank" rel="noopener noreferrer">官方了解 →</a></td>
+  </tr>
+<tr>
+    <td><span class="agent-cat-badge agent-cat-enterprise">企業合規 Agent</span></td>
+    <td style="font-weight:700;">BytePlus ModelArk Agent Plan<br><span style="font-size:11px;color:#64748B;font-weight:500;">豆包</span></td>
+    <td><div class="api-hk-inline"><span class="badge badge-hk-ok">✓ 香港免 VPN 官方支援（亞太區域節點）</span><span class="api-hk-meta">核實：2026-12-31</span></div></td>
+    <td class="num">按量／企業報價</td>
+    <td>新戶試用額度（按官方活動）<br><span style="font-size:11px;color:#64748B;">設 Small / Medium / Large / Max 企業檔位（以 AFP 統一計費）</span></td>
+    <td>支援國際版企業帳單及區域合規條款</td>
+    <td>中文客服、電商自動化及多模態（Seedance/Seedream）Agent</td>
+    <td><a class="btn-official-primary" style="padding:5px 10px;font-size:11.5px;white-space:nowrap;" href="https://api.aitokenmet.com/go/agent-byteplus-modelark?pos=agent_table" target="_blank" rel="noopener noreferrer">官方了解 →</a></td>
+  </tr>
+<tr>
+    <td><span class="agent-cat-badge agent-cat-workflow">流程自動化</span></td>
+    <td style="font-weight:700;">Coze（扣子 Agent 平台）<br><span style="font-size:11px;color:#64748B;font-weight:500;">Coze</span></td>
+    <td><div class="api-hk-inline"><span class="badge badge-hk-ok">✓ 香港可用（部分歐美模型受上游地區條款限制）</span><span class="api-hk-meta">核實：2026-12-31</span></div></td>
+    <td class="num"><strong>HK$71</strong>/月<br><span style="font-size:11px;color:#64748B;">US$9</span></td>
+    <td>免費版設每日測試額度<br><span style="font-size:11px;color:#64748B;">Premium Lite / Premium / Plus 按 Token 與插件調用扣費</span></td>
+    <td>需區分內地版 (coze.cn) 與國際版資料落地位置</td>
+    <td>快速零代碼搭建 Bot、知識庫與社交媒體自動回覆助手</td>
+    <td><a class="btn-official-primary" style="padding:5px 10px;font-size:11.5px;white-space:nowrap;" href="https://api.aitokenmet.com/go/agent-coze?pos=agent_table" target="_blank" rel="noopener noreferrer">官方了解 →</a></td>
+  </tr>
+<tr>
+    <td><span class="agent-cat-badge agent-cat-enterprise">企業合規 Agent</span> <span class="badge badge-value" style="margin-top:4px;">可自架</span></td>
+    <td style="font-weight:700;">Runpod Serverless（自架 Agent 算力）<br><span style="font-size:11px;color:#64748B;font-weight:500;">Runpod</span></td>
+    <td><div class="api-hk-inline"><span class="badge badge-hk-ok">✓ 香港免 VPN 可用（全球多區域 GPU 彈性部署）</span><span class="api-hk-meta">核實：2026-12-31</span></div></td>
+    <td class="num"><strong>按秒計費</strong><br><span style="font-size:11px;color:#64748B;">無月費最低消費</span></td>
+    <td>按實際 GPU 使用秒數付費，零固定月費<br><span style="font-size:11px;color:#64748B;">Serverless / On-Demand GPU 按秒計費</span></td>
+    <td>完全掌控容器、開源權重與資料保存策略</td>
+    <td>開發團隊部署開源模型、語音／圖像及重型背景 Agent 任務</td>
+    <td><a class="btn-official-primary" style="padding:5px 10px;font-size:11.5px;white-space:nowrap;" href="https://api.aitokenmet.com/go/agent-runpod?pos=agent_table" target="_blank" rel="noopener noreferrer">官方了解 →</a></td>
+  </tr><!-- SYNC:AI_AGENTS:END --></tbody>
+          </table>
+        </div>
+
+        <div class="agent-grid-tips" id="agent-tips">
+          <div class="agent-tip-box">
+            <strong>🤖 自主任務入門</strong>
+            <span>想免 VPN 快速完成研究與報告整理，可由 Manus AI 免費 Credits 起步。</span>
+          </div>
+          <div class="agent-tip-box">
+            <strong>💻 編程 Agent 提醒</strong>
+            <span>Cursor / Devin 支援香港使用；Claude Code 及 Codex 官方地區受限，企業建議走 AWS Bedrock / Azure OpenAI。</span>
+          </div>
+          <div class="agent-tip-box">
+            <strong>🏢 PDPO 合規自架</strong>
+            <span>n8n 與 Dify 支援香港伺服器開源自架，配合阿里雲香港或 Azure API 可掌控資料落地。</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- FAQ ACCORDION (Matches FAQPage Schema) -->
     <section class="card faq-section" id="faq-section" aria-label="香港 AI 月費及 API 常見問題">
       <h2>常見問題 (FAQ)</h2>
@@ -1246,6 +1428,7 @@
         <div class="footer-seo-links">
           <a href="./subscriptions.html">月費訂閱比較</a>
           <a href="./api.html">API Token 價目表</a>
+          <a href="./ai-agents.html">AI Agent 平台比較</a>
           <a href="./enterprise-api.html">企業 API / Token 採購</a>
           <a href="./hk-ai-api-pricing.html">香港 AI API 價格比較</a>
           <a href="./claude-api-hk.html">香港合法買 Claude API</a>

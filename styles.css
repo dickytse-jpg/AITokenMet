@@ -2807,3 +2807,79 @@
   padding: 10px 18px;
   font-size: 13.5px;
 }
+
+/* AI Agent Section */
+.agent-filter-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.agent-filter-pills {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.agent-cat-badge {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.agent-cat-general {
+  background: #EDE9FE;
+  color: #5B21B6;
+}
+
+.agent-cat-coding {
+  background: #DBEAFE;
+  color: #1E40AF;
+}
+
+.agent-cat-workflow {
+  background: #FFE4E6;
+  color: #9F1239;
+}
+
+.agent-cat-enterprise {
+  background: #E0F2FE;
+  color: #075985;
+}
+
+.agent-grid-tips {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.agent-tip-box {
+  background: #F8FAFC;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 12.5px;
+  color: var(--text-muted);
+  line-height: 1.55;
+}
+
+.agent-tip-box strong {
+  display: block;
+  color: var(--navy);
+  margin-bottom: 4px;
+  font-size: 13px;
+}
+
+@media (max-width: 768px) {
+  .agent-grid-tips {
+    grid-template-columns: 1fr;
+  }
+}

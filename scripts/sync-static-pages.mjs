@@ -106,6 +106,29 @@ function buildFullApiRows() {
   }).join('\n');
 }
 
+function buildAgentRows() {
+  return (data.aiAgents || []).map((a) => {
+    const isPartner = Boolean(a.affiliateUrl && a.affiliateUrl.trim());
+    let priceHtml = '按量／企業報價';
+    if (a.monthlyUSD > 0) {
+      priceHtml = `<strong>${fmtHkd(a.monthlyUSD)}</strong>/月<br><span style="font-size:11px;color:#64748B;">US$${a.monthlyUSD}${a.annualUSD ? ` · 年繳 ${fmtHkd(a.annualUSD)}` : ''}</span>`;
+    } else if (a.id === 'agent-runpod') {
+      priceHtml = '<strong>按秒計費</strong><br><span style="font-size:11px;color:#64748B;">無月費最低消費</span>';
+    }
+    const selfHostTag = a.selfHost ? ' <span class="badge badge-value" style="margin-top:4px;">可自架</span>' : '';
+    return `<tr${!a.hkAvailable ? ' class="api-row-blocked"' : ''}>
+    <td><span class="agent-cat-badge agent-cat-${esc(a.category)}">${esc(a.categoryLabel)}</span>${selfHostTag}</td>
+    <td style="font-weight:700;">${esc(a.name)}<br><span style="font-size:11px;color:#64748B;font-weight:500;">${esc(a.provider)}</span></td>
+    <td><div class="api-hk-inline"><span class="badge ${a.hkAvailable ? 'badge-hk-ok' : 'badge-danger'}">${a.hkAvailable ? '✓ ' : '✕ '}${esc(a.hkNote)}</span><span class="api-hk-meta">核實：${esc(a.verifiedAt || VERIFIED)}</span></div></td>
+    <td class="num">${priceHtml}</td>
+    <td>${esc(a.freeTier || '—')}<br><span style="font-size:11px;color:#64748B;">${esc(a.billingUnit || '')}</span></td>
+    <td>${esc(a.dataPrivacy || '')}</td>
+    <td>${esc(a.bestFor || '')}</td>
+    <td><a class="${isPartner ? 'btn-affiliate' : 'btn-official-primary'}" style="padding:5px 10px;font-size:11.5px;white-space:nowrap;" href="${API_BASE}/go/${encodeURIComponent(a.id)}?pos=agent_table" target="_blank" rel="${isPartner ? 'noopener noreferrer sponsored' : 'noopener noreferrer'}">${isPartner ? '合作優惠 →' : '官方了解 →'}</a></td>
+  </tr>`;
+  }).join('\n');
+}
+
 function buildPromoFallback() {
   return (data.activePromos || []).map((pr) => {
     const pm = data.providerMeta?.[pr.provider] || {};
@@ -165,6 +188,8 @@ const BLOCKS = {
   PLANS_FALLBACK: buildPlansFallback,
   API_CHANNELS: buildChannelRows,
   API_MODELS: buildFullApiRows,
+  AI_AGENTS: buildAgentRows,
+  AGENTS_VERIFIED: () => `最後核實：${VERIFIED} · AI Agent 專頁（涵蓋 ${(data.aiAgents || []).length} 款平台）`,
   SUBS_VERIFIED: () => `最後核實：${VERIFIED} · 月費訂閱專頁（不含 API 按量計費）`,
   SUBS_PERSONAL: () => buildPlanRows((data.plans || []).filter((p) => !(p.categories || []).includes('team'))),
   SUBS_TEAM: () => buildPlanRows((data.plans || []).filter((p) => (p.categories || []).includes('team'))),
@@ -181,6 +206,7 @@ const TARGET_FILES = [
   'index.html',
   'subscriptions.html',
   'api.html',
+  'ai-agents.html',
   'hk-ai-api-pricing.html',
   'deepseek-api-hk.html',
   'student-ai-deals-hk.html',
