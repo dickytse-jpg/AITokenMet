@@ -484,7 +484,7 @@
     'm365-copilot-addon': {
       name: 'Microsoft 365 Copilot Business',
       badge: 'Top HK Compliant Pick',
-      perk: 'US$21/seat/mo annual (year-end promo US$18) · Compliant GPT & Claude access',
+      perk: 'US$21/seat/mo annual (commercial/CSP promo extended to Jun 30, 2027 at US$18) · Compliant GPT & Claude access',
       models: 'GPT-6.2 + Claude integrated into Office',
       limits: 'For SMEs under 300 seats (300+ Enterprise US$30/seat)',
       extras: 'Built into Word / Excel / Outlook / Teams + enterprise privacy',
@@ -492,7 +492,7 @@
       pros: [
         'Fully supported officially in HK with commercial data protection',
         'Mainstream VPN-free, compliant path for HK teams to use GPT & Claude daily',
-        'Year-end 2026 annual promo drops to US$18/seat/mo (~HK$140)'
+        'Commercial/CSP annual promo extended through Jun 30, 2027 at US$18/seat/mo (~HK$141)'
       ],
       cons: [
         'Can be bought standalone, but Work IQ grounding in Outlook/Teams/SharePoint still requires M365 licenses',
@@ -689,7 +689,7 @@
     'GPT-6 Luna': { hkNote: 'Blocked in HK (Azure OpenAI req.)', tier: 'Fast & Light', note: 'Built for high-concurrency triage, summaries & live chat' },
     'Gemini 2.5 Flash-Lite': { hkNote: 'AI Studio blocked (Vertex AI req.)', tier: 'Fast & Light', note: 'Ultra-low-cost batching; 50% off via Batch API' },
     'Doubao Seed 2.0 Pro / Code': { hkNote: 'Available in HK (BytePlus / Volcano)', tier: 'All-Rounder', note: 'Official BytePlus USD rate (≤128K; >128K $1.00/$6.00); 50% off Batch / Flex' },
-    'Gemini 3.8 Flash': { hkNote: 'AI Studio blocked (Vertex AI req.)', tier: 'Mid-High Workhorse', note: 'Year-end 2026 promo rate (resets to $1.50/$7.50 in 2027)' },
+    'Gemini 3.8 Flash': { hkNote: 'AI Studio blocked (Vertex AI req.)', tier: 'Mid-High Workhorse', note: 'Standard rate $1.50/$7.50 from Jan 1, 2027 (cached $0.15/M); 50% off via Batch API ($0.75/$3.75)' },
     'Gemini Transcribe 1': { hkNote: 'AI Studio blocked (Vertex AI req.)', tier: 'Audio Transcription', note: 'New Dec 2026 audio-to-text API ($1.25 audio in / $7.50 text out; ~37% cheaper than 3.5)' },
     'Kimi K2.7 Code': { hkNote: 'VPN-free in HK (api.moonshot.ai)', tier: 'Coding Specialist', note: '256K context coding endpoint (closed to new signups; retiring late Dec 2026 — migrate to K3.2 Flash / K3.1 Pro)' },
     'Qwen4-Max': { hkNote: 'VPN-free in HK (Alibaba Cloud HK/SG)', tier: 'Flagship Workhorse', note: 'Flat 1M context pricing; cache hits down to $0.075/M' },
@@ -703,11 +703,9 @@
     'Claude Fable 5.2': { hkNote: 'Blocked in HK (strictly enforced)', tier: 'Top Flagship', note: 'Anthropic top flagship; cut from $10/$50 in Nov 2026; cache reads down to $0.20/M' }
   };
 
-  // Full English translations for all 6 active promos (keyed by promo.id)
+  // Full English translations for all 7 active promos (keyed by promo.id)
   const PROMOS_EN = {
-    'promo-m365-2026': { tag: 'Year-End Deal', title: 'Microsoft 365 Copilot Business annual promo US$18/seat (reg. $21)', expires: '2026-12-31' },
-    'promo-gemini-flash-2026': { tag: '50% Off API', title: 'Gemini 3.8 Flash API $0.75/$3.75 (adjusts to $1.50/$7.50 in 2027)', expires: '2026-12-31' },
-    'promo-gemini-live-2026': { tag: '50% Off Live API', title: 'Google Gemini Live API / ER 2.0 year-end 50% off at $1.00/$5.00 (resets to $2.00/$10.00 in 2027)', expires: '2026-12-31' },
+    'promo-m365-2026': { tag: 'Extended Deal', title: 'Microsoft 365 Copilot Business annual promo US$18/seat (reg. $21; commercial/CSP extended to Jun 30)', expires: '2027-06-30' },
     'promo-openai-skydive-2027': { tag: 'Free Holiday Trial', title: 'ChatGPT Plus / Business free Skydive desktop agent trial (60 min/wk through Jan 2 PT)', expires: '2027-01-02' },
     'promo-claude-holiday-2x-2027': { tag: '2x Holiday Usage', title: 'Claude Pro/Max/Team Holiday 2x usage limit (50% meter burn for pre-12/21 accounts through Jan 3 PT)', expires: '2027-01-03' },
     'promo-openai-ultrafast-2027': { tag: 'Ultrafast Deal', title: 'OpenAI GPT-6.2 Astra Ultrafast promo 3x multiplier through Feb 28, 2027 (6x from Mar 1)', expires: '2027-02-28' },

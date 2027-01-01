@@ -21,7 +21,7 @@ const updateBaseline = args.includes('--update-baseline');
 const data = JSON.parse(fs.readFileSync(DATA_PATH, 'utf8'));
 const baseline = fs.existsSync(BASELINE_PATH)
   ? JSON.parse(fs.readFileSync(BASELINE_PATH, 'utf8'))
-  : { updatedAt: null, hkPages: {} };
+  : { updatedAt: null, hkPages: {}, agentPages: {} };
 
 const BROWSER_UA = 'Mozilla/5.0 (compatible; AITokenMetPriceWatch/1.0; +https://aitokenmet.com/)';
 
@@ -54,6 +54,12 @@ function normalizeHtmlText(html) {
 
 function sha256(str) {
   return crypto.createHash('sha256').update(str).digest('hex');
+}
+
+function extractPriceTokens(text) {
+  const matches = String(text || '').match(/(?:US\$|\$|€|£|HK\$|¥)\s?\d+(?:,\d{3})*(?:\.\d{1,4})?/g) || [];
+  const norm = matches.map((m) => m.replace(/\s+/g, ''));
+  return [...new Set(norm)].sort().slice(0, 40);
 }
 
 function pctDiff(a, b) {
@@ -187,7 +193,7 @@ async function checkUpstreamApis() {
 async function checkHkSupportPages() {
   const results = [];
   const alerts = [];
-  const nextBaseline = { updatedAt: new Date().toISOString(), hkPages: { ...(baseline.hkPages || {}) } };
+  const hkPages = { ...(baseline.hkPages || {}) };
   const criticalBlocked = new Set(['OpenAI', 'Anthropic', 'Google']);
 
   for (const [provider, pm] of Object.entries(data.providerMeta || {})) {
@@ -220,7 +226,7 @@ async function checkHkSupportPages() {
         });
       }
 
-      nextBaseline.hkPages[provider] = {
+      hkPages[provider] = {
         url,
         mentionsHongKong,
         hash,
@@ -237,11 +243,73 @@ async function checkHkSupportPages() {
     }
   }
 
-  if (updateBaseline) {
-    fs.writeFileSync(BASELINE_PATH, JSON.stringify(nextBaseline, null, 2) + '\n', 'utf8');
+  return { results, alerts, hkPages };
+}
+
+async function checkAiAgentPages() {
+  const results = [];
+  const alerts = [];
+  const agentPages = { ...(baseline.agentPages || {}) };
+
+  for (const agent of data.aiAgents || []) {
+    const url = agent.pricingUrl || agent.buyUrl;
+    if (!url) continue;
+    try {
+      const html = await fetchText(url, 10000);
+      const norm = normalizeHtmlText(html);
+      const priceTokens = extractPriceTokens(norm);
+      const priceSignature = priceTokens.join('|');
+      const hash = sha256(norm.slice(0, 60000));
+      const prev = baseline.agentPages?.[agent.id];
+
+      let changeType = null;
+      let addedTokens = [];
+      let removedTokens = [];
+      if (prev && prev.priceSignature !== undefined && prev.priceSignature !== priceSignature) {
+        const prevSet = new Set(prev.priceTokens || []);
+        const currSet = new Set(priceTokens);
+        addedTokens = priceTokens.filter((t) => !prevSet.has(t));
+        removedTokens = (prev.priceTokens || []).filter((t) => !currSet.has(t));
+        if (addedTokens.length > 0 || removedTokens.length > 0) {
+          changeType = 'price_tokens_changed';
+        }
+      }
+
+      if (changeType) {
+        alerts.push({
+          id: agent.id,
+          name: agent.name,
+          provider: agent.provider,
+          monthlyUSD: agent.monthlyUSD,
+          annualUSD: agent.annualUSD,
+          url,
+          changeType,
+          addedTokens: addedTokens.slice(0, 8),
+          removedTokens: removedTokens.slice(0, 8),
+        });
+      }
+
+      agentPages[agent.id] = {
+        name: agent.name,
+        url,
+        priceTokens,
+        priceSignature,
+        hash,
+        checkedAt: new Date().toISOString(),
+        status: 'ok',
+      };
+      results.push({ id: agent.id, name: agent.name, status: 'ok', tokenCount: priceTokens.length, changeType });
+    } catch (err) {
+      results.push({
+        id: agent.id,
+        name: agent.name,
+        status: 'error',
+        error: err instanceof Error ? err.message : String(err),
+      });
+    }
   }
 
-  return { results, alerts };
+  return { results, alerts, agentPages };
 }
 
 function checkFreshness() {
@@ -269,6 +337,7 @@ function checkFreshness() {
   scanGroup(data.plans, '方案', 'name');
   scanGroup(data.apiModels, 'API', 'model');
   scanGroup(data.apiChannels, '渠道', 'name');
+  scanGroup(data.aiAgents, 'AI Agent', 'name');
 
   return { lastUpdated: raw, ageDays, stale: ageDays === null || ageDays >= 7, staleItems };
 }
@@ -297,12 +366,22 @@ async function sendTelegramAlert(text) {
 
 async function main() {
   const today = new Date().toISOString().slice(0, 10);
-  const [fx, api, hk] = await Promise.all([
+  const [fx, api, hk, agents] = await Promise.all([
     checkFxRate(),
     checkUpstreamApis(),
     checkHkSupportPages(),
+    checkAiAgentPages(),
   ]);
   const freshness = checkFreshness();
+
+  if (updateBaseline) {
+    const nextBaseline = {
+      updatedAt: new Date().toISOString(),
+      hkPages: hk.hkPages,
+      agentPages: agents.agentPages,
+    };
+    fs.writeFileSync(BASELINE_PATH, JSON.stringify(nextBaseline, null, 2) + '\n', 'utf8');
+  }
 
   let fxApplied = false;
   if (applyFx && fx.ok && fx.drifted && fx.liveFx) {
@@ -315,6 +394,7 @@ async function main() {
   const hasAlerts =
     (fx.drifted && !fxApplied) ||
     api.priceDiffs.length > 0 ||
+    agents.alerts.length > 0 ||
     hk.alerts.length > 0 ||
     freshness.stale ||
     freshness.staleItems.length > 0;
@@ -325,6 +405,7 @@ async function main() {
     `- **資料最後核實日期**：\`${freshness.lastUpdated}\`${freshness.ageDays !== null ? `（距今 ${freshness.ageDays} 日）` : ''}${freshness.stale ? ' ⚠️ **建議人工複核（超過 7 日未更新）**' : ' ✅'}`,
     `- **USD → HKD 匯率**：${fx.ok ? `本地 \`${fx.localFx.toFixed(2)}\` vs 即時 \`${fx.liveFx.toFixed(4)}\`（來源：${fx.source}）${fxApplied ? ' ✅ **已自動更新至 data.json**' : (fx.drifted ? ' ⚠️ **差距 ≥ 0.03**' : ' ✅')}` : `暫無法取得即時匯率（${fx.error}）`}`,
     `- **上游參考庫已連線**：OpenRouter \`${api.openRouterCount}\` 模型 · LiteLLM \`${api.litellmCount}\` 模型`,
+    `- **AI Agent 官方定價頁檢查**：成功 \`${agents.results.filter((r) => r.status === 'ok').length}\` / \`${agents.results.length}\` 款平台`,
     `- **官方香港支援頁檢查**：成功 \`${hk.results.filter((r) => r.status === 'ok').length}\` / \`${hk.results.length}\` 間供應商`,
     '',
   ];
@@ -339,6 +420,21 @@ async function main() {
     lines.push('');
   } else {
     lines.push('## 💰 API 價格對比', '', '暫未偵測到明確對應模型有 ≥ 5% 價格變動。', '');
+  }
+
+  if (agents.alerts.length > 0) {
+    lines.push('## 🤖 AI Agent 官方定價頁異動告警（請人手核對官方頁面）', '');
+    lines.push('| 平台 | 供應商 | 本地月費 (USD) | 偵測到價格字樣變動 | 官方定價頁 |');
+    lines.push('| :--- | :--- | :--- | :--- | :--- |');
+    for (const a of agents.alerts) {
+      const diffParts = [];
+      if (a.addedTokens.length) diffParts.push(`新增: \`${a.addedTokens.join(', ')}\``);
+      if (a.removedTokens.length) diffParts.push(`移除: \`${a.removedTokens.join(', ')}\``);
+      lines.push(`| **${a.name}** | ${a.provider} | ${a.monthlyUSD > 0 ? '$' + a.monthlyUSD : '按量/免費'} | ${diffParts.join(' · ') || '頁面價格字樣更新'} | [官方定價 ↗](${a.url}) |`);
+    }
+    lines.push('');
+  } else {
+    lines.push('## 🤖 AI Agent 價格監測', '', '未偵測到 AI Agent 官方定價頁價格字樣異動（或首次建立基準快照）。', '');
   }
 
   if (hk.alerts.length > 0) {
@@ -385,6 +481,7 @@ async function main() {
     localFx: fx.localFx,
     liveFx: fx.liveFx,
     priceDiffCount: api.priceDiffs.length,
+    agentAlertCount: agents.alerts.length,
     regionAlertCount: hk.alerts.length,
     staleData: freshness.stale,
     staleItemCount: freshness.staleItems.length,
@@ -397,6 +494,7 @@ async function main() {
       `<b>🔔 AITokenMet 每日價格／地區監測提醒 (${today})</b>`,
       fx.drifted && !fxApplied ? `• 匯率浮動：本地 ${fx.localFx.toFixed(2)} → 即時 ${fx.liveFx.toFixed(2)}` : '',
       api.priceDiffs.length > 0 ? `• 偵測到 <b>${api.priceDiffs.length}</b> 項 API 價格差異 (≥5%)` : '',
+      agents.alerts.length > 0 ? `• 偵測到 <b>${agents.alerts.length}</b> 款 AI Agent 官方定價頁異動：${agents.alerts.map((a) => escapeTgHtml(a.name)).join(', ')}` : '',
       hk.alerts.length > 0 ? `• 偵測到 <b>${hk.alerts.length}</b> 間供應商香港支援頁異動：${hk.alerts.map((a) => escapeTgHtml(a.provider)).join(', ')}` : '',
       freshness.stale ? `• 資料超過 7 日未複核（上次：${escapeTgHtml(freshness.lastUpdated)}）` : '',
       freshness.staleItems.length > 0 ? `• <b>${freshness.staleItems.length}</b> 個個別項目超過 14 日未更新 verifiedAt` : '',

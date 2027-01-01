@@ -1,13 +1,13 @@
 {
   "meta": {
     "siteName": "AITokenMet",
-    "lastUpdated": "2026-12-29",
+    "lastUpdated": "2027-01-01",
     "fxHkd": 7.84,
     "b2bFormEndpoint": "https://api.aitokenmet.com/api/b2b",
     "contactEmail": "contact@aitokenmet.com",
     "alertFormEndpoint": "https://api.aitokenmet.com/api/subscribe",
     "telegramChannelUrl": "https://t.me/AITokenMetHK",
-    "dataVersion": "2026.12.29",
+    "dataVersion": "2027.01.01",
     "operator": "AITokenMet (SolveFC Consultancy Limited)",
     "eventEndpoint": "https://api.aitokenmet.com/api/event",
     "benchmarkMeta": {
@@ -203,7 +203,7 @@
         "student"
       ],
       "officialUrl": "https://openai.com/chatgpt/pricing/",
-      "verifiedAt": "2026-12-29"
+      "verifiedAt": "2027-01-01"
     },
     {
       "id": "claude-pro",
@@ -242,7 +242,7 @@
         "student"
       ],
       "officialUrl": "https://www.anthropic.com/pricing",
-      "verifiedAt": "2026-12-29"
+      "verifiedAt": "2027-01-01"
     },
     {
       "id": "perplexity-pro",
@@ -387,7 +387,7 @@
         "research"
       ],
       "officialUrl": "https://www.anthropic.com/pricing",
-      "verifiedAt": "2026-12-27"
+      "verifiedAt": "2027-01-01"
     },
     {
       "id": "chatgpt-pro-100",
@@ -648,7 +648,7 @@
       "rating": 4.7,
       "badge": "香港企業合規首選",
       "badgeType": "value",
-      "perk": "年繳正價 US$21/人（2026年底優惠 US$18）· 合法直用 GPT/Claude",
+      "perk": "年繳正價 US$21/人（商業/CSP 優惠延長至 2027-06-30 低至 US$18）· 合法直用 GPT/Claude",
       "categories": [
         "standard",
         "team"
@@ -660,7 +660,7 @@
       "pros": [
         "香港官方全面支援，數據受企業合約保護不用於訓練",
         "香港團隊唯一無需 VPN 即可合規在日常辦公使用 GPT 與 Claude 的主流渠道",
-        "2026年底前年繳優惠低至 US$18/人/月（約 HK$140）"
+        "商業／CSP 年繳優惠已延長至 2027年6月30日，低至 US$18/人/月（約 HK$141）"
       ],
       "cons": [
         "支援獨立購買，但深入讀取 Outlook／Teams／SharePoint 內部資料仍需配合 Microsoft 365 授權",
@@ -674,7 +674,7 @@
         "office"
       ],
       "officialUrl": "https://www.microsoft.com/en-us/microsoft-365/copilot/pricing",
-      "verifiedAt": "2026-12-29"
+      "verifiedAt": "2027-01-01"
     },
     {
       "id": "m365-copilot-bundle",
@@ -897,7 +897,7 @@
         "student"
       ],
       "officialUrl": "https://www.workbuddy.ai/docs/workbuddy/pricing",
-      "verifiedAt": "2026-12-29"
+      "verifiedAt": "2027-01-01"
     },
     {
       "id": "workbuddy-pro-plus",
@@ -1009,7 +1009,7 @@
         "office"
       ],
       "officialUrl": "https://www.perplexity.ai/pro",
-      "verifiedAt": "2026-12-29"
+      "verifiedAt": "2027-01-01"
     },
     {
       "id": "x-super",
@@ -1110,7 +1110,7 @@
       "batchDiscount": "離峰 5 折",
       "invoiceSupport": "官方帳單 / 代理可議",
       "hkLatency": "35–70 ms",
-      "verifiedAt": "2026-12-29"
+      "verifiedAt": "2027-01-01"
     },
     {
       "provider": "Qwen",
@@ -1133,7 +1133,7 @@
       "batchDiscount": "Batch 5 折",
       "invoiceSupport": "支援香港企業帳單",
       "hkLatency": "20–45 ms",
-      "verifiedAt": "2026-12-29"
+      "verifiedAt": "2027-01-01"
     },
     {
       "provider": "豆包",
@@ -1156,7 +1156,7 @@
       "batchDiscount": "Batch 5 折",
       "invoiceSupport": "支援國際/企業帳單",
       "hkLatency": "30–60 ms",
-      "verifiedAt": "2026-12-29"
+      "verifiedAt": "2027-01-01"
     },
     {
       "provider": "Kimi",
@@ -1179,7 +1179,7 @@
       "batchDiscount": "",
       "invoiceSupport": "官方美元帳單",
       "hkLatency": "45–90 ms",
-      "verifiedAt": "2026-12-29"
+      "verifiedAt": "2027-01-01"
     },
     {
       "provider": "OpenAI",
@@ -1248,7 +1248,7 @@
       "batchDiscount": "Batch 5 折",
       "invoiceSupport": "支援國際/企業帳單",
       "hkLatency": "30–60 ms",
-      "verifiedAt": "2026-12-29"
+      "verifiedAt": "2027-01-01"
     },
     {
       "provider": "Google",
@@ -1256,11 +1256,11 @@
       "hkAvailable": false,
       "hkNote": "AI Studio 不支援香港（需 Vertex AI）",
       "tier": "中高階主力",
-      "input": 0.75,
-      "output": 3.75,
-      "cached": 0.075,
+      "input": 1.5,
+      "output": 7.5,
+      "cached": 0.15,
       "color": "#2563EB",
-      "note": "2026年底優惠價（2027年起調整為 $1.50/$7.50）",
+      "note": "2027年1月1日起回復正價 $1.50/$7.50（Cached $0.15/M）；Batch API 享 5 折 ($0.75/$3.75)",
       "id": "api-gemini-3-8-flash",
       "buyUrl": "https://cloud.google.com/vertex-ai",
       "affiliateUrl": "",
@@ -1271,7 +1271,7 @@
       "batchDiscount": "Batch 5 折",
       "invoiceSupport": "GCP 香港/星洲 Invoice",
       "hkLatency": "45–90 ms",
-      "verifiedAt": "2026-12-29"
+      "verifiedAt": "2027-01-01"
     },
     {
       "provider": "Google",
@@ -1306,7 +1306,7 @@
       "output": 4,
       "cached": 0.19,
       "color": "#1E293B",
-      "note": "256K Context 編程專用端點（官方已停止新戶開通並預告 12 月底退役，建議遷移至 K3.2 Flash / K3.1 Pro）",
+      "note": "256K Context 編程專用端點（官方已停止新戶開通並預告 2026 年 12 月底退役，建議遷移至 K3.2 Flash / K3.1 Pro）",
       "id": "api-kimi-k2-7-code",
       "buyUrl": "https://platform.moonshot.ai/docs/pricing/chat",
       "affiliateUrl": "",
@@ -1317,7 +1317,7 @@
       "batchDiscount": "Batch 6 折",
       "invoiceSupport": "官方美元帳單",
       "hkLatency": "45–90 ms",
-      "verifiedAt": "2026-12-29"
+      "verifiedAt": "2027-01-01"
     },
     {
       "provider": "Qwen",
@@ -1340,7 +1340,7 @@
       "batchDiscount": "Batch 5 折",
       "invoiceSupport": "支援香港企業帳單",
       "hkLatency": "20–45 ms",
-      "verifiedAt": "2026-12-29"
+      "verifiedAt": "2027-01-01"
     },
     {
       "provider": "Kimi",
@@ -1363,7 +1363,7 @@
       "batchDiscount": "Batch 6 折",
       "invoiceSupport": "官方美元帳單",
       "hkLatency": "45–90 ms",
-      "verifiedAt": "2026-12-29"
+      "verifiedAt": "2027-01-01"
     },
     {
       "provider": "OpenAI",
@@ -1409,7 +1409,7 @@
       "batchDiscount": "Batch 5 折",
       "invoiceSupport": "AWS / GCP 企業帳單",
       "hkLatency": "80–150 ms",
-      "verifiedAt": "2026-12-27"
+      "verifiedAt": "2027-01-01"
     },
     {
       "provider": "Google",
@@ -1455,7 +1455,7 @@
       "batchDiscount": "Batch 5 折",
       "invoiceSupport": "AWS / GCP 企業帳單",
       "hkLatency": "80–150 ms",
-      "verifiedAt": "2026-12-27"
+      "verifiedAt": "2027-01-01"
     },
     {
       "provider": "Google",
@@ -1532,28 +1532,10 @@
       "id": "promo-m365-2026",
       "provider": "Microsoft",
       "targetId": "m365-copilot-addon",
-      "tag": "年底倒數",
-      "title": "Microsoft 365 Copilot Business 年繳限時 US$18/人（正價 $21）",
-      "expires": "2026-12-31",
+      "tag": "延長優惠",
+      "title": "Microsoft 365 Copilot Business 年繳限時 US$18/人（正價 $21，CSP／商業優惠延長至 6/30）",
+      "expires": "2027-06-30",
       "type": "subscription"
-    },
-    {
-      "id": "promo-gemini-flash-2026",
-      "provider": "Google",
-      "targetId": "Gemini 3.8 Flash",
-      "tag": "API 限時半價",
-      "title": "Gemini 3.8 Flash API $0.75/$3.75（2027年起調整至 $1.50/$7.50）",
-      "expires": "2026-12-31",
-      "type": "api"
-    },
-    {
-      "id": "promo-gemini-live-2026",
-      "provider": "Google",
-      "targetId": "api-gemini-3-8-flash",
-      "tag": "Live API 半價",
-      "title": "Google Gemini Live API / ER 2.0 年底限時半價 $1.00/$5.00（2027年起回復 $2.00/$10.00）",
-      "expires": "2026-12-31",
-      "type": "api"
     },
     {
       "id": "promo-openai-skydive-2027",
@@ -1658,7 +1640,7 @@
     "Google": {
       "officialPricingUrl": "https://one.google.com/about/plans",
       "hkSupportUrl": "https://ai.google.dev/gemini-api/docs/available-regions",
-      "verifiedDate": "2026-12-24",
+      "verifiedDate": "2027-01-01",
       "hkScope": {
         "signup": "ok",
         "payment": "ok",
@@ -1680,7 +1662,7 @@
     "Microsoft": {
       "officialPricingUrl": "https://www.microsoft.com/en-us/microsoft-365/copilot/pricing",
       "hkSupportUrl": "https://learn.microsoft.com/en-us/copilot/microsoft-365/microsoft-365-copilot-requirements",
-      "verifiedDate": "2026-12-27",
+      "verifiedDate": "2027-01-01",
       "hkScope": {
         "signup": "ok",
         "payment": "ok",
@@ -2304,23 +2286,23 @@
       "hkAvailable": true,
       "hkNote": "香港官方全面支援（Azure / M365 企業帳單）",
       "pricingModel": "Copilot Credits / 隨附",
-      "monthlyUSD": 200,
+      "monthlyUSD": 250,
       "annualUSD": null,
       "freeTier": "持有 M365 Copilot 授權可免額外費用建內部 Agent",
-      "billingUnit": "預付包 $200/月（25,000 Credits）或 $0.01/Credit 按量",
+      "billingUnit": "預付包 $250/月（25,000 Credits，2027年1月起由 $200 上調 25%）或 $0.01/Credit 按量",
       "selfHost": false,
       "dataPrivacy": "商業合約保障＋SharePoint/Teams 權限繼承＋PDPO/DPA",
       "bestFor": "已用 Microsoft 365 的香港企業、金融與政府合規部門",
       "buyUrl": "https://www.microsoft.com/en-us/microsoft-copilot/microsoft-copilot-studio",
       "affiliateUrl": "",
       "promoCode": "",
-      "verifiedAt": "2026-12-31",
+      "verifiedAt": "2027-01-01",
       "en": {
         "categoryLabel": "Enterprise Agent",
         "hkNote": "Official HK enterprise support (M365 / Azure)",
         "pricingModel": "Copilot Credits / Bundled",
         "freeTier": "Internal agents included with M365 Copilot license",
-        "billingUnit": "$200/mo pack (25k credits) or ~$0.01/credit PAYG",
+        "billingUnit": "$250/mo pack (25k credits; raised 25% from $200 on Jan 1, 2027) or $0.01/credit PAYG",
         "dataPrivacy": "Commercial boundary, M365 RBAC & DPA/PDPO ready",
         "bestFor": "HK enterprises, finance & M365 organizations"
       }
